@@ -16,7 +16,7 @@
   gap: 6px;
 }
 
-/* §20.5 — Mission filter chips moved inside each tab section, centered between
+/* §20.5: Mission filter chips moved inside each tab section, centered between
    the tab buttons row and the planet grid. */
 .star-chart-filters-row {
   display: flex;
@@ -59,7 +59,7 @@
   flex-shrink: 0;
 }
 
-/* Spoiler protection toggle — in its own centered row between the filter
+/* Spoiler protection toggle: in its own centered row between the filter
  * toolbar and the planet grid, styled differently to flag it as a content
  * gate rather than a mission filter. */
 .star-chart-spoiler-row {
@@ -68,7 +68,7 @@
   margin: 14px 0 16px;
 }
 
-/* §20.5 — Three top-level Star Chart tab buttons (Origin System / Railjack /
+/* §20.5: Three top-level Star Chart tab buttons (Origin System / Railjack /
    Special). Rectangular cards centered as a row, each with a placeholder image
    on the left and a left→right gradient fade so the label stays legible. */
 .star-chart-top-tabs {
@@ -96,6 +96,7 @@
 .star-chart-top-tab[data-theme="origin"]   { --tab-color: #5ec0e8; }
 .star-chart-top-tab[data-theme="empyrean"] { --tab-color: #b888ff; }
 .star-chart-top-tab[data-theme="special"]  { --tab-color: #e89c4a; }
+.star-chart-top-tab[data-theme="tau"]      { --tab-color: #3fd8b8; } /* Update 45 Tau System tab */
 
 .star-chart-top-tab-image {
   position: absolute;
@@ -285,7 +286,7 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5),
               0 0 24px color-mix(in srgb, var(--faction-color, #5ec0e8) 18%, transparent);
 }
-/* For planets without a wiki image (Void, Zariman) — solid faction-tinted bg. */
+/* For planets without a wiki image (Void, Zariman): solid faction-tinted bg. */
 .star-chart-planet-card.no-image {
   background-image: linear-gradient(135deg,
     color-mix(in srgb, var(--faction-color, #5ec0e8) 25%, #111) 0%,
@@ -346,7 +347,7 @@
   gap: 5px;
 }
 
-/* Warframe drop badge — pinned to the bottom-right corner of the compact card,
+/* Warframe drop badge: pinned to the bottom-right corner of the compact card,
  * icon on top + warframe name in red below. Multiple drops stack horizontally. */
 .star-chart-planet-card-wf-wrap {
   position: absolute;
@@ -465,7 +466,7 @@
 
 /* ----- Expanded planet card (in-place, replaces drill-down detail view) ----- */
 
-/* Card collapsed because another card is expanded — fade out & shrink to 0
+/* Card collapsed because another card is expanded: fade out & shrink to 0
  * height. Override min-height too, otherwise the base rule's 150px wins. */
 .star-chart-planet-card.is-collapsed-by-other {
   opacity: 0;
@@ -584,8 +585,18 @@
   margin-top: 2px;
   letter-spacing: 0.3px;
 }
+/* Planet-level note (Eris Mortem rename, Zariman, Tau planets) above the node
+   list: darker backing and lighter text so it stays readable over bright art. */
+.star-chart-planet-note {
+  background: rgba(8, 8, 12, 0.72);
+  backdrop-filter: blur(2px);
+}
+.star-chart-planet-note .star-chart-node-section-note {
+  color: #c4c4c4;
+  margin-top: 0;
+}
 
-/* Compact node rows inside the expanded card — port of layout-v2 styles. */
+/* Compact node rows inside the expanded card: port of layout-v2 styles. */
 .star-chart-planet-card.is-expanded .star-chart-node-list {
   display: flex;
   flex-direction: column;
@@ -652,7 +663,7 @@
   height: 30px;
 }
 
-/* View Transitions API — modern browsers morph the card automatically when
+/* View Transitions API: modern browsers morph the card automatically when
  * its size/position changes. Customize the animation easing here. */
 @supports (view-transition-name: none) {
   ::view-transition-old(*),
@@ -730,7 +741,7 @@
     0 0 10px color-mix(in srgb, var(--mission-color, #5ec0e8) 25%, transparent),
     inset 0 0 12px color-mix(in srgb, var(--mission-color, #5ec0e8) 6%, transparent);
 
-  /* Compact 3-col grid: name+level | type | drop — all sit next to each other,
+  /* Compact 3-col grid: name+level | type | drop - all sit next to each other,
    * row shrinks to content width so each row only takes the space it needs. */
   display: inline-grid;
   width: fit-content;
@@ -877,7 +888,7 @@
   flex-shrink: 0;
 }
 /* Archwing indicator: white glyph with a neon glow tinted by the node's
-   mission-type color — same treatment as the active nav-tab icons (no border
+   mission-type color, same treatment as the active nav-tab icons (no border
    ring). brightness(0) invert(1) forces the glyph white; the drop-shadows add
    the colored glow on top. */
 .star-chart-node-archwing {
@@ -976,7 +987,7 @@
   width: fit-content;
   max-width: 100%;
 }
-/* The 3-column grid needs full container width — applies to both the planet
+/* The 3-column grid needs full container width: applies to both the planet
    detail "Resources on this planet" and the global all-resources list. */
 .star-chart-all-resources:has(.resource-list.is-grid-3col),
 .star-chart-resources:has(.resource-list.is-grid-3col) {
@@ -1479,7 +1490,7 @@
 }
 .relics-eras { display: flex; flex-wrap: wrap; gap: 8px; }
 .relics-era-chip {
-  --era-color: #e8e8ee;   /* fallback do chip "Todas" (sem era) — branco neutro */
+  --era-color: #e8e8ee;   /* fallback do chip "Todas" (sem era): branco neutro */
   display: inline-flex;
   align-items: center;
   gap: 6px;

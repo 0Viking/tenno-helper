@@ -98,8 +98,8 @@ function setupContactPanel() {
     if (kind) statusEl.classList.add(kind === 'ok' ? 'is-ok' : 'is-err');
   };
   const T = () => (state.locale === 'pt-BR'
-    ? { sending: 'Enviando…', ok: 'Mensagem enviada — obrigado!', err: 'Não foi possível enviar. Tente de novo mais tarde.', fill: 'Preencha todos os campos.', email: 'Email inválido.', fileBig: 'Anexo muito grande (máx 5 MB).', fileType: 'Anexo deve ser imagem ou PDF.' }
-    : { sending: 'Sending…', ok: 'Message sent — thank you!', err: 'Could not send. Please try again later.', fill: 'Please fill in all fields.', email: 'Invalid email.', fileBig: 'Attachment too large (max 5 MB).', fileType: 'Attachment must be an image or PDF.' });
+    ? { sending: 'Enviando…', ok: 'Mensagem enviada. Obrigado!', err: 'Não foi possível enviar. Tente de novo mais tarde.', fill: 'Preencha todos os campos.', email: 'Email inválido.', fileBig: 'Anexo muito grande (máx 5 MB).', fileType: 'Anexo deve ser imagem ou PDF.' }
+    : { sending: 'Sending…', ok: 'Message sent. Thank you!', err: 'Could not send. Please try again later.', fill: 'Please fill in all fields.', email: 'Invalid email.', fileBig: 'Attachment too large (max 5 MB).', fileType: 'Attachment must be an image or PDF.' });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -156,7 +156,7 @@ function setupContactPanel() {
 //   PIX_PAYLOAD = código "Pix Copia e Cola" (BR Code) de uma chave aleatória/email
 // Se PIX_PAYLOAD ficar vazio, a seção do Pix some (mostra só PayPal).
 const PAYPAL_URL = 'https://streamelements.com/viking_tropical/tip';
-// Pix Copia e Cola (BR Code) — gerado de chave aleatória via scripts/_pix_brcode.py.
+// Pix Copia e Cola (BR Code): gerado de chave aleatória via scripts/_pix_brcode.py.
 const PIX_PAYLOAD = '00020126580014br.gov.bcb.pix013648b98a4a-c5c7-4a6d-9735-9ae88badbf615204000053039865802BR5912TENNO HELPER6006BRASIL62070503***630429A2';
 
 function openDonateModal() {
@@ -242,26 +242,32 @@ const SC_SPECIAL = [
   { slug: 'zariman',       spoiler: true, note: { en: 'Hub. Angels of the Zariman quest.',            'pt-BR': 'Central. Jornada Angels of the Zariman.' } },
   { slug: 'kuva-fortress', spoiler: true, note: { en: 'Roaming Grineer fortress. The War Within.',    'pt-BR': 'Fortaleza Grineer móvel. The War Within.' } },
   { slug: 'duviri',        spoiler: true, note: { en: 'Standalone realm. The Duviri Paradox.',        'pt-BR': 'Reino à parte. The Duviri Paradox.' } },
+  // Update 45: the Tau System, a second star chart opened by the Tau quest.
+  // wiki: https://wiki.warframe.com/w/Fornax, https://wiki.warframe.com/w/Perita (U45)
+  { slug: 'fornax',        spoiler: true, note: { en: 'Tau System: Sentient ring city with 3 hubs. Tau quest.', 'pt-BR': 'Sistema Tau: cidade-anel Sentiente com 3 centrais. Jornada Tau.' } },
+  { slug: 'perita',        spoiler: true, note: { en: 'Tau System: desert moon of the Sump Dazannah. Tau quest.', 'pt-BR': 'Sistema Tau: lua desértica dos Sump Dazannah. Jornada Tau.' } },
 ];
 
 const SC_JUNCTION_STEPS = [
   { t: { en: '1 · Tasks',        'pt-BR': '1 · Tarefas' },          d: { en: 'A checklist: kill enemies with a damage type, fully rank a mod, finish certain missions or a quest.', 'pt-BR': 'Uma lista: matar com um tipo de dano, maxar um mod, completar certas missões ou uma jornada.' } },
-  { t: { en: '2 · Specter duel', 'pt-BR': '2 · Duelo de Espectro' }, d: { en: 'Beat a Specter — a clone enemy guarding the gateway.', 'pt-BR': 'Derrote um Espectro — um clone inimigo que guarda o portão.' } },
+  { t: { en: '2 · Specter duel', 'pt-BR': '2 · Duelo de Espectro' }, d: { en: 'Beat a Specter, a clone enemy guarding the gateway.', 'pt-BR': 'Derrote um Espectro, um clone inimigo que guarda o portão.' } },
   { t: { en: '3 · Rewards',      'pt-BR': '3 · Recompensas' },      d: { en: 'Unlocks the next planet, plus mods, credits, sometimes a Warframe slot or an Orokin Catalyst/Reactor.', 'pt-BR': 'Libera o próximo planeta, além de mods, créditos e às vezes slot de Warframe ou Catalisador/Reator Orokin.' } },
 ];
 
 const SC_TERMS = [
   { t: { en: 'Node',          'pt-BR': 'Nodo' },             d: { en: 'A single mission on a planet.',                          'pt-BR': 'Uma missão individual num planeta.' } },
-  { t: { en: 'Junction',      'pt-BR': 'Junção' },         d: { en: 'The gateway between planets — clear it to progress.',     'pt-BR': 'O portão entre planetas — complete pra avançar.' } },
+  { t: { en: 'Junction',      'pt-BR': 'Junção' },         d: { en: 'The gateway between planets. Clear it to progress.',     'pt-BR': 'O portão entre planetas. Complete pra avançar.' } },
   { t: { en: 'Dark Sector',   'pt-BR': 'Dark Sector' },      d: { en: 'Special Infested nodes with bonus resource drops.',       'pt-BR': 'Nodos Infestados especiais com bônus de recursos.' } },
   { t: { en: 'Archwing node', 'pt-BR': 'Nodo de Archwing' }, d: { en: 'Free-flight space missions; needs Archwing.',             'pt-BR': 'Missões espaciais de voo livre; exigem Archwing.' } },
-  { t: { en: 'Assassination', 'pt-BR': 'Assassinato' },      d: { en: 'Boss nodes — many drop Warframe parts.',                  'pt-BR': 'Nodos de chefe — muitos dropam partes de Warframe.' } },
+  { t: { en: 'Assassination', 'pt-BR': 'Assassinato' },      d: { en: 'Boss nodes: many drop Warframe parts.',                  'pt-BR': 'Nodos de chefe: muitos dropam partes de Warframe.' } },
 ];
 
 const SC_TIPS = [
-  { en: "You don't need to 100% every node — Junctions are what gate your progression.", 'pt-BR': 'Você não precisa 100%ar cada nodo — são as Junções que travam a progressão.' },
+  { en: "You don't need to 100% every node: Junctions are what gate your progression.", 'pt-BR': 'Você não precisa 100%ar cada nodo: são as Junções que travam a progressão.' },
   { en: 'Relics (for Prime gear) come from Void missions and many node rewards.',         'pt-BR': 'Relíquias (pro equipamento Prime) vêm de missões no Void e de vários nodos.' },
-  { en: 'Steel Path is a harder remix of the whole Star Chart — see its own section.',    'pt-BR': 'O Percurso de Aço é uma versão mais difícil de todo o Mapa Estelar — veja a seção dele.' },
+  { en: 'Steel Path is a harder remix of the whole Star Chart. See its own section.',    'pt-BR': 'O Percurso de Aço é uma versão mais difícil de todo o Mapa Estelar. Veja a seção dele.' },
+  // wiki: https://wiki.warframe.com/w/Eris (Eris Mortem rename, Nov 2026)
+  { en: 'Eris is now called Eris Mortem (since November 2026), but its missions, bosses and drops are the same.', 'pt-BR': 'Eris agora se chama Eris Mortem (desde novembro de 2026), mas as missões, chefes e drops são os mesmos.' },
 ];
 
 let _scGlossBound = false;

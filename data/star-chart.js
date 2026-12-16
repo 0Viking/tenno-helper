@@ -14,6 +14,14 @@ const STAR_CHART = {
                   'pt-BR': 'Mundo aberto via Cetus (Ostrons): contratos, mineração, pesca, conservação. Eidolons aparecem à noite.' },
           location: 'plains-of-eidolon',
         },
+        // wiki: https://wiki.warframe.com/w/Yuvan_Peak (U44), https://wiki.warframe.com/w/The_Icebind (U44.1)
+        // A player hub, not a relay or mission node (the patch notes call it "Yuvan's Peak").
+        'yuvan-peak': {
+          name: { en: 'Yuvan Peak', 'pt-BR': 'Yuvan Peak' },
+          note: { en: "Hub added in Update 44. Requires Angels of the Zariman and Whispers in the Walls. Cephalon Melica sells Narin's blueprints for Entropic Kuva and starts The Icebind: 6-player missions at level 999+, one per Cryobell (3 per week, hold up to 6; also needs Elite Deep or Temporal Archimedea unlocked).",
+                  'pt-BR': 'Central adicionada no Update 44. Requer Angels of the Zariman e Whispers in the Walls. A Cephalon Melica vende os diagramas da Narin por Entropic Kuva e inicia The Icebind: missões para 6 jogadores no nível 999+, uma por Cryobell (3 por semana, até 6 guardados; também exige a Archimedea Profunda ou Temporal Elite desbloqueada).' },
+          spoilerLocked: true,
+        },
       },
       nodes: [
         { slug: 'e-prime',   name: 'E Prime',   type: 'exterminate',    levelRange: '1-3'   },
@@ -34,6 +42,7 @@ const STAR_CHART = {
         { slug: 'poe-free-roam', name: { en: 'Free Roam', 'pt-BR': 'Mundo Aberto' }, type: 'free_roam',     levelRange: '5-30',  section: 'plains-of-eidolon' },
         { slug: 'cetus-bounties', name: { en: 'Cetus Bounties', 'pt-BR': 'Contratos de Cetus' }, type: 'bounty', levelRange: '5-30', section: 'plains-of-eidolon', warframeDrop: ['revenant', 'gara'] },
         { slug: 'eidolon-hunt',  name: { en: 'Eidolon Hunt', 'pt-BR': 'Caçada de Eidolon' }, type: 'assassination', levelRange: '50-100', boss: 'Teralyst / Gantulyst / Hydrolyst', section: 'plains-of-eidolon' },
+        { slug: 'the-icebind',   name: { en: 'The Icebind', 'pt-BR': 'The Icebind' }, type: 'icebind', levelRange: '999+', section: 'yuvan-peak' },
       ],
     },
     {
@@ -95,6 +104,8 @@ const STAR_CHART = {
         { slug: 'elion',       name: 'Elion',       type: 'capture',        levelRange: '7-9'  },
         { slug: 'suisei',      name: 'Suisei',      type: 'spy',            levelRange: '8-10' },
         { slug: 'boethius',    name: 'Boethius',    type: 'mobile_defense', levelRange: '8-10' },
+        // Captain Vor drops the Cronus Blueprint on every kill since 43.5.1 (host only).
+        // wiki: https://wiki.warframe.com/w/Cronus (U43.5.1)
         { slug: 'tolstoj',     name: 'Tolstoj',     type: 'assassination',  levelRange: '8-10', boss: 'Captain Vor' },
         { slug: 'terminus',    name: 'Terminus',    type: 'sabotage',       levelRange: '8-10' },
       ],
@@ -370,12 +381,20 @@ const STAR_CHART = {
       ],
     },
     {
+      // Renamed "Eris Mortem" on the Star Chart after the Prologue to Tau finale
+      // (2026-11-17). Nodes unchanged. The slug stays 'eris' so existing links
+      // (relic drop locations, resource farms, glossary timeline) keep resolving.
+      // wiki: https://wiki.warframe.com/w/Eris, https://wiki.warframe.com/w/Eris_Mortem (U44.1.4.1)
       slug: 'eris',
-      name: { en: 'Eris', 'pt-BR': 'Eris' },
+      name: { en: 'Eris Mortem', 'pt-BR': 'Eris Mortem' },
       faction: 'infested',
       levelRange: '30-45',
       image: 'https://wiki.warframe.com/images/Eris.png',
       resources: ['nano_spores', 'plastids', 'mutagen_sample', 'neurodes'],
+      note: {
+        en: 'Formerly Eris. Renamed Eris Mortem after the Prologue to Tau finale (Nov 17, 2026): the planet is now a debris field. Missions, bosses and drops did not change.',
+        'pt-BR': 'Antes chamado Eris. Virou Eris Mortem após o final do Prologue to Tau (17 nov 2026): o planeta agora é um campo de destroços. Missões, chefes e drops não mudaram.',
+      },
       nodes: [
         { slug: 'naeglar',           name: 'Naeglar',           type: 'sabotage',        levelRange: '30-34' },
         { slug: 'mutalist-alad-v',   name: 'Mutalist Alad V',   type: 'assassination',   levelRange: '30-35', boss: 'Mutalist Alad V', warframeDrop: 'mesa' },
@@ -488,23 +507,28 @@ const STAR_CHART = {
       levelRange: '50-55',
       image: 'assets/backgrounds/Zariman.jpg',
       spoilerLocked: true, // Unlocked via The Angels of the Zariman quest
-      resources: ['voidplume_down'],
+      resources: ['voidplume_down', 'entropic_kuva'],
       note: {
-        en: 'Unlocked after completing The Angels of the Zariman quest. The ruling faction (Kuva Grineer / Juno Corpus) rotates every 2.5h.',
-        'pt-BR': 'Desbloqueado após a jornada The Angels of the Zariman. A facção dominante (Kuva Grineer / Juno Corpus) alterna a cada 2.5h.',
+        en: 'Unlocked after completing The Angels of the Zariman quest. The ruling faction (Kuva Grineer / Juno Corpus) rotates every 2.5h. Since Update 44, Entropic Eximus drop Entropic Kuva for Cephalon Melica, and every mission drops a Narin blueprint.',
+        'pt-BR': 'Desbloqueado após a jornada The Angels of the Zariman. A facção dominante (Kuva Grineer / Juno Corpus) alterna a cada 2.5h. Desde o Update 44, os Entropic Eximus dropam Entropic Kuva para a Cephalon Melica, e toda missão dropa um diagrama da Narin.',
       },
+      // Narin (U44): main blueprint from Exterminate + Mobile Defense (8.89% each);
+      // Chassis from Void Flood, Neuroptics from Void Cascade, Systems from Void
+      // Armageddon (Rot A/B/C 4.23% / 4.60% / 8.33%). Also sold by Cephalon Melica
+      // for Entropic Kuva (Yuvan Peak on Earth, or the Chrysalith).
+      // wiki: https://wiki.warframe.com/w/Narin (U44)
       nodes: [
-        { slug: 'the-greenway',     name: 'The Greenway',     type: 'mobile_defense',  levelRange: '50-55' },
-        { slug: 'halako-perimeter', name: 'Halako Perimeter', type: 'exterminate',     levelRange: '50-55' },
-        { slug: 'oro-works',        name: 'Oro Works',        type: 'void_armageddon', levelRange: '50-55' },
-        { slug: 'everview-arc',     name: 'Everview Arc',     type: 'void_flood',      levelRange: '50-55' },
-        { slug: 'tuvul-commons',    name: 'Tuvul Commons',    type: 'void_cascade',    levelRange: '50-55' },
+        { slug: 'the-greenway',     name: 'The Greenway',     type: 'mobile_defense',  levelRange: '50-55', warframeDrop: 'narin' },
+        { slug: 'halako-perimeter', name: 'Halako Perimeter', type: 'exterminate',     levelRange: '50-55', warframeDrop: 'narin' },
+        { slug: 'oro-works',        name: 'Oro Works',        type: 'void_armageddon', levelRange: '50-55', warframeDrop: 'narin' },
+        { slug: 'everview-arc',     name: 'Everview Arc',     type: 'void_flood',      levelRange: '50-55', warframeDrop: 'narin' },
+        { slug: 'tuvul-commons',    name: 'Tuvul Commons',    type: 'void_cascade',    levelRange: '50-55', warframeDrop: 'narin' },
         { slug: 'zariman-bounties', name: { en: 'Chrysalith Bounties', 'pt-BR': 'Contratos do Chrysalith' }, type: 'bounty', levelRange: '50-115', warframeDrop: 'gyre' },
       ],
     },
   ],
 
-  // §20.5 — Railjack tab. 6 Proximas across Earth → Veil, gated by Intrinsics
+  // §20.5: Railjack tab. 6 Proximas across Earth → Veil, gated by Intrinsics
   // rank. Nodes ordered by level range. Mission types: most Grineer Proximas
   // are Skirmish (Exterminate-flavored), Corpus ones mix Defense/Survival/
   // Volatile/Orphix/Exterminate/Spy. Veil mixes both factions.
@@ -616,9 +640,9 @@ const STAR_CHART = {
       ],
     },
     {
-      // Uranus Proxima — Update 43 (Jade Shadows: Constellations). Post-quest Railjack
+      // Uranus Proxima: Update 43 (Jade Shadows: Constellations). Post-quest Railjack
       // location with the Pontis Tower hub. levelRange e mission types ainda não
-      // publicados na wiki (work-in-progress) — omitidos por ora, confirmar depois.
+      // publicados na wiki (work-in-progress): omitidos por ora, confirmar depois.
       slug: 'uranus-proxima',
       name: { en: 'Uranus Proxima', 'pt-BR': 'Proxima de Urano' },
       faction: 'grineer',
@@ -630,7 +654,7 @@ const STAR_CHART = {
       ],
     },
   ],
-  // §20.5 — Special tab: Duviri, Höllvania (1999) and Dark Refractory. Regions
+  // §20.5 - Special tab: Duviri, Höllvania (1999) and Dark Refractory. Regions
   // have no faction/levelRange like planets; the card themes off `location`.
   // Backgrounds come from assets/backgrounds/.
   special: [
@@ -675,8 +699,8 @@ const STAR_CHART = {
       sections: {
         'the-descendia': {
           name: { en: 'The Descendia', 'pt-BR': 'A Descendia' },
-          note: { en: 'Roguelike descent — 21 randomized Infernums, resets weekly.',
-                  'pt-BR': 'Descida roguelike — 21 Infernums aleatórios, reseta semanalmente.' },
+          note: { en: 'Roguelike descent: 21 randomized Infernums, resets weekly.',
+                  'pt-BR': 'Descida roguelike: 21 Infernums aleatórios, reseta semanalmente.' },
           location: 'dark-refractory',
         },
         'the-perita-rebellion': {
@@ -694,26 +718,116 @@ const STAR_CHART = {
       ],
     },
   ],
+  // Update 45 "Tau": the Tau System is a second star chart, separate from the
+  // Origin System (Navigation > Tau, or through the Dark Refractory). The Tau
+  // quest opens it (needs Lua, Vessel, Eris Mortem, Rising Tide and the
+  // Reliquary Drive), so the whole tab sits behind the spoiler toggle like
+  // Railjack/Special. Enemies 70-75 (wiki node tables), 170-175 on Steel Path
+  // (45.0 notes). Fornax nodes have no proper names (the wiki calls them
+  // "Survival (Lastbloom Lounge)"), so each node is named after its hub.
+  tau: [
+    {
+      // wiki: https://wiki.warframe.com/w/Fornax, https://wiki.warframe.com/w/Fornax_Alliance (U45)
+      slug: 'fornax',
+      name: { en: 'Fornax', 'pt-BR': 'Fornax' },
+      faction: 'fornax_drowners',
+      levelRange: '70-75',
+      image: 'assets/backgrounds/Fornax.jpg', // wiki images/Fornax.png (2.6 MB) downscaled to 1280px
+      spoilerLocked: true, // Unlocked via the Tau quest
+      resources: ['sentient_vitalizer', 'universal_amniotika', 'lastbloom_signet', 'hydraulystic_fluid', 'hive_drowned_core', 'chimeric_distillate', 'chips', 'fornax_portau_cards'],
+      note: {
+        en: 'Sentient ring city, opened by the Tau quest. Three hubs linked by the Ringway (driving) and Nightwalks (on foot), each with its own bounties and vendors. Steel Path: level 170-175, with the Hokra Brothers in place of Acolytes.',
+        'pt-BR': 'Cidade-anel Sentiente, aberta pela jornada Tau. Três centrais ligadas pelo Ringway (dirigindo) e por Nightwalks (a pé), cada uma com seus contratos e vendedores. Percurso de Aço: nível 170-175, com os Hokra Brothers no lugar dos Acólitos.',
+      },
+      sections: {
+        'lastbloom-lounge': {
+          name: { en: 'Lastbloom Lounge', 'pt-BR': 'Lastbloom Lounge' },
+          note: { en: "Casino hub of the Dazzlers. Takkatamma sells Brysko's blueprints for Fornax Alliance Standing; Garvon trades Portau cards.",
+                  'pt-BR': 'Central dos Dazzlers, num cassino. Takkatamma vende os diagramas do Brysko por Reputação da Fornax Alliance; Garvon troca cartas Portau.' },
+          factionOverride: 'fornax_drowners',
+        },
+        'manifold-90-bf': {
+          name: { en: 'Manifold 90-BF', 'pt-BR': 'Manifold 90-BF' },
+          note: { en: 'Industrial hub of the Haulers. Vyathan sells Dabormu, Rain & Shine and Vondar for Standing.',
+                  'pt-BR': 'Central industrial dos Haulers. Vyathan vende Dabormu, Rain & Shine e Vondar por Reputação.' },
+          factionOverride: 'fornax_drowners',
+        },
+        'elder-rustgarden': {
+          name: { en: 'Elder Rustgarden', 'pt-BR': 'Elder Rustgarden' },
+          note: { en: 'Hub of the Kadilla. Helamek sells Fornax Arcanes for Standing, plus Captura scenes and decorations for Chips.',
+                  'pt-BR': 'Central dos Kadilla. Helamek vende Arcanes de Fornax por Reputação, além de cenas de Captura e decorações por Chips.' },
+          factionOverride: 'fornax_drowners',
+        },
+      },
+      // Brysko (U45): main blueprint from the Tau quest (or Takkatamma, Rank 4).
+      // Components from Fornax bounties, one per hub: Neuroptics Lastbloom Lounge,
+      // Systems Manifold 90-BF, Chassis Elder Rustgarden (13.16% at levels 70-75
+      // and 80-85, 13.89% at 90-95 and 100-105). wiki: https://wiki.warframe.com/w/Brysko (U45)
+      nodes: [
+        { slug: 'lastbloom-lounge-assassination', name: 'Lastbloom Lounge', type: 'assassination', levelRange: '70-75',  section: 'lastbloom-lounge', boss: 'Jeldrin & Zoff' },
+        { slug: 'lastbloom-lounge-void-cascade',  name: 'Lastbloom Lounge', type: 'void_cascade',  levelRange: '70-75',  section: 'lastbloom-lounge' },
+        { slug: 'lastbloom-lounge-mayhem',        name: 'Lastbloom Lounge', type: 'mayhem',        levelRange: '70-75',  section: 'lastbloom-lounge' },
+        { slug: 'lastbloom-lounge-survival',      name: 'Lastbloom Lounge', type: 'survival',      levelRange: '70-75',  section: 'lastbloom-lounge' },
+        { slug: 'lastbloom-lounge-bounties', name: { en: 'Lastbloom Lounge Bounties', 'pt-BR': 'Contratos do Lastbloom Lounge' }, type: 'bounty', levelRange: '70-105', section: 'lastbloom-lounge', warframeDrop: 'brysko' },
+        { slug: 'manifold-90-bf-mayhem',          name: 'Manifold 90-BF',   type: 'mayhem',        levelRange: '70-75',  section: 'manifold-90-bf' },
+        { slug: 'manifold-90-bf-survival',        name: 'Manifold 90-BF',   type: 'survival',      levelRange: '70-75',  section: 'manifold-90-bf' },
+        { slug: 'manifold-90-bf-spy',             name: 'Manifold 90-BF',   type: 'spy',           levelRange: '70-75',  section: 'manifold-90-bf' },
+        { slug: 'manifold-90-bf-racket',          name: 'Manifold 90-BF',   type: 'racket',        levelRange: '70-75',  section: 'manifold-90-bf' },
+        { slug: 'manifold-90-bf-bounties', name: { en: 'Manifold 90-BF Bounties', 'pt-BR': 'Contratos do Manifold 90-BF' }, type: 'bounty', levelRange: '70-105', section: 'manifold-90-bf', warframeDrop: 'brysko' },
+        { slug: 'elder-rustgarden-assassination', name: 'Elder Rustgarden', type: 'assassination', levelRange: '70-75',  section: 'elder-rustgarden', boss: 'Jeldrin & Zoff' },
+        { slug: 'elder-rustgarden-void-cascade',  name: 'Elder Rustgarden', type: 'void_cascade',  levelRange: '70-75',  section: 'elder-rustgarden' },
+        { slug: 'elder-rustgarden-spy',           name: 'Elder Rustgarden', type: 'spy',           levelRange: '70-75',  section: 'elder-rustgarden' },
+        { slug: 'elder-rustgarden-racket',        name: 'Elder Rustgarden', type: 'racket',        levelRange: '70-75',  section: 'elder-rustgarden' },
+        { slug: 'elder-rustgarden-bounties', name: { en: 'Elder Rustgarden Bounties', 'pt-BR': 'Contratos do Elder Rustgarden' }, type: 'bounty', levelRange: '70-105', section: 'elder-rustgarden', warframeDrop: 'brysko' },
+      ],
+    },
+    {
+      // wiki: https://wiki.warframe.com/w/Perita (U45)
+      slug: 'perita',
+      name: { en: 'Perita', 'pt-BR': 'Perita' },
+      faction: 'sump_dazannah',
+      levelRange: '70-75',
+      // Cropped from the wiki's U45 key art (images/Fef7832a639af61376d43a93af25dbd1.png),
+      // label removed; the wiki's own Perita.png is a small thumbnail with the name baked in.
+      image: 'assets/backgrounds/Perita.jpg',
+      spoilerLocked: true, // Unlocked via the Tau quest
+      resources: ['distilled_lashali'],
+      note: {
+        en: 'Desert moon of the Sump Dazannah, with the World-Seeder Oasis hub. After the Tau quest only Olivine is open; the other nodes unlock in the order below. Steel Path: level 170-175.',
+        'pt-BR': 'Lua desértica dos Sump Dazannah, com a central World-Seeder Oasis. Depois da jornada Tau só Olivine fica aberto; os outros nodos abrem na ordem abaixo. Percurso de Aço: nível 170-175.',
+      },
+      // Unlock order (wiki): Olivine, World-Seeder Oasis, Ooid, Coral, Silica, Basalt, Garnet.
+      nodes: [
+        { slug: 'olivine', name: 'Olivine', type: 'exterminate',        levelRange: '70-75' },
+        { slug: 'ooid',    name: 'Ooid',    type: 'sandstorm_survival', levelRange: '70-75' },
+        { slug: 'coral',   name: 'Coral',   type: 'harvest',            levelRange: '70-75' },
+        { slug: 'silica',  name: 'Silica',  type: 'engineer_defense',   levelRange: '70-75' },
+        { slug: 'basalt',  name: 'Basalt',  type: 'convoy',             levelRange: '70-75' },
+        { slug: 'garnet',  name: 'Garnet',  type: 'assassination',      levelRange: '70-75', boss: 'Ancient Thumper' },
+      ],
+    },
+  ],
 };
 
-// §20.5 — Return the planet array for whichever Star Chart tab is currently
+// §20.5: Return the planet array for whichever Star Chart tab is currently
 // active. Defaults to Origin System so older callers don't change behavior.
 function currentTabPlanets() {
   const tab = state?.starChart?.tab;
-  // Defensive: Railjack/Special are hidden with spoilers OFF — never surface
+  // Defensive: Railjack/Special/Tau are hidden with spoilers OFF, so never surface
   // their planet sets in that mode even if the tab state is somehow stale.
-  if (!state?.starChart?.showSpoilers && (tab === 'empyrean' || tab === 'special')) {
+  if (!state?.starChart?.showSpoilers && isSpoilerTab(tab)) {
     return STAR_CHART.planets;
   }
   switch (tab) {
     case 'empyrean': return STAR_CHART.proximas || [];
     case 'special':  return STAR_CHART.special || [];
+    case 'tau':      return STAR_CHART.tau || [];
     case 'origin-system':
     default:         return STAR_CHART.planets;
   }
 }
 
-// §20.5 — Given a planet slug, return which top-level Star Chart tab owns it.
+// §20.5: Given a planet slug, return which top-level Star Chart tab owns it.
 // Used by redirects (resource farm link, warframe "View on Star Chart" link)
 // to switch tabs automatically when the target lives in Railjack/Special.
 function findPlanetTab(planetSlug) {
@@ -721,12 +835,32 @@ function findPlanetTab(planetSlug) {
   if (STAR_CHART.planets.some(p => p.slug === planetSlug)) return 'origin-system';
   if ((STAR_CHART.proximas || []).some(p => p.slug === planetSlug)) return 'empyrean';
   if ((STAR_CHART.special || []).some(p => p.slug === planetSlug)) return 'special';
+  if ((STAR_CHART.tau || []).some(p => p.slug === planetSlug)) return 'tau';
   return 'origin-system';
+}
+
+// Top tabs hidden while spoilers are OFF (everything except Origin System).
+const SPOILER_TABS = new Set(['empyrean', 'special', 'tau']);
+function isSpoilerTab(tab) {
+  return SPOILER_TABS.has(tab);
+}
+
+// Whether a link target is hidden while spoilers are OFF: it lives on a hidden
+// tab, on a spoiler-locked planet (Lua, Zariman...), or (when the node is known)
+// in a spoiler-locked section (Albrecht's Laboratories, Yuvan Peak...).
+// goToStarChart() uses it to turn spoilers ON so the target is actually shown.
+function starChartTargetIsSpoiler(planetSlug, nodeSlug) {
+  if (isSpoilerTab(findPlanetTab(planetSlug))) return true;
+  const p = getPlanet(planetSlug);
+  if (!p) return false;
+  if (p.spoilerLocked) return true;
+  const n = nodeSlug ? (p.nodes || []).find(x => x.slug === nodeSlug) : null;
+  return !!(n && n.section && p.sections?.[n.section]?.spoilerLocked);
 }
 
 // Resources from the Special-tab systems are hidden with spoilers OFF (same as
 // their tabs). Open-world locations stay visible (base game).
-const SPOILER_HIDDEN_LOCATIONS = new Set(['duviri', 'hollvania', 'dark-refractory', 'misc']);
+const SPOILER_HIDDEN_LOCATIONS = new Set(['duviri', 'hollvania', 'dark-refractory', 'tau', 'misc']);
 
 // Whether a resource should be hidden while spoilers are OFF: explicit
 // spoilerLocked flag, a Special-tab location, or an Empyrean (Railjack) drop.
@@ -770,13 +904,14 @@ function warframeDropSlugs(drop) {
 // in STAR_CHART (used by the acquisition link in the Archetypes tab).
 function findWarframeDropNode(warframeSlug) {
   if (!warframeSlug) return null;
-  // Scan all systems — Origin planets, Railjack Proximas and Special regions —
+  // Scan all systems (Origin planets, Railjack Proximas and Special regions)
   // so frames dropped in Höllvania/Duviri/Dark Refractory (Temple, Oraxia,
   // Uriel, etc.) resolve too, not just Origin-System boss nodes.
   const all = [
     ...STAR_CHART.planets,
     ...(STAR_CHART.proximas || []),
     ...(STAR_CHART.special || []),
+    ...(STAR_CHART.tau || []),
   ];
   for (const planet of all) {
     for (const node of (planet.nodes || [])) {
@@ -792,6 +927,7 @@ function getPlanet(slug) {
   return STAR_CHART.planets.find(p => p.slug === slug)
       || (STAR_CHART.proximas || []).find(p => p.slug === slug)
       || (STAR_CHART.special || []).find(p => p.slug === slug)
+      || (STAR_CHART.tau || []).find(p => p.slug === slug)
       || null;
 }
 function getMissionType(slug) {
@@ -879,10 +1015,11 @@ const VARIANT_ORDER = [
   /\bmk1/i,
 ];
 
-// Display family: how the weapon is GROUPED in the picker UI. This differs
-// from the `family` field (used for riven sharing semantics) — Kuva/Tenet/
-// Coda/MK1 variants don't share rivens with their base, but visually we want
-// them nested under the parent so users can browse them together.
+// Display family: how the weapon is GROUPED in the picker UI. The `family`
+// field means "shares a Riven". Since the U45 refresh, Kuva/Tenet/Coda/MK1
+// variants carry their base weapon's family, because the wiki says Rivens work
+// on those variants (wiki: https://wiki.warframe.com/w/Riven_Mods, Notes).
+// This prefix rule is kept as a fallback for grouping.
 //
 // Rule: strip a known prefix (kuva-/tenet-/coda-/mk1-) from the slug. If a
 // weapon with the stripped slug exists as its own family, group under it.
@@ -923,7 +1060,7 @@ function weaponFamilyGroups(category, query) {
     const norm = normalizeForMatch(query);
     list = list.filter(w => normalizeForMatch(w.name).includes(norm));
   }
-  // Group by displayFamily — Kuva/Tenet/Coda/MK1 variants nest under the
+  // Group by displayFamily: Kuva/Tenet/Coda/MK1 variants nest under the
   // parent's family when the parent exists, so users can browse them together.
   const byFamily = new Map();
   list.forEach(w => {
@@ -959,19 +1096,19 @@ function toggleFamilyExpanded(family) {
 // "Recommended" panel. One short sentence per slug × side × locale.
 const RIVEN_RATIONALE = {
   damage: {
-    pos: { en: 'Universal damage multiplier — scales every weapon, stacks additively with Serration.', 'pt-BR': 'Multiplicador universal de dano — escala toda arma, soma com Serration.' },
+    pos: { en: 'Universal damage multiplier: scales every weapon, stacks additively with Serration.', 'pt-BR': 'Multiplicador universal de dano: escala toda arma, soma com Serration.' },
     neg: { en: 'Inverts damage on hit (heals enemies) at extreme rolls. Always avoid.', 'pt-BR': 'Em rolls extremos chega a curar inimigos. Sempre evite.' },
   },
   multishot: {
     pos: { en: 'Adds extra projectiles AND doubles status proc rate per shot. Strongest universal stat.', 'pt-BR': 'Adiciona projéteis extras E dobra a taxa de procs por tiro. Melhor stat universal.' },
-    neg: { en: 'Cripples DPS directly — comparable to losing Damage. Avoid.', 'pt-BR': 'Detona o DPS diretamente — equivalente a perder Damage. Evite.' },
+    neg: { en: 'Cripples DPS directly, comparable to losing Damage. Avoid.', 'pt-BR': 'Detona o DPS diretamente, equivalente a perder Damage. Evite.' },
   },
   critical_chance: {
     pos: { en: 'Probability of crit hits. Top priority on crit-base weapons (Rubico, Tiberon).', 'pt-BR': 'Probabilidade de hits críticos. Prioridade máxima em armas de crit (Rubico, Tiberon).' },
     neg: { en: 'Kills crit-based DPS. Avoid on crit weapons.', 'pt-BR': 'Acaba com o DPS de crit. Evite em armas que críticam muito.' },
   },
   critical_damage: {
-    pos: { en: 'Multiplier on crit hits. Synergizes with high Crit Chance — strong but secondary.', 'pt-BR': 'Multiplicador dos críticos. Sinérgico com alta Chance de Crítico — forte mas secundário.' },
+    pos: { en: 'Multiplier on crit hits. Synergizes with high Crit Chance. Strong but secondary.', 'pt-BR': 'Multiplicador dos críticos. Sinérgico com alta Chance de Crítico. Forte mas secundário.' },
     neg: { en: 'Reduces crit payoff. Bad on crit weapons, mild elsewhere.', 'pt-BR': 'Reduz o ganho de crítico. Ruim em armas de crit, leve nas outras.' },
   },
   status_chance: {
@@ -980,51 +1117,51 @@ const RIVEN_RATIONALE = {
   },
   status_duration: {
     pos: { en: 'Extends procs (Slash bleed, Heat armor strip, Viral). Useful but secondary.', 'pt-BR': 'Estende procs (sangramento de Corte, strip de armadura do Ígneo, Viral). Útil mas secundário.' },
-    neg: { en: 'Shorter procs — less time for stack-up effects. Mild.', 'pt-BR': 'Procs mais curtos — menos tempo pra stacks acumularem. Leve.' },
+    neg: { en: 'Shorter procs: less time for stack-up effects. Mild.', 'pt-BR': 'Procs mais curtos: menos tempo pra stacks acumularem. Leve.' },
   },
   toxin: {
-    pos: { en: 'Adds Toxin element — combines with Cold for Viral, with Electricity for Corrosive.', 'pt-BR': 'Adiciona dano Tóxico — combina com Glacial pra Viral, com Elétrico pra Corrosivo.' },
+    pos: { en: 'Adds Toxin element: combines with Cold for Viral, with Electricity for Corrosive.', 'pt-BR': 'Adiciona dano Tóxico: combina com Glacial pra Viral, com Elétrico pra Corrosivo.' },
     neg: { en: 'Reduces Toxin damage. Mild unless the build relies on a specific elemental combo.', 'pt-BR': 'Reduz dano Tóxico. Leve, a menos que a build dependa da combinação elemental.' },
   },
   heat: {
-    pos: { en: 'Adds Heat — strips armor and procs panic. Standalone strong, also combines.', 'pt-BR': 'Adiciona dano Ígneo — remove armadura e causa pânico. Forte sozinho, combina também.' },
+    pos: { en: 'Adds Heat: strips armor and procs panic. Standalone strong, also combines.', 'pt-BR': 'Adiciona dano Ígneo: remove armadura e causa pânico. Forte sozinho, combina também.' },
     neg: { en: 'Reduces Heat. Mild on most builds.', 'pt-BR': 'Reduz dano Ígneo. Leve na maioria das builds.' },
   },
   cold: {
-    pos: { en: 'Adds Cold — slows enemies and feeds Viral combos.', 'pt-BR': 'Adiciona dano Glacial — lenta inimigos e alimenta combos Virais.' },
+    pos: { en: 'Adds Cold: slows enemies and feeds Viral combos.', 'pt-BR': 'Adiciona dano Glacial: lenta inimigos e alimenta combos Virais.' },
     neg: { en: 'Reduces Cold. Mild unless slow/Viral is critical.', 'pt-BR': 'Reduz dano Glacial. Leve, a menos que slow/Viral seja crítico.' },
   },
   electricity: {
-    pos: { en: 'Adds Electricity — chains between enemies, feeds Magnetic/Corrosive/Radiation combos.', 'pt-BR': 'Adiciona dano Elétrico — encadeia entre inimigos, alimenta combos Magnético/Corrosivo/Radioativo.' },
+    pos: { en: 'Adds Electricity: chains between enemies, feeds Magnetic/Corrosive/Radiation combos.', 'pt-BR': 'Adiciona dano Elétrico: encadeia entre inimigos, alimenta combos Magnético/Corrosivo/Radioativo.' },
     neg: { en: 'Reduces Electricity. Mild on most builds.', 'pt-BR': 'Reduz dano Elétrico. Leve na maioria das builds.' },
   },
   impact: {
-    pos: { en: 'Adds Impact. Generally low-value — Slash dominates physical procs.', 'pt-BR': 'Adiciona Impacto. Geralmente fraco — Corte domina os procs físicos.' },
+    pos: { en: 'Adds Impact. 1.5× bigger since Update 45, but still low value next to Slash and elements.', 'pt-BR': 'Adiciona Colisivo. 1,5× maior desde o Update 45, mas ainda vale pouco perto de Corte e elementos.' },
     neg: { en: 'Reduces Impact. Often beneficial on Slash-focused weapons (more bleed procs).', 'pt-BR': 'Reduz Impacto. Frequentemente benéfico em armas focadas em Corte (mais sangramento).' },
   },
   puncture: {
-    pos: { en: 'Adds Puncture. Decent on armor-heavy targets, weakens enemy damage.', 'pt-BR': 'Adiciona Penetração. Bom contra armadura, enfraquece o dano inimigo.' },
-    neg: { en: 'Reduces Puncture — raises the share of desirable status procs (Slash/Corrosive). One of the best free negatives.', 'pt-BR': 'Reduz Penetração — aumenta a proporção de status bons (Corte/Corrosivo). Um dos melhores negativos grátis.' },
+    pos: { en: 'Adds Puncture. 1.5× bigger since Update 45. Decent on armored targets and weakens enemy damage.', 'pt-BR': 'Adiciona Penetração. 1,5× maior desde o Update 45. Bom contra armadura e enfraquece o dano inimigo.' },
+    neg: { en: 'Reduces Puncture: raises the share of desirable status procs (Slash/Corrosive). One of the best free negatives.', 'pt-BR': 'Reduz Penetração: aumenta a proporção de status bons (Corte/Corrosivo). Um dos melhores negativos grátis.' },
   },
   slash: {
-    pos: { en: 'Adds Slash — increases bleed proc rate, which bypasses armor entirely.', 'pt-BR': 'Adiciona Corte — aumenta a taxa de sangramento, que ignora armadura.' },
+    pos: { en: 'Adds Slash: more bleed procs, which ignore armor. 1.5× bigger since Update 45.', 'pt-BR': 'Adiciona Corte: mais sangramento, que ignora armadura. 1,5× maior desde o Update 45.' },
     neg: { en: 'Reduces Slash. Mild, can hurt bleed-focused builds.', 'pt-BR': 'Reduz Corte. Leve, pode atrapalhar builds de sangramento.' },
   },
   fire_rate: {
     pos: { en: 'More shots per second. Strong when it lets you drop Speed Trigger or equivalent.', 'pt-BR': 'Mais tiros por segundo. Forte quando permite tirar Speed Trigger ou equivalente.' },
-    neg: { en: 'Hard DPS hit — almost as bad as losing Damage. Avoid.', 'pt-BR': 'Perda forte de DPS — quase tão ruim quanto perder Damage. Evite.' },
+    neg: { en: 'Hard DPS hit, almost as bad as losing Damage. Avoid.', 'pt-BR': 'Perda forte de DPS, quase tão ruim quanto perder Damage. Evite.' },
   },
   reload_speed: {
-    pos: { en: 'Faster reload — quality of life on autos and shotguns.', 'pt-BR': 'Recarga mais rápida — qualidade de vida em autos e shotguns.' },
+    pos: { en: 'Faster reload: quality of life on autos and shotguns.', 'pt-BR': 'Recarga mais rápida: qualidade de vida em autos e shotguns.' },
     neg: { en: 'Slower reload. Annoying but rarely build-breaking.', 'pt-BR': 'Recarga mais lenta. Chato mas raramente quebra a build.' },
   },
   magazine_capacity: {
-    pos: { en: 'More rounds per mag. Niche — Magazine mods cover most cases.', 'pt-BR': 'Mais munição no carregador. Nicho — mods de magazine cobrem a maioria dos casos.' },
-    neg: { en: 'Smaller mag — free on snipers/launchers, mild on autos.', 'pt-BR': 'Carregador menor — gratuito em snipers/launchers, leve em autos.' },
+    pos: { en: 'More rounds per mag. Niche: Magazine mods cover most cases.', 'pt-BR': 'Mais munição no carregador. Nicho: mods de magazine cobrem a maioria dos casos.' },
+    neg: { en: 'Smaller mag: free on snipers/launchers, mild on autos.', 'pt-BR': 'Carregador menor: gratuito em snipers/launchers, leve em autos.' },
   },
   ammo_max: {
     pos: { en: 'More reserve ammo. Niche on ammo-hungry weapons.', 'pt-BR': 'Mais munição de reserva. Nicho em armas que gastam muito.' },
-    neg: { en: 'Less reserve ammo. Harmless on most builds (ammo pickups / mutation cover it) — a free negative.', 'pt-BR': 'Menos munição de reserva. Inofensivo na maioria das builds (pickups / mutação cobrem) — negativo grátis.' },
+    neg: { en: 'Less reserve ammo. Harmless on most builds (ammo pickups / mutation cover it), a free negative.', 'pt-BR': 'Menos munição de reserva. Inofensivo na maioria das builds (pickups / mutação cobrem), negativo grátis.' },
   },
   punch_through: {
     pos: { en: 'Bullets pierce through targets. Strong for AoE wave clear.', 'pt-BR': 'Tiros atravessam alvos. Forte pra limpar grupos.' },
@@ -1035,12 +1172,12 @@ const RIVEN_RATIONALE = {
     neg: { en: 'Slower projectiles. Annoying on bows, irrelevant on hitscan.', 'pt-BR': 'Projéteis mais lentos. Chato em arcos, irrelevante em hitscan.' },
   },
   recoil: {
-    pos: { en: 'Less recoil — minor, and it wastes a positive slot.', 'pt-BR': 'Menos recuo — leve, e desperdiça um slot positivo.' },
+    pos: { en: 'Less recoil: minor, and it wastes a positive slot.', 'pt-BR': 'Menos recuo: leve, e desperdiça um slot positivo.' },
     neg: { en: 'More recoil. Negligible on beams, bows and launchers; more noticeable on full-auto / high fire-rate weapons.', 'pt-BR': 'Mais recuo. Irrelevante em beams, arcos e launchers; mais perceptível em armas de tiro rápido (auto/burst).' },
   },
   zoom: {
-    pos: { en: 'More zoom — usually pointless outside snipers.', 'pt-BR': 'Mais zoom — geralmente inútil fora de snipers.' },
-    neg: { en: 'Less zoom. Aesthetic only — perfect free negative.', 'pt-BR': 'Menos zoom. Só estético — negativo grátis perfeito.' },
+    pos: { en: 'More zoom. Weak alone, but it splices with Damage or Critical Chance into a Weak Point trait. Shotguns can roll it since 44.0.2.', 'pt-BR': 'Mais zoom. Fraco sozinho, mas faz splicing com Dano ou Chance de Crítico e vira um trait de Ponto Fraco. Shotguns podem rolar desde o 44.0.2.' },
+    neg: { en: 'Less zoom. Aesthetic only: perfect free negative.', 'pt-BR': 'Menos zoom. Só estético: negativo grátis perfeito.' },
   },
   faction_grineer: {
     pos: { en: 'Bonus damage vs Grineer. Solid on dedicated anti-Grineer loadouts.', 'pt-BR': 'Dano bônus contra Grineer. Bom em loadouts dedicados.' },
@@ -1054,24 +1191,71 @@ const RIVEN_RATIONALE = {
     pos: { en: 'Bonus damage vs Infested. Strong on Eris/Deimos farms.', 'pt-BR': 'Dano bônus contra Infestados. Forte em farms de Eris/Deimos.' },
     neg: { en: 'Less damage vs Infested. Free if you skip Infested missions.', 'pt-BR': 'Menos dano em Infestados. Grátis se você não joga missões Infestadas.' },
   },
-  faction_corrupted: {
-    pos: { en: 'Bonus damage vs Corrupted. Niche — only matters in Void missions.', 'pt-BR': 'Dano bônus contra Corrompidos. Nicho — só importa em missões da Vazio.' },
-    neg: { en: 'Less damage vs Corrupted. Almost always free.', 'pt-BR': 'Menos dano em Corrompidos. Quase sempre grátis.' },
+  faction_orokin: {
+    pos: { en: 'Spliced (Corpus + Grineer). Bonus damage vs Orokin enemies, such as the Corrupted in the Void.', 'pt-BR': 'Splicing (Corpus + Grineer). Dano bônus contra inimigos Orokin, como os Corrompidos do Vazio.' },
+  },
+  faction_techrot: {
+    pos: { en: 'Spliced (Corpus + Infested). Bonus damage vs Techrot.', 'pt-BR': 'Splicing (Corpus + Infestados). Dano bônus contra Techrot.' },
+  },
+  faction_scaldra: {
+    pos: { en: 'Spliced (Infested + Grineer). Bonus damage vs Scaldra.', 'pt-BR': 'Splicing (Infestados + Grineer). Dano bônus contra Scaldra.' },
+  },
+  viral: {
+    pos: { en: 'Spliced (Toxin + Cold). Each Viral proc raises damage to Health. A top element for most builds.', 'pt-BR': 'Splicing (Tóxico + Glacial). Cada proc Viral aumenta o dano na Vida. Um dos melhores elementos na maioria das builds.' },
+  },
+  corrosive: {
+    pos: { en: 'Spliced (Toxin + Electricity). Corrosive procs strip armor. A top element against armored enemies.', 'pt-BR': 'Splicing (Tóxico + Elétrico). Procs Corrosivos removem armadura. Um dos melhores contra inimigos com armadura.' },
+  },
+  radiation: {
+    pos: { en: 'Spliced (Heat + Electricity). Radiation procs make enemies attack each other.', 'pt-BR': 'Splicing (Ígneo + Elétrico). Procs Radioativos fazem os inimigos atacarem uns aos outros.' },
+  },
+  magnetic: {
+    pos: { en: 'Spliced (Electricity + Cold). Magnetic procs drain shields. Best against Corpus.', 'pt-BR': 'Splicing (Elétrico + Glacial). Procs Magnéticos drenam escudos. Melhor contra Corpus.' },
+  },
+  blast: {
+    pos: { en: 'Spliced (Heat + Cold). Blast procs knock enemies down and build up to an explosion. More crowd control than damage.', 'pt-BR': 'Splicing (Ígneo + Glacial). Procs Explosivos derrubam inimigos e acumulam até uma explosão. Mais controle do que dano.' },
+  },
+  gas: {
+    pos: { en: 'Spliced (Toxin + Heat). Gas procs leave a damaging cloud. Good against groups.', 'pt-BR': 'Splicing (Tóxico + Ígneo). Procs Gasosos deixam uma nuvem que causa dano. Bom contra grupos.' },
+  },
+  status_damage: {
+    pos: { en: 'Spliced (Damage + Status Chance). Raises the damage of status effects such as bleed and toxin ticks. Best on status builds.', 'pt-BR': 'Splicing (Dano + Chance de Status). Aumenta o dano dos efeitos de status, como sangramento e Tóxico. Melhor em builds de status.' },
+  },
+  weak_point_crit: {
+    pos: { en: 'Spliced (Critical Chance + Multishot or Zoom). Extra crit chance on weak points like heads. Great on crit weapons you aim with, but you lose the two traits it came from.', 'pt-BR': 'Splicing (Chance de Crítico + Multishot ou Zoom). Chance de crítico extra em pontos fracos, como a cabeça. Ótimo em armas de crit que você mira, mas você perde os dois traits de origem.' },
+  },
+  weak_point_damage: {
+    pos: { en: 'Spliced (Damage + Multishot or Zoom). Extra damage on weak points. Good on precise weapons, little use on spray or area damage.', 'pt-BR': 'Splicing (Dano + Multishot ou Zoom). Dano extra em pontos fracos. Bom em armas precisas, pouco útil em armas de área ou de spray.' },
+  },
+  ammo_efficiency: {
+    pos: { en: 'Spliced. Some shots use no ammo. Ammo Efficiency from all sources is capped at 75% since 44.1.3.', 'pt-BR': 'Splicing. Alguns tiros não gastam munição. A Eficiência de Munição somando tudo tem limite de 75% desde o 44.1.3.' },
+  },
+  reload_holstered: {
+    pos: { en: 'Spliced. Reloads the weapon while it is put away. Quality of life only.', 'pt-BR': 'Splicing. Recarrega a arma enquanto ela está guardada. Só qualidade de vida.' },
+  },
+  heavy_attack_damage: {
+    pos: { en: 'Spliced (Heavy Attack Efficiency + Combo Count Chance). More heavy attack damage. Strong on heavy-attack builds only.', 'pt-BR': 'Splicing (Eficiência de Ataque Pesado + Chance de Acúmulo de Combo). Mais dano no ataque pesado. Forte só em builds de ataque pesado.' },
+  },
+  slam_damage: {
+    pos: { en: 'Spliced (Damage + Attack Speed). More slam attack damage. Niche: only slam builds use it.', 'pt-BR': 'Splicing (Dano + Velocidade de Ataque). Mais dano no ataque slam. Nicho: só builds de slam usam.' },
+  },
+  parry_angle: {
+    pos: { en: 'Spliced (Attack Speed + Range). Wider blocking angle. Minor, and blocking is capped at 180° since Update 45.', 'pt-BR': 'Splicing (Velocidade de Ataque + Alcance). Ângulo de bloqueio maior. Pouco útil, e o bloqueio tem limite de 180° desde o Update 45.' },
   },
   combo_duration: {
     pos: { en: 'Longer combo window between hits. Niche on heavy-attack builds.', 'pt-BR': 'Janela de combo mais longa. Nicho em builds de ataque pesado.' },
-    neg: { en: 'Shorter combo window. Mostly fine — combo builds quickly.', 'pt-BR': 'Janela mais curta. Quase sempre ok — combo enche rápido.' },
+    neg: { en: 'Shorter combo window. Mostly fine: combo builds quickly.', 'pt-BR': 'Janela mais curta. Quase sempre ok: combo enche rápido.' },
   },
   combo_count_chance: {
     pos: { en: 'Extra combo per hit. Strong on heavy-attack and combo-scaling builds.', 'pt-BR': 'Combo extra por hit. Forte em builds de ataque pesado e escalonamento.' },
     neg: { en: 'Less combo per hit. Mild on most non-heavy builds.', 'pt-BR': 'Menos combo por hit. Leve em builds que não usam ataque pesado.' },
   },
   initial_combo: {
-    pos: { en: 'Starts the combo counter higher — front-loads heavy-attack damage.', 'pt-BR': 'Inicia o contador de combo mais alto — antecipa dano de ataque pesado.' },
-    neg: { en: 'Lower initial combo. Neutral — combo builds quickly.', 'pt-BR': 'Combo inicial menor. Neutro — combo enche rápido.' },
+    pos: { en: 'Starts the combo counter higher: front-loads heavy-attack damage.', 'pt-BR': 'Inicia o contador de combo mais alto: antecipa dano de ataque pesado.' },
+    neg: { en: 'Lower initial combo. Neutral: combo builds quickly.', 'pt-BR': 'Combo inicial menor. Neutro: combo enche rápido.' },
   },
   attack_speed: {
-    pos: { en: 'More swings per second. Multiplicative with other modifiers — strong universally.', 'pt-BR': 'Mais ataques por segundo. Multiplicativo com outros bônus — forte universalmente.' },
+    pos: { en: 'More swings per second. Multiplicative with other modifiers: strong universally.', 'pt-BR': 'Mais ataques por segundo. Multiplicativo com outros bônus: forte universalmente.' },
     neg: { en: 'Slower swings. Hurts DPS and combo-building. Avoid.', 'pt-BR': 'Ataques mais lentos. Atrapalha DPS e geração de combo. Evite.' },
   },
   range: {
@@ -1079,26 +1263,28 @@ const RIVEN_RATIONALE = {
     neg: { en: 'Shorter reach. Mild on long weapons, painful on daggers.', 'pt-BR': 'Menos alcance. Leve em armas longas, ruim em adagas.' },
   },
   heavy_attack_eff: {
-    pos: { en: 'Heavy attacks consume less combo — enables spammable heavies.', 'pt-BR': 'Ataque pesado consome menos combo — permite spam.' },
+    pos: { en: 'Heavy attacks consume less combo: enables spammable heavies.', 'pt-BR': 'Ataque pesado consome menos combo: permite spam.' },
     neg: { en: 'Heavy attacks burn more combo. Mild on non-heavy builds.', 'pt-BR': 'Ataque pesado gasta mais combo. Leve em builds normais.' },
   },
   heavy_attack_windup: {
-    pos: { en: 'Faster heavy charge. Quality of life on Tennokai and heavy-attack builds.', 'pt-BR': 'Carga mais rápida no ataque pesado. Qualidade de vida em Tennokai e ataque pesado.' },
+    pos: { en: 'Spliced (Heavy Attack Efficiency + Combo Duration). Faster heavy charge. Quality of life on Tennokai and heavy-attack builds.', 'pt-BR': 'Splicing (Eficiência de Ataque Pesado + Duração do Combo). Carga mais rápida no ataque pesado. Qualidade de vida em Tennokai e ataque pesado.' },
     neg: { en: 'Slower charge. Annoying on heavy builds, irrelevant on normal.', 'pt-BR': 'Carga mais lenta. Chato em builds de pesado, irrelevante nas normais.' },
   },
   finisher_damage: {
     pos: { en: 'More damage on finishers. Useful for stealth and Parazon builds.', 'pt-BR': 'Mais dano em execuções. Útil em builds furtivas e de Parazon.' },
-    neg: { en: 'Less finisher damage. Neutral — finishers usually 1-shot anyway.', 'pt-BR': 'Menos dano em execuções. Neutro — execução geralmente mata em 1 hit.' },
+    neg: { en: 'Less finisher damage. Neutral: finishers usually 1-shot anyway.', 'pt-BR': 'Menos dano em execuções. Neutro: execução geralmente mata em 1 hit.' },
   },
 };
 
 // Generic recommendations shown when no specific weapon is selected.
-// These are universal tier opinions — concrete weapon-specific picks live
+// These are universal tier opinions. Concrete weapon-specific picks live
 // in the weapon entry's preferred_positive / wasted_positive / preferred_negative.
+// Kept in line with RIVEN_STATS tiers: Damage is C (not an ideal positive) and
+// Ammo Maximum is a free negative (it used to be listed as one to avoid).
 const UNIVERSAL_RECS = {
-  positive: ['critical_chance', 'critical_damage', 'multishot', 'damage', 'toxin'],
-  freeNegative: ['zoom', 'recoil', 'impact'],
-  avoidNegative: ['damage', 'multishot', 'critical_chance', 'critical_damage', 'ammo_max'],
+  positive: ['critical_chance', 'critical_damage', 'multishot', 'status_chance', 'toxin'],
+  freeNegative: ['zoom', 'recoil', 'impact', 'ammo_max'],
+  avoidNegative: ['damage', 'multishot', 'critical_chance', 'critical_damage', 'status_chance', 'fire_rate'],
 };
 
 function rivenRationale(slug, side /* 'pos' | 'neg' */) {
@@ -1144,12 +1330,44 @@ function effectivePosTier(slug, weapon) {
     if (weapon.wasted_positive && weapon.wasted_positive[slug]) {
       return weapon.wasted_positive[slug];
     }
+    // Spliced traits that depend on another stat (Weak Point Critical Chance on
+    // a status weapon that wastes Critical Chance) are wasted the same way.
+    if (def.linkedTo && weapon.wasted_positive && weapon.wasted_positive[def.linkedTo]) {
+      return weapon.wasted_positive[def.linkedTo];
+    }
   }
   return def.posTier;
 }
 
+// Splicing advice (Riven Splicer, U44.1): which recipes this roll can make and
+// what each one costs. A splice consumes both traits and adds the spliced trait
+// plus one random trait (a random curse if one of the two was the curse). A
+// Riven holds only one spliced trait. `lost` = consumed positives that are
+// worth more for this weapon than the spliced result; `weak` = the result is
+// below B-tier for this weapon, so splicing gains little.
+// wiki: https://wiki.warframe.com/w/Riven_Splicer (44.1)
+function rivenSpliceOptions(filled, weapon, category) {
+  if (filled.some(s => RIVEN_STATS[s.slug] && RIVEN_STATS[s.slug].spliced)) return [];
+  const bySlug = new Map(filled.map(s => [s.slug, s]));
+  const options = [];
+  RIVEN_SPLICE_RECIPES.forEach(r => {
+    const a = bySlug.get(r.a);
+    const b = bySlug.get(r.b);
+    const def = RIVEN_STATS[r.out];
+    if (!a || !b || !def) return;
+    if (category && !def.cats.includes(category)) return;
+    const tier = effectivePosTier(r.out, weapon);
+    const outW = RIVEN_TIER_WEIGHTS[tier] || 0;
+    const lost = [a, b]
+      .filter(s => !isStatNegative(s) && (RIVEN_TIER_WEIGHTS[effectivePosTier(s.slug, weapon)] || 0) > outW)
+      .map(s => s.slug);
+    options.push({ a: r.a, b: r.b, out: r.out, tier, lost, weak: outW < RIVEN_TIER_WEIGHTS.B, usesCurse: isStatNegative(a) || isStatNegative(b) });
+  });
+  return options;
+}
+
 // Quão bom é recoil como NEGATIVO depende do tipo de arma. Avaliado em 3 camadas
-// (ordem importa — keyword de modo de disparo é ambígua):
+// (ordem importa, keyword de modo de disparo é ambígua):
 //   1) CLASSE inerentemente sem recuo de mira (beam, bow, crossbow, sniper, thrown,
 //      speargun, launcher contínuo Held) → freebie ('beneficial'), qualquer modo.
 //   2) Disparo SUSTENTADO (auto/burst/semi) em rifle/pistol/shotgun → recuo atrapalha
@@ -1185,11 +1403,7 @@ function scoreRiven({ stats, weaponSlug }) {
 
   const weapon = resolvedWeapon(weaponSlug);
 
-  // Roll quality: without a weapon, we have no calibration → 1.0 fixed.
-  // With a weapon, we use disposition as a proxy: stats on high-disposition
-  // weapons (●●●●●) roll bigger, so a "good roll" there is harder to achieve.
-  // For now we just bias the maxPossible — actual roll-value calibration
-  // (comparing input vs. wiki max tables) is v3.1.
+  // Legacy constant from the v3 plan; roll size is handled by the MagnitudeFactor below.
   const rollQuality = 1.0;
 
   let sumPositives = 0;
@@ -1224,14 +1438,16 @@ function scoreRiven({ stats, weaponSlug }) {
   else bestShape = 0;
   const maxPossible = (p * RIVEN_TIER_WEIGHTS.S * rollQuality) + bestNeg + bestShape;
 
-  // MagnitudeFactor (§8.5): quão forte o roll é vs. o máximo da arma, normalizado
-  // por disposition. Só conta positivos desejáveis (S/A) com base conhecida e valor
-  // preenchido. Sem arma/disposition/valores → 1.0 (não penaliza). Efeito real ~±10%
-  // (o grosso da nota vem da combinação de stats, não da magnitude).
+  // MagnitudeFactor (§8.5): how strong the roll is vs. the top of its range for
+  // this weapon class. Since Hotfix 44.1.3 every Riven uses the same disposition
+  // (RIVEN_DISPOSITION = 1.2), so only the class (rifle/shotgun/pistol/archgun/
+  // melee) changes the range. Only desirable positives (S/A) with a known base
+  // and a typed value count. No weapon or no values -> 1.0 (no penalty). The
+  // effect is small on purpose: the stat combination drives the score.
   let rollStrength = null;
   let magFactor = 1.0;
-  if (weapon && weapon.disposition) {
-    const table = RIVEN_BASE_VALUES[rivenBaseClass(weapon.category)] || {};
+  if (weapon) {
+    const table = RIVEN_BASE_VALUES[rivenBaseClass(weapon)] || {};
     const cfg = rivenConfigFactor(p, n);
     const factors = [];
     positives.forEach(s => {
@@ -1241,12 +1457,12 @@ function scoreRiven({ stats, weaponSlug }) {
       if (!base) return;                               // utilitário/faction sem base → ignora
       const val = Math.abs(parseFloat(s.value));
       if (!val || !isFinite(val)) return;              // sem valor → ignora
-      const expectedMax = base * 1.1 * weapon.disposition * cfg;
+      const expectedMax = base * 1.1 * RIVEN_DISPOSITION * cfg;
       factors.push(Math.max(0, Math.min(1, val / expectedMax)));
     });
     if (factors.length) {
       rollStrength = factors.reduce((a, b) => a + b, 0) / factors.length;
-      // §8.5: a força do roll AJUSTA a nota (~±10–20%), não a domina — o grosso vem
+      // §8.5: a força do roll AJUSTA a nota (~±10–20%), não a domina: o grosso vem
       // da combinação de stats. Mapeia [0,1] -> [0.8,1.0] (antes era multiplicador
       // direto: um roll 67% cortava 33% da nota, o que afundava armas de disposition
       // alta tipo Torid mesmo com combinação god-roll).
@@ -1265,8 +1481,8 @@ function scoreRiven({ stats, weaponSlug }) {
     verdict,
     shapeKey,
     rollStrength,                                  // 0–1 (null se não calibrável)
-    disposition: weapon ? (weapon.disposition || null) : null,
     incarnonMode: !!(weapon && weapon.incarnon && state.riven.incarnonMode),
+    splices: rivenSpliceOptions(filled, weapon, weapon ? weapon.category : state.riven.category),
     weapon: weapon ? { slug: weapon.slug, name: weapon.name } : null,
     breakdown: filled.map(s => {
       const sign = rivenStatSign(s);
@@ -1343,11 +1559,28 @@ const RIVEN_STAT_ALIASES = {
   heavy_attack_windup:['carregamento de ataque pesado', 'heavy attack wind up', 'heavy attack windup'],
   finisher_damage:   ['dano de execucao', 'finisher damage'],
   // Facção: o Riven mostra "Dano contra X" (in-game) além do "Dano em X" do
-  // catálogo — sem o alias "contra", "Dano contra Infestados" caía em `damage`.
+  // catálogo: sem o alias "contra", "Dano contra Infestados" caía em `damage`.
   faction_grineer:   ['dano em grineer', 'dano contra grineer', 'damage to grineer', 'damage vs grineer', 'damage against grineer'],
   faction_corpus:    ['dano em corpus', 'dano contra corpus', 'damage to corpus', 'damage vs corpus', 'damage against corpus'],
   faction_infested:  ['dano em infestados', 'dano contra infestados', 'damage to infested', 'damage vs infested', 'damage against infested'],
-  faction_corrupted: ['dano em corrompidos', 'dano contra corrompidos', 'damage to corrupted', 'damage vs corrupted', 'damage against corrupted'],
+  // Spliced traits (44.1). "Corrupted" stays as an alias of the Orokin trait.
+  faction_orokin:    ['dano em orokin', 'dano contra orokin', 'damage to orokin', 'damage vs orokin', 'damage against orokin', 'dano em corrompidos', 'dano contra corrompidos', 'damage to corrupted', 'damage vs corrupted'],
+  faction_techrot:   ['dano em techrot', 'dano contra techrot', 'damage to techrot', 'damage vs techrot', 'damage against techrot'],
+  faction_scaldra:   ['dano em scaldra', 'dano contra scaldra', 'damage to scaldra', 'damage vs scaldra', 'damage against scaldra'],
+  viral:             ['dano viral', 'viral', 'viral damage'],
+  corrosive:         ['dano corrosivo', 'corrosivo', 'corrosive', 'corrosive damage'],
+  radiation:         ['dano radioativo', 'dano de radiacao', 'radiacao', 'radiation', 'radiation damage'],
+  magnetic:          ['dano magnetico', 'magnetico', 'magnetic', 'magnetic damage'],
+  blast:             ['dano explosivo', 'explosivo', 'blast', 'blast damage'],
+  gas:               ['dano gasoso', 'dano de gas', 'gas', 'gas damage'],
+  status_damage:     ['dano de status', 'status damage'],
+  weak_point_crit:   ['chance de critico em ponto fraco', 'weak point critical chance', 'weakpoint critical chance', 'weak point crit chance'],
+  weak_point_damage: ['dano em ponto fraco', 'weak point damage', 'weakpoint damage'],
+  ammo_efficiency:   ['eficiencia de municao', 'ammo efficiency'],
+  reload_holstered:  ['recarga com a arma guardada', 'reload while holstered', 'magazine reload while holstered'],
+  heavy_attack_damage: ['dano de ataque pesado', 'heavy attack damage', 'melee damage on heavy attack', 'damage on heavy attack'],
+  slam_damage:       ['dano de ataque slam', 'slam attack damage', 'slam damage'],
+  parry_angle:       ['angulo de aparo', 'parry angle'],
 };
 
 const RIVEN_LABEL_INDEX = (() => {
@@ -1390,7 +1623,7 @@ function matchStatLabel(label) {
   for (const entry of RIVEN_LABEL_INDEX) {
     if (entry.key === norm) return { slug: entry.slug, confidence: 1.0 };
   }
-  // 2. Substring / prefix match — pick the MOST SPECIFIC candidate (smallest
+  // 2. Substring / prefix match: pick the MOST SPECIFIC candidate (smallest
   //    length difference). Without this, "Damage to Infeste" (OCR-cut "d")
   //    would match `damage` first via norm.startsWith, missing the better
   //    `damage to infested` (faction_infested) hit later in the index.
@@ -1407,7 +1640,7 @@ function matchStatLabel(label) {
     }
   }
   if (bestSub) return { slug: bestSub.slug, confidence: 0.85 };
-  // 3. Levenshtein fallback — but require the first word to be close.
+  // 3. Levenshtein fallback, but require the first word to be close.
   // This prevents "Chance de Status" from collapsing onto "Chance de Crítico"
   // through pure char-edit distance: both start with "Chance" so first-word
   // gate passes, but the *full* distance is then judged tightly (≤2 edits).
@@ -1436,15 +1669,15 @@ function parseRivenOcrText(text) {
   // in the browser console when something looks off.
   try { console.log('[Riven OCR] raw text:\n' + text); } catch (e) {}
 
-  // STRUCTURAL parse. Every Riven stat value carries a marker — "+", "−"/"-",
+  // STRUCTURAL parse. Every Riven stat value carries a marker: "+", "−"/"-",
   // or "x" (faction-damage multiplier). The mastery-rank requirement ("MR 14")
   // and the weapon name do NOT. So we flatten the text, drop the MR line, then
   // tokenize by those markers and take everything up to the NEXT marker as the
-  // label. This is robust to however the OCR wraps lines — stats glued onto one
+  // label. This is robust to however the OCR wraps lines: stats glued onto one
   // line, a value split from its name across lines ("+48.9%\nToxin"), and the
   // element status icons (☠/❄/🔥…) the OCR renders as junk between the value and
   // the name (matchStatLabel normalizes those away). A bare number with no
-  // marker — the weapon name's, the MR line's, or an icon misread as digits —
+  // marker (the weapon name's, the MR line's, or an icon misread as digits)
   // is never treated as a stat value, so it can't steal a real stat's number.
   let flat = text.replace(/\r?\n/g, ' ');
   flat = flat.replace(/\b(?:MR|Mastery\s+Rank)\.?\s*\d+\b/gi, ' ');
@@ -1487,7 +1720,7 @@ function parseRivenOcrText(text) {
     if (!match) continue;
     if (seen.has(match.slug)) continue;
 
-    // Per-stat valid value range — most riven stats are percentages between
+    // Per-stat valid value range: most riven stats are percentages between
     // 5–500%, but melee Range / Combo Duration / Initial Combo use meters,
     // seconds, or a small integer, faction damage is a multiplier or a small
     // %, and Punch Through is in meters. Per-stat min/max override the defaults.
@@ -1496,7 +1729,7 @@ function parseRivenOcrText(text) {
     const maxVal = def && typeof def.maxVal === 'number' ? def.maxVal : 500;
 
     // Recovery: a value well over the stat's known typical ceiling usually got
-    // an extra leading digit injected by the OCR — e.g. "+95.7% Weapon Recoil"
+    // an extra leading digit injected by the OCR, e.g. "+95.7% Weapon Recoil"
     // misread as "195.7". Strip the leading digit if the result lands in range.
     if (
       def && typeof def.typicalMax === 'number'
@@ -1505,7 +1738,7 @@ function parseRivenOcrText(text) {
     ) {
       const stripped = parseFloat(rawValue.substring(1));
       if (isFinite(stripped) && stripped >= minVal && stripped <= def.typicalMax) {
-        try { console.log(`[Riven OCR] stripped leading digit — ${value} → ${stripped} (typical max for ${match.slug}: ${def.typicalMax})`); } catch (e) {}
+        try { console.log(`[Riven OCR] stripped leading digit: ${value} → ${stripped} (typical max for ${match.slug}: ${def.typicalMax})`); } catch (e) {}
         value = stripped;
       }
     }
@@ -1551,7 +1784,7 @@ function detectWeaponFromOcr(rawText) {
     if (!norm) continue;
     for (const w of allWeapons) {
       const wNorm = normalizeForMatch(w.name);
-      // The riven name format is "<WeaponName> <RivenSuffix>" — so the OCR
+      // The riven name format is "<WeaponName> <RivenSuffix>", so the OCR
       // line should START with the weapon name. That's the strong match.
       // `includes` is a weaker fallback for when OCR adds garbage prefix or
       // the weapon name appears inside the riven suffix (e.g. the suffix
@@ -1576,7 +1809,7 @@ function detectWeaponFromOcr(rawText) {
   if (best) {
     try { console.log(`[Riven OCR] weapon auto-detected: ${best.name} (slug=${best.slug})`); } catch (e) {}
   } else {
-    try { console.log('[Riven OCR] weapon not detected — user can pick manually'); } catch (e) {}
+    try { console.log('[Riven OCR] weapon not detected, user can pick manually'); } catch (e) {}
   }
   return best;
 }
@@ -1705,7 +1938,7 @@ async function runRivenOcr(file, rollIdx) {
     let text = null;
     let engine = null;
 
-    // 1) Google Vision via Cloudflare Function (/api/ocr). Melhor precisão — lê
+    // 1) Google Vision via Cloudflare Function (/api/ocr). Melhor precisão: lê
     //    até foto de monitor. Cai no Tesseract em qualquer falha (sem key, 404
     //    no dev local sem Function, erro/quota).
     roll.imageState = 'processing';
@@ -1944,11 +2177,8 @@ function renderRivenWeaponBtn(rollIdx) {
   name.textContent = w.name;
   const meta = document.createElement('span');
   meta.className = 'weapon-btn-meta';
-  meta.textContent = `${w.type} · MR ${w.mastery_rank} · `;
-  const dots = document.createElement('span');
-  dots.className = 'dots';
-  dots.textContent = dispositionLabel(w.disposition);
-  meta.appendChild(dots);
+  // No disposition dots: since Hotfix 44.1.3 every Riven uses the same value.
+  meta.textContent = `${w.type} · MR ${w.mastery_rank}`;
   if (roll.weaponAutoDetected) {
     const autoBadge = document.createElement('span');
     autoBadge.className = 'weapon-btn-auto';
@@ -2152,11 +2382,6 @@ function renderWeaponList() {
     badge.title = t('weapon_family_more_variants');
     header.appendChild(badge);
 
-    const dots = document.createElement('span');
-    dots.className = 'weapon-list-dots';
-    dots.textContent = dispositionLabel(base.disposition);
-    header.appendChild(dots);
-
     header.addEventListener('click', () => {
       toggleFamilyExpanded(g.family);
       renderWeaponList();
@@ -2182,11 +2407,6 @@ function buildWeaponListRow(w, indented) {
   name.className = 'weapon-list-name';
   name.textContent = w.name;
   row.appendChild(name);
-
-  const dots = document.createElement('span');
-  dots.className = 'weapon-list-dots';
-  dots.textContent = dispositionLabel(w.disposition);
-  row.appendChild(dots);
 
   row.addEventListener('click', () => {
     state.weaponPicker.selected = w.slug;
@@ -2223,7 +2443,7 @@ function renderWeaponDetail() {
   sub.textContent = `${w.type} · ${t('weapon_cat_' + w.category)}`;
   panel.appendChild(sub);
 
-  // Weapon image from the wiki — hides gracefully on failure.
+  // Weapon image from the wiki, hides gracefully on failure.
   const imgUrl = weaponImageUrl(w);
   if (imgUrl) {
     const imgWrap = document.createElement('div');
@@ -2243,7 +2463,8 @@ function renderWeaponDetail() {
   const rows = [
     [t('weapon_mr_label'), `MR ${w.mastery_rank}`],
     [t('weapon_type_label'), w.type],
-    [t('weapon_disposition_label'), `${dispositionLabel(w.disposition)} (${w.disposition.toFixed(2)})`, 'disp-dots'],
+    // Same value for every weapon since Hotfix 44.1.3 (note below the grid).
+    [t('weapon_disposition_label'), `${RIVEN_DISPOSITION_DOTS} ${RIVEN_DISPOSITION.toFixed(1)}`, 'disp-dots'],
   ];
   rows.forEach(([label, value, cls]) => {
     const r = document.createElement('div');
@@ -2260,7 +2481,12 @@ function renderWeaponDetail() {
   });
   panel.appendChild(grid);
 
-  // Preferred / wasted / negatives sections — only render if present
+  const dispNote = document.createElement('p');
+  dispNote.className = 'weapon-detail-disp-note';
+  dispNote.textContent = t('weapon_disposition_note');
+  panel.appendChild(dispNote);
+
+  // Preferred / wasted / negatives sections: only render if present
   const buildChipSection = (titleKey, entries, kind /* 'pos' | 'neg' */) => {
     if (!entries || Object.keys(entries).length === 0) return;
     const section = document.createElement('div');
@@ -2284,7 +2510,7 @@ function renderWeaponDetail() {
     panel.appendChild(section);
   };
 
-  // Family variants — show clickable chips of other variants that share the
+  // Family variants: show clickable chips of other variants that share the
   // same riven family. A single-variant family doesn't get the section.
   const familyVariants = weaponsInFamily(w.family).filter(v => v.slug !== w.slug);
   if (familyVariants.length > 0) {
@@ -2301,7 +2527,7 @@ function renderWeaponDetail() {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'weapon-family-chip';
-      chip.textContent = `${v.name} · ${dispositionLabel(v.disposition)}`;
+      chip.textContent = v.name;
       chip.title = `MR ${v.mastery_rank}`;
       chip.addEventListener('click', () => {
         state.weaponPicker.selected = v.slug;

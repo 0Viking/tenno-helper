@@ -1,5 +1,5 @@
 /* ========================================================================
-   Credits — header button + modal
+   Credits: header button + modal
    ======================================================================== */
 
 .credits-button {
@@ -94,7 +94,7 @@
 }
 .credits-section:last-child { margin-bottom: 0; }
 
-/* Disclaimer da Digital Extremes — destacado no topo do modal */
+/* Disclaimer da Digital Extremes: destacado no topo do modal */
 .credits-disclaimer {
   margin: 0 0 24px;
   padding: 14px 18px;

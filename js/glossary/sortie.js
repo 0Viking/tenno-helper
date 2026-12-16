@@ -53,15 +53,15 @@ const ARB_RULES = [
     d: { en: 'Lose all health and you die instantly. In a squad, allies revive you with 5 Resurgence Tokens (dropped by drones); solo, death is final for the run.',
          'pt-BR': 'Perdeu toda a vida, morre na hora. Em squad, aliados revivem com 5 Resurgence Tokens (dropados pelos drones); solo, a morte é definitiva.' } },
   { t: { en: 'Arbitration Drones', 'pt-BR': 'Arbitragem Drones' },
-    d: { en: 'They tether nearby enemies and make them invulnerable (magenta aura). Up to 5 at once, 10 m range — kill them first. Punch-through, AoE or big-hitbox guns help.',
-         'pt-BR': 'Prendem inimigos próximos e os deixam invulneráveis (aura magenta). Até 5 por vez, alcance 10 m — mate-os primeiro. Punch-through, AoE ou armas de hitbox grande ajudam.' } },
+    d: { en: 'They tether nearby enemies and make them invulnerable (magenta aura). Up to 5 at once, 10 m range. Kill them first. Punch-through, AoE or big-hitbox guns help.',
+         'pt-BR': 'Prendem inimigos próximos e os deixam invulneráveis (aura magenta). Até 5 por vez, alcance 10 m. Mate-os primeiro. Punch-through, AoE ou armas de hitbox grande ajudam.' } },
 ];
 
 const ARB_DETAILS = [
   { t: { en: 'Rotation', 'pt-BR': 'Rotação' },
     d: { en: 'A new node every hour; only endless mission types. Enemies start at level 60–80.', 'pt-BR': 'Um nodo novo a cada hora; só tipos infinitos. Inimigos começam no nível 60–80.' } },
   { t: { en: 'Reward rounds', 'pt-BR': 'Rodadas de recompensa' },
-    d: { en: 'Rotate AABBCC… — the longer you stay, the better the pool.', 'pt-BR': 'Giram em AABBCC… — quanto mais tempo, melhor o pool.' } },
+    d: { en: 'Rotate AABBCC… The longer you stay, the better the pool.', 'pt-BR': 'Giram em AABBCC… Quanto mais tempo, melhor o pool.' } },
   { t: { en: 'Vitus Essence', 'pt-BR': 'Vitus Essence' },
     d: { en: 'The currency: 1 per completed round (+6% drop from drones), plus 50 000 credits on completion.', 'pt-BR': 'A moeda: 1 por rodada concluída (+6% de drop nos drones), além de 50.000 créditos ao completar.' } },
   { t: { en: 'Rotation drops', 'pt-BR': 'Drops de rotação' },
@@ -71,7 +71,7 @@ const ARB_DETAILS = [
 ];
 
 const ARB_TIPS = [
-  { en: 'Kill the drones on sight — while they live, nearby enemies are immortal.', 'pt-BR': 'Mate os drones assim que aparecem — enquanto vivos, os inimigos perto ficam imortais.' },
+  { en: 'Kill the drones on sight: while they live, nearby enemies are immortal.', 'pt-BR': 'Mate os drones assim que aparecem: enquanto vivos, os inimigos perto ficam imortais.' },
   { en: 'Don’t go down: no bleedout, and reviving needs a squad + tokens. Bring survivability (Adaptation, dashes, healing).', 'pt-BR': 'Não vá ao chão: sem bleedout, e reviver exige squad + tokens. Leve sobrevivência (Adaptation, dashes, cura).' },
   { en: 'Galvanized mods (huge weapon upgrades) are the main reason to farm Vitus Essence here.', 'pt-BR': 'Os mods Galvanized (upgrades enormes de arma) são o principal motivo pra farmar Vitus Essence aqui.' },
 ];

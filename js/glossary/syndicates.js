@@ -53,7 +53,7 @@ function renderSyndicateSection() {
     base:    { en: 'The 6 faction syndicates', 'pt-BR': 'Os 6 sindicatos de facção' },
     baseS:   { en: 'Pledge to one at a time. Standing ripples out: allies gain +50%, opposed lose −50%, enemies lose −100%.', 'pt-BR': 'Você se compromete com um por vez. A Reputação respinga: aliados ganham +50%, opostos perdem −50%, inimigos perdem −100%.' },
     neutral: { en: 'Neutral syndicates', 'pt-BR': 'Sindicatos neutros' },
-    neutralS:{ en: 'No enemies, each with its own daily cap — join them as you reach their content.', 'pt-BR': 'Sem inimigos, cada um com seu próprio cap diário — entre neles conforme alcança o conteúdo.' },
+    neutralS:{ en: 'No enemies, each with its own daily cap. Join them as you reach their content.', 'pt-BR': 'Sem inimigos, cada um com seu próprio cap diário. Entre neles conforme alcança o conteúdo.' },
     spoiler: { en: 'Late-game syndicates', 'pt-BR': 'Sindicatos de fim de jogo' },
     tips:    { en: 'Good to know', 'pt-BR': 'Bom saber' },
     hide:    { en: 'Hide spoilers', 'pt-BR': 'Ocultar spoilers' },
@@ -112,11 +112,11 @@ const CRIT_STATS = [
 
 const CRIT_TIERS = [
   { c: '#e8c04a', t: { en: 'Tier 1 · Yellow', 'pt-BR': 'Tier 1 · Amarelo' }, cc: { en: 'CC up to 100%', 'pt-BR': 'CC até 100%' },
-    d: { en: 'A normal crit — damage × CD.', 'pt-BR': 'Crítico normal — dano × CD.' }, ex: 'CD 2,0× → ×2,0' },
+    d: { en: 'A normal crit: damage × CD.', 'pt-BR': 'Crítico normal: dano × CD.' }, ex: 'CD 2,0× → ×2,0' },
   { c: '#e0823c', t: { en: 'Tier 2 · Orange', 'pt-BR': 'Tier 2 · Laranja' }, cc: { en: 'CC above 100%', 'pt-BR': 'CC acima de 100%' },
-    d: { en: 'Big crit — the crit bonus is doubled.', 'pt-BR': 'Crítico grande — o bônus do crítico é dobrado.' }, ex: 'CD 2,0× → ×3,0' },
+    d: { en: 'Big crit: the crit bonus is doubled.', 'pt-BR': 'Crítico grande: o bônus do crítico é dobrado.' }, ex: 'CD 2,0× → ×3,0' },
   { c: '#d2483a', t: { en: 'Tier 3 · Red', 'pt-BR': 'Tier 3 · Vermelho' }, cc: { en: 'CC 200%+', 'pt-BR': 'CC 200%+' },
-    d: { en: 'Super crit — the crit bonus is tripled.', 'pt-BR': 'Crítico supremo — o bônus do crítico é triplicado.' }, ex: 'CD 2,0× → ×4,0' },
+    d: { en: 'Super crit: the crit bonus is tripled.', 'pt-BR': 'Crítico supremo: o bônus do crítico é triplicado.' }, ex: 'CD 2,0× → ×4,0' },
 ];
 
 // multiplicador efetivo por tier = 1 + T×(CD−1). r1/r2/r3 = vermelho com ! / !! / !!!
@@ -130,19 +130,20 @@ const CRIT_DETAILS = [
   { t: { en: 'Above 100% CC', 'pt-BR': 'Acima de 100% de CC' },
     d: { en: 'Every hit is a guaranteed crit; the excess becomes the chance to tier up. E.g. 150% CC → all hits crit and 50% turn orange.', 'pt-BR': 'Todo tiro vira crítico garantido; o excedente vira a chance de subir de tier. Ex.: 150% de CC → todos critam e 50% viram laranja.' } },
   { t: { en: 'CC and CD multiply each other', 'pt-BR': 'CC e CD se multiplicam' },
-    d: { en: 'Tiering up re-applies the CD bonus (the part above ×1) — orange doubles it, red triples it (multiplier = 1 + T × (CD − 1)). So CC past 100% raises your damage, not just how often you crit — that’s why crit weapons stack both. See the table above.', 'pt-BR': 'Subir de tier reaplica o bônus do CD (a parte acima de ×1) — laranja dobra, vermelho triplica (multiplicador = 1 + T × (CD − 1)). Por isso CC acima de 100% aumenta o dano, não só a frequência — e armas de crit sobem os dois juntos. Veja a tabela acima.' } },
+    d: { en: 'Tiering up re-applies the CD bonus (the part above ×1): orange doubles it, red triples it (multiplier = 1 + T × (CD − 1)). So CC past 100% raises your damage, not just how often you crit. That’s why crit weapons stack both. See the table above.', 'pt-BR': 'Subir de tier reaplica o bônus do CD (a parte acima de ×1): laranja dobra, vermelho triplica (multiplicador = 1 + T × (CD − 1)). Por isso CC acima de 100% aumenta o dano, não só a frequência, e armas de crit sobem os dois juntos. Veja a tabela acima.' } },
   { t: { en: 'The “!” in-game', 'pt-BR': 'Os “!” no jogo' },
-    d: { en: 'Past red (tier 3) the colour stops changing, so each extra tier adds an exclamation mark — red !, red !!, then red !!! (tier 6, around 500%+ CC). More marks = even more damage.', 'pt-BR': 'Passado o vermelho (tier 3), a cor para de mudar — aí cada tier a mais coloca um “!”: vermelho !, vermelho !!, e vermelho !!! (tier 6, com CC lá por ~500%+). Mais “!” = ainda mais dano.' } },
-  { t: { en: 'Headshots', 'pt-BR': 'Tiros na cabeça' },
-    d: { en: 'Have their own multiplier that stacks on top of the crit — and some effects (e.g. Harrow’s Covenant) boost crit chance on headshots.', 'pt-BR': 'Têm multiplicador próprio que empilha por cima do crítico — e alguns efeitos (ex.: Covenant da Harrow) aumentam a CC na cabeça.' } },
+    d: { en: 'Past red (tier 3) the colour stops changing, so each extra tier adds an exclamation mark: red !, red !!, then red !!! (tier 6, around 500%+ CC). More marks = even more damage.', 'pt-BR': 'Passado o vermelho (tier 3), a cor para de mudar. Aí cada tier a mais coloca um “!”: vermelho !, vermelho !!, e vermelho !!! (tier 6, com CC lá por ~500%+). Mais “!” = ainda mais dano.' } },
+  // wiki: https://wiki.warframe.com/w/Enemy_Body_Parts (U44: "On Headshot" triggers converted to "On Weakpoint")
+  { t: { en: 'Weak points (headshots)', 'pt-BR': 'Pontos fracos (tiros na cabeça)' },
+    d: { en: 'Heads and other weak spots (glowing parts, Banshee’s Sonar spots) have their own multiplier that stacks on top of the crit, and some effects (e.g. Harrow’s Covenant) boost crit chance on them. Since Update 44, many effects that said “On Headshot” now say “On Weak Point”, so they also work on non-head weak points.', 'pt-BR': 'A cabeça e outros pontos fracos (partes brilhantes, pontos do Sonar da Banshee) têm multiplicador próprio que empilha por cima do crítico, e alguns efeitos (ex.: Covenant da Harrow) aumentam a CC neles. Desde o Update 44, muitos efeitos que diziam “On Headshot” agora dizem “On Weak Point”, então valem também em pontos fracos fora da cabeça.' } },
   { t: { en: 'Boosting it', 'pt-BR': 'Como aumentar' },
     d: { en: 'CC mods (Point Strike +150%, Galvanized Scope…), CD mods (Vital Sense +120%, Bladed Rounds…), arcanes (Avenger/Crepuscular) and Rivens.', 'pt-BR': 'Mods de CC (Point Strike +150%, Galvanized Scope…), de CD (Vital Sense +120%, Bladed Rounds…), arcanos (Avenger/Crepuscular) e Rivens.' } },
 ];
 
 const CRIT_TIPS = [
-  { en: 'Crit weapons want CC and CD together — they multiply each other, so raising both beats focusing one.', 'pt-BR': 'Armas de crit querem CC e CD juntos — eles se multiplicam, então subir os dois rende mais que focar um.' },
-  { en: 'Passing 100% (orange) and 200% (red) are huge damage jumps — worth chasing.', 'pt-BR': 'Passar de 100% (laranja) e 200% (vermelho) são saltos enormes de dano — vale a pena buscar.' },
-  { en: 'Headshots multiply on top of crits — great on snipers and precision weapons.', 'pt-BR': 'Headshots multiplicam por cima do crit — ótimos em snipers e armas de precisão.' },
-  { en: 'Status weapons (low crit, high status) don’t want crit — invest in Status Chance instead.', 'pt-BR': 'Armas de status (crit baixo, status alto) não querem crit — invista em Chance de Status.' },
+  { en: 'Crit weapons want CC and CD together: they multiply each other, so raising both beats focusing one.', 'pt-BR': 'Armas de crit querem CC e CD juntos: eles se multiplicam, então subir os dois rende mais que focar um.' },
+  { en: 'Passing 100% (orange) and 200% (red) are huge damage jumps, worth chasing.', 'pt-BR': 'Passar de 100% (laranja) e 200% (vermelho) são saltos enormes de dano. Vale a pena buscar.' },
+  { en: 'Weak point hits (headshots) multiply on top of crits: great on snipers and precision weapons.', 'pt-BR': 'Acertos em ponto fraco (headshots) multiplicam por cima do crit: ótimos em snipers e armas de precisão.' },
+  { en: 'Status weapons (low crit, high status) don’t want crit. Invest in Status Chance instead.', 'pt-BR': 'Armas de status (crit baixo, status alto) não querem crit. Invista em Chance de Status.' },
 ];
 

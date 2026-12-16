@@ -1,4 +1,4 @@
-// Glossário — Orokin Ducats. Moeda do Baro Ki'Teer; vem de vender peças Prime.
+// Glossário: Orokin Ducats. Moeda do Baro Ki'Teer; vem de vender peças Prime.
 // Dados da wiki (wiki.warframe.com/w/Ducats + Baro_Ki'Teer).
 const DUCATS_VALUES = [
   { r: { en: 'Common (bronze)', 'pt-BR': 'Comum (bronze)' }, v: '15', c: '#b08d57' },
@@ -19,15 +19,15 @@ function renderDucatsSection() {
     what: { en: 'What they are', 'pt-BR': 'O que são' },
     intro: { en: 'Orokin Ducats are a currency used almost only to buy from Baro Ki’Teer, the Void Trader. You earn them by exchanging Prime gear you don’t need.', 'pt-BR': 'Ducados Orokin são uma moeda usada quase só pra comprar do Baro Ki’Teer, o Mercador do Void. Você os ganha trocando equipamento Prime que não precisa.' },
     get: { en: 'How to get them', 'pt-BR': 'Como conseguir' },
-    getText: { en: 'Sell Prime parts and blueprints at a Ducat Kiosk — found in the Concourse of any Relay (open any time, no need for Baro). A part’s value depends on its rarity in the relic that drops it:', 'pt-BR': 'Venda peças e diagramas Prime num Quiosque de Ducados — fica no Concourse de qualquer Relay (aberto sempre, sem precisar do Baro). O valor de uma peça depende da raridade dela na relíquia que a dropa:' },
+    getText: { en: 'Sell Prime parts and blueprints at a Ducat Kiosk, found in the Concourse of any Relay (open any time, no need for Baro). A part’s value depends on its rarity in the relic that drops it:', 'pt-BR': 'Venda peças e diagramas Prime num Quiosque de Ducados: fica no Concourse de qualquer Relay (aberto sempre, sem precisar do Baro). O valor de uma peça depende da raridade dela na relíquia que a dropa:' },
     val: { en: 'Rarity', 'pt-BR': 'Raridade' },
     duc: { en: 'Ducats', 'pt-BR': 'Ducados' },
-    reprint: { en: 'A few reissued parts whose rarity was lowered are worth 25 or 65 instead — edge cases, not the norm.', 'pt-BR': 'Algumas peças reeditadas com raridade reduzida valem 25 ou 65 — exceções, não a regra.' },
+    reprint: { en: 'A few reissued parts whose rarity was lowered are worth 25 or 65 instead. Edge cases, not the norm.', 'pt-BR': 'Algumas peças reeditadas com raridade reduzida valem 25 ou 65. Exceções, não a regra.' },
     baro: { en: 'Baro Ki’Teer (the Void Trader)', 'pt-BR': 'Baro Ki’Teer (o Mercador do Void)' },
-    baroText: { en: 'A merchant obsessed with rare Orokin goods. He visits a random Relay every 2 weeks (14 days) and stays for 48 hours, selling rotating stock — Primed Mods, Vandal/Wraith/Prisma weapons, cosmetics, arcanes and special blueprints — for Ducats + Credits. His stock changes every visit and is unpredictable.', 'pt-BR': 'Um mercador obcecado por raridades Orokin. Ele visita um Relay aleatório a cada 2 semanas (14 dias) e fica 48 horas, vendendo um estoque rotativo — Mods Primed, armas Vandal/Wraith/Prisma, cosméticos, arcanos e diagramas especiais — por Ducados + Créditos. O estoque muda a cada visita e é imprevisível.' },
+    baroText: { en: 'A merchant obsessed with rare Orokin goods. He visits a random Relay every 2 weeks (14 days) and stays for 48 hours, selling rotating stock (Primed Mods, Vandal/Wraith/Prisma weapons, cosmetics, arcanes and special blueprints) for Ducats + Credits. His stock changes every visit and is unpredictable.', 'pt-BR': 'Um mercador obcecado por raridades Orokin. Ele visita um Relay aleatório a cada 2 semanas (14 dias) e fica 48 horas, vendendo um estoque rotativo (Mods Primed, armas Vandal/Wraith/Prisma, cosméticos, arcanos e diagramas especiais) por Ducados + Créditos. O estoque muda a cada visita e é imprevisível.' },
     tips: { en: 'New-player tips', 'pt-BR': 'Dicas pra quem começa' },
-    tip1: { en: 'Once you’ve built a Prime item, sell its duplicate parts at the kiosk — or <span class="gloss-link" onclick="goToGlossarySection(\'platinum-trading\')">trade them for platinum</span> (the premium currency).', 'pt-BR': 'Depois de construir um item Prime, venda as peças duplicadas no quiosque — ou <span class="gloss-link" onclick="goToGlossarySection(\'platinum-trading\')">troque por platina</span> (a moeda premium).' },
-    tip2: { en: 'Build a Ducat + Credit stockpile before Baro arrives — he only stays 2 days.', 'pt-BR': 'Junte Ducados + Créditos antes do Baro chegar — ele só fica 2 dias.' },
+    tip1: { en: 'Once you’ve built a Prime item, sell its duplicate parts at the kiosk, or <span class="gloss-link" onclick="goToGlossarySection(\'platinum-trading\')">trade them for platinum</span> (the premium currency).', 'pt-BR': 'Depois de construir um item Prime, venda as peças duplicadas no quiosque, ou <span class="gloss-link" onclick="goToGlossarySection(\'platinum-trading\')">troque por platina</span> (a moeda premium).' },
+    tip2: { en: 'Build a Ducat + Credit stockpile before Baro arrives: he only stays 2 days.', 'pt-BR': 'Junte Ducados + Créditos antes do Baro chegar: ele só fica 2 dias.' },
     tip3: { en: 'Type “when baro” in Region/Relay chat to see where and when he shows up next.', 'pt-BR': 'Digite “when baro” no chat de Região/Relay pra ver onde e quando ele aparece.' },
   };
 

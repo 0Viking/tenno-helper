@@ -24,7 +24,7 @@ const MISSION_TYPES = {
   void_cascade:     { name: { en: 'Void Cascade',     'pt-BR': 'Cascata do Void'     }, color: '#c8a8e0' },
   void_flood:       { name: { en: 'Void Flood',       'pt-BR': 'Inundação do Void'   }, color: '#7fa8e0' },
   void_armageddon:  { name: { en: 'Void Armageddon',  'pt-BR': 'Armagedom do Void'   }, color: '#e8a85a' },
-  // §20.5 — Railjack-specific mission types
+  // §20.5: Railjack-specific mission types
   skirmish:         { name: { en: 'Skirmish',         'pt-BR': 'Escaramuça'          }, color: '#b888ff' },
   volatile:         { name: { en: 'Volatile',         'pt-BR': 'Volátil'             }, color: '#e85a5a' },
   orphix:           { name: { en: 'Orphix',           'pt-BR': 'Orphix'              }, color: '#c8a8e0' },
@@ -32,7 +32,7 @@ const MISSION_TYPES = {
   // Open-world (Plains / Orb Vallis / Cambion Drift) activity types
   free_roam:        { name: { en: 'Free Roam',        'pt-BR': 'Mundo Aberto'        }, color: '#6abf8a' },
   bounty:           { name: { en: 'Bounty',           'pt-BR': 'Contrato'            }, color: '#d8a24a' },
-  // Special tab — Höllvania (1999) unique mission types + Dark Refractory modes.
+  // Special tab: Höllvania (1999) unique mission types + Dark Refractory modes.
   // These only ever surface as filter chips on the Special tab (chips are
   // scoped to the mission types present in the active tab's nodes).
   faceoff:             { name: { en: 'Faceoff',             'pt-BR': 'Faceoff'             }, color: '#d14545' },
@@ -42,12 +42,23 @@ const MISSION_TYPES = {
   temporal_archimedea: { name: { en: 'Temporal Archimedea', 'pt-BR': 'Archimedea Temporal' }, color: '#c8a8e0' },
   descendia:           { name: { en: 'The Descendia',       'pt-BR': 'A Descendia'         }, color: '#e89c4a' },
   perita_rebellion:    { name: { en: 'The Perita Rebellion','pt-BR': 'A Rebelião Perita'   }, color: '#b888ff' },
-  // Weekly endgame in the Sanctum Anatomica (Albrecht's Laboratories, Deimos) —
+  // Weekly endgame in the Sanctum Anatomica (Albrecht's Laboratories, Deimos),
   // sibling to Temporal Archimedea. Surfaces as a chip on the Origin System tab.
   deep_archimedea:     { name: { en: 'Deep Archimedea',     'pt-BR': 'Archimedea Profunda' }, color: '#a88ad4' },
   shrine_defense:      { name: { en: 'Shrine Defense',      'pt-BR': 'Defesa do Santuário'  }, color: '#d4a84d' },
   follies_hunt:        { name: { en: "Follie's Hunt",       'pt-BR': "Follie's Hunt"         }, color: '#b56b66' },
   abyssal_zone:        { name: { en: 'Abyssal Zone',        'pt-BR': 'Zona Abissal'          }, color: '#8b4a8b' },
+  // Update 44.1: 6-player level 999+ mode started from Cephalon Melica on Yuvan Peak (Earth).
+  // wiki: https://wiki.warframe.com/w/The_Icebind (U44.1)
+  icebind:             { name: { en: 'The Icebind',         'pt-BR': 'The Icebind'           }, color: '#9fd8f0' },
+  // Update 45: Tau System mission types (Fornax and Perita). Only surface as chips on the Tau tab.
+  // wiki: https://wiki.warframe.com/w/Fornax, https://wiki.warframe.com/w/Perita (U45)
+  mayhem:              { name: { en: 'Mayhem',              'pt-BR': 'Mayhem'                }, color: '#ff6f91' },
+  racket:              { name: { en: 'Racket',              'pt-BR': 'Racket'                }, color: '#f08a5d' },
+  sandstorm_survival:  { name: { en: 'Sandstorm Survival',  'pt-BR': 'Sobrevivência na Tempestade de Areia' }, color: '#e0c39a' },
+  harvest:             { name: { en: 'Harvest',             'pt-BR': 'Colheita'              }, color: '#6fcf9f' },
+  engineer_defense:    { name: { en: 'Engineer Defense',    'pt-BR': 'Defesa do Engenheiro'  }, color: '#5fc8e8' },
+  convoy:              { name: { en: 'Convoy',              'pt-BR': 'Comboio'               }, color: '#7f9fe8' },
   // Tipos que aparecem nos locais de drop das relíquias (Railjack / Duviri / Dark Refractory)
   caches:              { name: { en: 'Caches',              'pt-BR': 'Caches'                }, color: '#7fb8d4' },
   rush:                { name: { en: 'Rush',                'pt-BR': 'Rush'                  }, color: '#e89c4a' },
@@ -56,7 +67,7 @@ const MISSION_TYPES = {
 };
 
 // Factions for Star Chart UI (colored tint per faction). NOTE: there's an
-// existing top-level FACTIONS const for Status Effects translations — keep
+// existing top-level FACTIONS const for Status Effects translations: keep
 // this one prefixed (SC_) so they don't collide as JS `const`s.
 const SC_FACTIONS = {
   grineer:   { name: { en: 'Grineer',     'pt-BR': 'Grineer'      }, color: '#d2845a' },
@@ -66,12 +77,16 @@ const SC_FACTIONS = {
   corrupted: { name: { en: 'Corrupted',   'pt-BR': 'Corrompidos'  }, color: '#b888ff' },
   sentient:  { name: { en: 'Sentient',    'pt-BR': 'Sentientes'   }, color: '#e07b8a' },
   murmur:    { name: { en: 'The Murmur',  'pt-BR': 'O Murmúrio'   }, color: '#8a5acc' },
-  // §20.5 — used by Veil Proxima (Grineer + Corpus mixed) to drive the
+  // §20.5: used by Veil Proxima (Grineer + Corpus mixed) to drive the
   // purple corrupted-style card. Shares the Corrupted hue intentionally.
   mixed:     { name: { en: 'Mixed',        'pt-BR': 'Misto'        }, color: '#b888ff' },
+  // Update 45 Tau System factions (Fornax / Perita).
+  // wiki: https://wiki.warframe.com/w/Fornax, https://wiki.warframe.com/w/Perita (U45)
+  fornax_drowners: { name: { en: 'Fornax Drowners', 'pt-BR': 'Fornax Drowners' }, color: '#5fa8d8' },
+  sump_dazannah:   { name: { en: 'Sump Dazannah',   'pt-BR': 'Sump Dazannah'   }, color: '#d8a868' },
 };
 
-// Resource rarities — used for the colored dot on pills and the badge in the modal.
+// Resource rarities: used for the colored dot on pills and the badge in the modal.
 const SC_RARITIES = {
   common:    { name: { en: 'Common',    'pt-BR': 'Comum'    }, color: '#8a8a8a' },
   uncommon:  { name: { en: 'Uncommon',  'pt-BR': 'Incomum'  }, color: '#5fa363' },
@@ -79,7 +94,7 @@ const SC_RARITIES = {
   special:   { name: { en: 'Special',   'pt-BR': 'Especial' }, color: '#b888ff' },
 };
 
-// Resource categories — used for the filter chips in the global all-resources
+// Resource categories: used for the filter chips in the global all-resources
 // list. A resource's `category` field is its functional grouping (separate
 // from rarity, which only drives the badge color).
 const SC_CATEGORIES = {
@@ -93,7 +108,7 @@ const SC_CATEGORIES = {
   special:     { name: { en: 'Special',    'pt-BR': 'Especial'     }, color: '#e89c4a' },
 };
 
-// Filter chip order — 'all' is always first; rest follows SC_CATEGORIES order.
+// Filter chip order: 'all' is always first; rest follows SC_CATEGORIES order.
 const SC_RESOURCE_FILTERS = ['all', 'common', 'uncommon', 'rare', 'research', 'currency', 'syndicate', 'open-world', 'special'];
 
 function getResourceCategory(slug) {
@@ -105,7 +120,7 @@ function resourceCategoryName(slug) {
   return c.name[state.locale] || c.name[DEFAULT_LOCALE] || slug;
 }
 
-// Locations (tabs in the wiki) — shown as a pill on each resource card.
+// Locations (tabs in the wiki): shown as a pill on each resource card.
 const SC_LOCATIONS = {
   'star-chart':        { name: { en: 'Star Chart',        'pt-BR': 'Mapa Estelar'    }, color: '#5ec0e8' },
   'plains-of-eidolon': { name: { en: 'Plains of Eidolon', 'pt-BR': 'Planícies de Eidolon' }, color: '#d4b25a' },
@@ -114,10 +129,12 @@ const SC_LOCATIONS = {
   'duviri':            { name: { en: 'Duviri',            'pt-BR': 'Duviri'          }, color: '#e87878' },
   'hollvania':         { name: { en: 'Höllvania 1999',    'pt-BR': 'Höllvania 1999'  }, color: '#7fb88a' },
   'dark-refractory':   { name: { en: 'Dark Refractory',   'pt-BR': 'Refratário Sombrio' }, color: '#e89c4a' },
-  'misc':              { name: { en: 'Miscellaneous',     'pt-BR': 'Diversos'        }, color: '#8a8a8a' },
+  // Update 45: Fornax and Perita resources (Tau tab, hidden while spoilers are OFF).
+  'tau':               { name: { en: 'Tau System',        'pt-BR': 'Sistema Tau'     }, color: '#3fd8b8' },
+  'misc':            { name: { en: 'Miscellaneous',     'pt-BR': 'Diversos'        }, color: '#8a8a8a' },
 };
 
-// Source tags (title + group from the wiki Lua) — shown as smaller pills.
+// Source tags (title + group from the wiki Lua): shown as smaller pills.
 // An item's `sources` array typically contains 1-2 entries: a primary (e.g. 'mining', 'fishing', 'heist-drops')
 // and optionally a sub-source (e.g. 'gems-blue', 'parts').
 const SC_SOURCES = {
@@ -176,7 +193,7 @@ function sourceName(key) {
 }
 
 // Resources keyed by slug. recommendedFarm.{planet,node} must point to nodes
-// in STAR_CHART — the modal renders that as a clickable link to drill into.
+// in STAR_CHART: the modal renders that as a clickable link to drill into.
 // Icon images are hotlinked from the Warframe wiki (pattern:
 // https://wiki.warframe.com/images/<PascalCaseName>.png).
 // ── Void Relics ─────────────────────────────────────────────────────────────

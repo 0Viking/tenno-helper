@@ -1,4 +1,4 @@
-// Glossário — Archon Shards (Fragmentos de Archon). Dados da wiki (wiki.warframe.com/w/Archon_Shard).
+// Glossário: Archon Shards (Fragmentos de Archon). Dados da wiki (wiki.warframe.com/w/Archon_Shard).
 // Tauforged = ×1,5 sobre a versão normal. Cores fundidas (Topaz/Violet/Emerald) via Coalescent Fusion.
 const SHARD_TYPES = [
   { key: 'crimson', ac: '#e0473a', ic: 'CrimsonArchonShard.png?f2048', tic: 'TauforgedCrimsonArchonShard.png?7b876',
@@ -61,20 +61,23 @@ const SHARD_TYPES = [
 const SHARD_DEIMOS = { en: 'Deimos · Sanctum', 'pt-BR': 'Deimos · Sanctum' };
 const SHARD_SOURCES = [
   { t: { en: 'Archon Hunts', 'pt-BR': 'Caçada aos Archons' }, cad: { en: 'weekly', 'pt-BR': 'semanal' },
-    d: { en: 'One guaranteed shard per weekly hunt — 80% normal, 20% Tauforged (the Tauforged chance climbs +20% each week you don’t get one, ~40% effective). Crimson from Amar, Amber from Nira, Azure from Boreal.', 'pt-BR': 'Um fragmento garantido por caçada semanal — 80% normal, 20% Tauforged (a chance de Tauforged sobe +20% a cada semana sem tirar, ~40% efetivo). Carmesim do Amar, Âmbar da Nira, Azure do Boreal.' },
+    d: { en: 'One guaranteed shard per weekly hunt: 80% normal, 20% Tauforged (the Tauforged chance climbs +20% each week you don’t get one, ~40% effective). Crimson from Amar, Amber from Nira, Azure from Boreal.', 'pt-BR': 'Um fragmento garantido por caçada semanal: 80% normal, 20% Tauforged (a chance de Tauforged sobe +20% a cada semana sem tirar, ~40% efetivo). Carmesim do Amar, Âmbar da Nira, Azure do Boreal.' },
     link: { gloss: 'archon-hunts', label: { en: 'Archon Hunts', 'pt-BR': 'Caçada aos Archons' } } },
   { t: { en: 'Netracells', 'pt-BR': 'Netracells' }, cad: { en: 'weekly', 'pt-BR': 'semanal' },
     d: { en: 'Sanctum Anatomica, 5 runs a week: 52.5% normal / 12.5% Tauforged each (a random Crimson/Amber/Azure).', 'pt-BR': 'Sanctum Anatomica, 5 partidas por semana: 52,5% normal / 12,5% Tauforged cada (um Carmesim/Âmbar/Azure aleatório).' },
     link: { star: 'deimos', label: SHARD_DEIMOS, f: ['bounty'] } },
   { t: { en: 'Deep Archimedea', 'pt-BR': 'Deep Archimedea' }, cad: { en: 'weekly', 'pt-BR': 'semanal' },
-    d: { en: 'Weekly endgame challenge from the Sanctum Anatomica — harder tiers reward more Tauforged (the Legendary pool is 50% Tauforged).', 'pt-BR': 'Desafio semanal de fim de jogo no Sanctum Anatomica — tiers mais difíceis dão mais Tauforged (o pool Lendário é 50% Tauforged).' },
+    d: { en: 'Weekly endgame challenge from the Sanctum Anatomica. Harder tiers reward more Tauforged (the Legendary pool is 50% Tauforged).', 'pt-BR': 'Desafio semanal de fim de jogo no Sanctum Anatomica. Tiers mais difíceis dão mais Tauforged (o pool Lendário é 50% Tauforged).' },
     link: { star: 'deimos', label: SHARD_DEIMOS, f: ['bounty'] } },
   { t: { en: 'Temporal Archimedea', 'pt-BR': 'Temporal Archimedea' }, cad: { en: 'weekly', 'pt-BR': 'semanal' },
-    d: { en: 'The 1999 weekly endgame — can reward Fused (Topaz/Violet/Emerald) and Tauforged shards directly.', 'pt-BR': 'O endgame semanal de 1999 — pode dar fragmentos Fundidos (Topázio/Violeta/Esmeralda) e Tauforged direto.' },
+    d: { en: 'The 1999 weekly endgame. Can reward Fused (Topaz/Violet/Emerald) and Tauforged shards directly.', 'pt-BR': 'O endgame semanal de 1999. Pode dar fragmentos Fundidos (Topázio/Violeta/Esmeralda) e Tauforged direto.' },
     link: { star: 'hollvania', label: { en: 'Höllvania', 'pt-BR': 'Höllvania' }, f: ['temporal_archimedea'] } },
   { t: { en: 'Bird 3 (Cavia)', 'pt-BR': 'Bird 3 (Cavia)' }, cad: { en: 'vendor', 'pt-BR': 'loja' },
     d: { en: 'At Rank 5 (Illuminate) in the Sanctum Anatomica, buy one rotating Crimson/Amber/Azure each week for 30,000 Standing.', 'pt-BR': 'No Rank 5 (Illuminate) do Sanctum Anatomica, compre um Carmesim/Âmbar/Azure rotativo por semana por 30.000 de Reputação.' },
     link: { star: 'deimos', label: SHARD_DEIMOS, f: ['bounty'] } },
+  // wiki: https://wiki.warframe.com/w/The_Icebind (chest tables, 44.1) ; https://wiki.warframe.com/w/Archon_Shard
+  { t: { en: 'The Icebind', 'pt-BR': 'The Icebind' }, cad: { en: 'weekly', 'pt-BR': 'semanal' },
+    d: { en: 'New in Update 44.1: the 6-player mode on Yuvan Peak (3 Cryobells a week). Its chests can hold a Crimson, Amber or Azure shard (11.67% each in the completion chest, 3.33% each in side-objective chests).', 'pt-BR': 'Novo no Update 44.1: o modo de 6 jogadores em Yuvan Peak (3 Cryobells por semana). Os baús podem ter um fragmento Carmesim, Âmbar ou Azure (11,67% cada no baú de conclusão, 3,33% cada nos baús de objetivo secundário).' } },
   { t: { en: 'Other', 'pt-BR': 'Outros' }, cad: { en: 'various', 'pt-BR': 'vários' },
     d: { en: 'The 1999 Calendar (normal shards) and Steel Path’s The Descendia (after Infernum 21).', 'pt-BR': 'O Calendário de 1999 (fragmentos normais) e A Descendia no Percurso de Aço (após Infernum 21).' } },
 ];
@@ -106,7 +109,7 @@ function renderArchonShardsSection() {
   const W = 'https://wiki.warframe.com/images/';
   const SH = Object.fromEntries(SHARD_TYPES.map(s => [s.key, s]));
   const numLoc = s => (loc === 'pt-BR' ? String(s).replace(/\./g, ',') : String(s));
-  const fmt = v => (v == null ? '—' : (typeof v === 'object' ? L(v) : numLoc(v)));
+  const fmt = v => (v == null ? '-' : (typeof v === 'object' ? L(v) : numLoc(v)));
   const img = (s, tau) => `<img class="shard-ic${tau ? ' is-tau' : ''}" src="${W}${tau ? s.tic : s.ic}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
   // Colore os nomes de elemento já escapados e prefixa o ícone local do status.
   const decorate = html => {
@@ -121,22 +124,22 @@ function renderArchonShardsSection() {
 
   const T = {
     what: { en: 'What they are', 'pt-BR': 'O que são' },
-    intro: { en: 'Archon Shards are permanent stat boosts you socket into a Warframe — they never wear off, but you can pull them out and re-slot them anytime (for a small Helminth cost, below). Every frame has 5 shard slots, unlocked with the Helminth Archon Shard Segment (blueprint from the Veilbreaker quest), and you can stack the same bonus across several shards.', 'pt-BR': 'Fragmentos de Archon são bônus permanentes de atributo que você encaixa num Warframe — não expiram, mas dá pra removê-los e reencaixá-los quando quiser (por um pequeno custo no Helminth, abaixo). Todo frame tem 5 slots de fragmento, desbloqueados com o Segmento de Fragmento de Archon do Helminth (diagrama da quest Veilbreaker), e você pode empilhar o mesmo bônus em vários fragmentos.' },
+    intro: { en: 'Archon Shards are permanent stat boosts you socket into a Warframe: they never wear off, but you can pull them out and re-slot them anytime (for a small Helminth cost, below). Every frame has 5 shard slots, unlocked with the Helminth Archon Shard Segment (blueprint from the Veilbreaker quest), and you can stack the same bonus across several shards.', 'pt-BR': 'Fragmentos de Archon são bônus permanentes de atributo que você encaixa num Warframe: não expiram, mas dá pra removê-los e reencaixá-los quando quiser (por um pequeno custo no Helminth, abaixo). Todo frame tem 5 slots de fragmento, desbloqueados com o Segmento de Fragmento de Archon do Helminth (diagrama da quest Veilbreaker), e você pode empilhar o mesmo bônus em vários fragmentos.' },
     theShards: { en: 'The six shards', 'pt-BR': 'Os seis fragmentos' },
     fusedTag: { en: 'fused', 'pt-BR': 'fundido' },
-    tau: { en: 'Tauforged shards (brighter, with a crystalline glow) give 50% stronger bonuses than the normal version — every value in the Tauforged column is ×1.5.', 'pt-BR': 'Fragmentos Tauforged (mais brilhantes, com brilho cristalino) dão bônus 50% mais fortes que a versão normal — cada valor na coluna Tauforged é ×1,5.' },
+    tau: { en: 'Tauforged shards (brighter, with a crystalline glow) give 50% stronger bonuses than the normal version: every value in the Tauforged column is ×1.5.', 'pt-BR': 'Fragmentos Tauforged (mais brilhantes, com brilho cristalino) dão bônus 50% mais fortes que a versão normal: cada valor na coluna Tauforged é ×1,5.' },
     effects: { en: 'Effects (normal vs Tauforged)', 'pt-BR': 'Efeitos (normal vs Tauforged)' },
     effCol: { en: 'Effect', 'pt-BR': 'Efeito' },
     normCol: { en: 'Normal', 'pt-BR': 'Normal' },
     tauCol: { en: 'Tauforged', 'pt-BR': 'Tauforged' },
-    pick: { en: 'Each socketed shard grants one of these — your pick.', 'pt-BR': 'Cada fragmento encaixado concede um destes — você escolhe.' },
+    pick: { en: 'Each socketed shard grants one of these. Your pick.', 'pt-BR': 'Cada fragmento encaixado concede um destes. Você escolhe.' },
     howToGet: { en: 'How to get them', 'pt-BR': 'Como conseguir' },
     fusion: { en: 'Fusion (Coalescent & Ascent)', 'pt-BR': 'Fusão (Coalescent & Ascent)' },
-    fusionReq: { en: 'Fusion needs the Helminth Coalescent Segment (blueprint from Bird 3 at Rank 2 — Researcher, 30,000 Standing). Only normal+normal or Tauforged+Tauforged can be fused, and fusion is permanent.', 'pt-BR': 'A fusão precisa do Segmento Coalescent do Helminth (diagrama do Bird 3 no Rank 2 — Researcher, 30.000 de Reputação). Só dá pra fundir normal+normal ou Tauforged+Tauforged, e a fusão é permanente.' },
-    coalescent: { en: 'Coalescent Fusion — two primaries into a fused color:', 'pt-BR': 'Coalescent Fusion — duas primárias numa cor fundida:' },
-    ascentSub: { en: 'Ascent Fusion — three of the same color into one Tauforged:', 'pt-BR': 'Ascent Fusion — três da mesma cor em um Tauforged:' },
+    fusionReq: { en: 'Fusion needs the Helminth Coalescent Segment (blueprint from Bird 3 at Rank 2: Researcher, 30,000 Standing). Only normal+normal or Tauforged+Tauforged can be fused, and fusion is permanent.', 'pt-BR': 'A fusão precisa do Segmento Coalescent do Helminth (diagrama do Bird 3 no Rank 2: Researcher, 30.000 de Reputação). Só dá pra fundir normal+normal ou Tauforged+Tauforged, e a fusão é permanente.' },
+    coalescent: { en: 'Coalescent Fusion (two primaries into a fused color):', 'pt-BR': 'Coalescent Fusion (duas primárias numa cor fundida):' },
+    ascentSub: { en: 'Ascent Fusion (three of the same color into one Tauforged):', 'pt-BR': 'Ascent Fusion (três da mesma cor em um Tauforged):' },
     stela: { en: 'Stela & unsocketing', 'pt-BR': 'Stela & remoção' },
-    stelaNote: { en: 'Stela is a resource from Albrecht’s Laboratories, spent on fusion: 50 for Coalescent, 100 for Ascent. Removing a socketed shard refunds it but costs Helminth secretions — 15% (30% for Tauforged), each color drawing a different secretion.', 'pt-BR': 'Stela é um recurso dos Laboratórios de Albrecht, gasto na fusão: 50 no Coalescent, 100 no Ascent. Remover um fragmento encaixado o devolve, mas custa secreções do Helminth — 15% (30% pra Tauforged), cada cor puxando uma secreção diferente.' },
+    stelaNote: { en: 'Stela is a resource from Albrecht’s Laboratories, spent on fusion: 50 for Coalescent, 100 for Ascent. Removing a socketed shard refunds it but costs Helminth secretions: 15% (30% for Tauforged), each color drawing a different secretion.', 'pt-BR': 'Stela é um recurso dos Laboratórios de Albrecht, gasto na fusão: 50 no Coalescent, 100 no Ascent. Remover um fragmento encaixado o devolve, mas custa secreções do Helminth: 15% (30% pra Tauforged), cada cor puxando uma secreção diferente.' },
   };
 
   const cards = SHARD_TYPES.map(s =>

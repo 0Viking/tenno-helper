@@ -8,6 +8,7 @@ function renderStarChartGlossary() {
   const bySlug = {};
   (STAR_CHART.planets || []).forEach(p => { bySlug[p.slug] = p; });
   (STAR_CHART.special || []).forEach(p => { bySlug[p.slug] = p; });
+  (STAR_CHART.tau || []).forEach(p => { bySlug[p.slug] = p; });
 
   const facColor = p => (p && p.faction && SC_FACTIONS[p.faction] && SC_FACTIONS[p.faction].color) || '#b888ff';
 
@@ -33,7 +34,7 @@ function renderStarChartGlossary() {
     `<div class="sc-jstep"><span class="sc-jstep-t">${esc(L(s.t))}</span><span class="sc-jstep-d">${esc(L(s.d))}</span></div>`
   ).join('');
 
-  // Destinos especiais — com proteção contra spoilers.
+  // Destinos especiais, com proteção contra spoilers.
   const showSpoilers = !!(state.starChart && state.starChart.showSpoilers);
   const card = sp => {
     const p = bySlug[sp.slug];
@@ -140,8 +141,8 @@ const MR_PERKS = [
 ];
 
 const MR_TIPS = [
-  { en: 'Rank each unique item to 30 once before selling it — that’s how MR rises, and you keep it after selling.',
-    'pt-BR': 'Ranqueie cada item único até 30 uma vez antes de vender — é assim que o MR sobe, e você o mantém depois de vender.' },
+  { en: 'Rank each unique item to 30 once before selling it: that’s how MR rises, and you keep it after selling.',
+    'pt-BR': 'Ranqueie cada item único até 30 uma vez antes de vender: é assim que o MR sobe, e você o mantém depois de vender.' },
   { en: 'Variants count separately: base, Prime, Vandal, Wraith and MK1 each grant mastery.',
     'pt-BR': 'Variantes contam separado: base, Prime, Vandal, Wraith e MK1 dão mastery cada uma.' },
   { en: 'MR matters most early (capacity + gates); later it’s mostly prestige and higher caps.',

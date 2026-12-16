@@ -15,7 +15,7 @@ function renderArcanesSection() {
 
   const T = {
     how: { en: 'How they work', 'pt-BR': 'Como funcionam' },
-    trigger: { en: 'Each arcane fires on a condition — on kill, on headshot, when damaged, on energy pickup — with a % chance. Many stack up to a cap.', 'pt-BR': 'Cada arcano dispara numa condição — ao abater, no headshot, ao tomar dano, ao pegar orb de energia — com uma % de chance. Muitos acumulam até um limite.' },
+    trigger: { en: 'Each arcane fires on a condition (on kill, on weak point hit, when damaged, on energy pickup) with a % chance. Many stack up to a cap. Since Update 44, arcanes that said “On Headshot” say “On Weak Point”.', 'pt-BR': 'Cada arcano dispara numa condição (ao abater, ao acertar ponto fraco, ao tomar dano, ao pegar orb de energia) com uma % de chance. Muitos acumulam até um limite. Desde o Update 44, arcanos que diziam “On Headshot” dizem “On Weak Point”.' },
     slots: { en: 'Arcane slots', 'pt-BR': 'Slots de arcano' },
     ranks: { en: 'Ranking up', 'pt-BR': 'Subindo de rank' },
     ranksNote: { en: 'The big number is the duplicate copies for that tier; the running total is below. Max rank 5 = 21 copies. Most go to 5; Exodia, Virtuos, Pax and Residual cap at 3.', 'pt-BR': 'O número grande é quantas cópias repetidas aquele tier pede; o total acumulado fica embaixo. Rank máx 5 = 21 cópias. A maioria vai até o 5; Exodia, Virtuos, Pax e Residual param no 3.' },

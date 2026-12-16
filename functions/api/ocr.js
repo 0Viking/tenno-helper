@@ -1,4 +1,4 @@
-// Cloudflare Pages Function — proxy de OCR pro Google Cloud Vision.
+// Cloudflare Pages Function: proxy de OCR pro Google Cloud Vision.
 // O site é estático; chamar a Vision direto do navegador exporia a key.
 // Esta função roda no edge do Cloudflare e guarda a key num secret
 // (env.GOOGLE_VISION_KEY), nunca exposto ao cliente.

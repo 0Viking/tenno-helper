@@ -7,10 +7,10 @@ const WARFRAMES_DATA = {
   'mirage':    { stats: { dano: 5, sobrevivencia: 2, suporte: 1, controle: 2, furtividade: 0, complexidade: 2 }, color: '#2289a6' },
   'saryn':     { stats: { dano: 5, sobrevivencia: 0, suporte: 0, controle: 1, furtividade: 0, complexidade: 3 }, color: '#c1701f' },
   'sevagoth':  { stats: { dano: 5, sobrevivencia: 2, suporte: 1, controle: 2, furtividade: 0, complexidade: 3 }, color: '#6e8caf' },
-  // Sirius & Orion (Update 43, frame #65) — classificação PROVISÓRIA como Estrategista
-  // (proposta do Vinoncio: Dano 3, Surv 2, Suporte 4, CC 3, Frt 0, Cmx 4). `provisional`
-  // dispara o aviso "valores sujeitos a mudanças" no gráfico até validar.
-  'sirius & orion': { stats: { dano: 3, sobrevivencia: 2, suporte: 4, controle: 3, furtividade: 0, complexidade: 4 }, color: '#6c5ce7', provisional: true },
+  // Sirius & Orion (Update 43, frame #65): Estrategista. Valores propostos pelo próprio
+  // projeto (Dano 3, Surv 2, Suporte 4, CC 3, Frt 0, Cmx 4) e confirmados pelo Yuri em
+  // 2026-12-16, por isso sem `provisional`. (Fica neste bloco só por histórico.)
+  'sirius & orion': { stats: { dano: 3, sobrevivencia: 2, suporte: 4, controle: 3, furtividade: 0, complexidade: 4 }, color: '#6c5ce7' },
   'temple':    { stats: { dano: 4, sobrevivencia: 2, suporte: 1, controle: 1, furtividade: 0, complexidade: 3 }, color: '#b56b66' },
   'xaku':      { stats: { dano: 4, sobrevivencia: 2, suporte: 1, controle: 2, furtividade: 0, complexidade: 4 }, color: '#9aa334' },
 
@@ -32,12 +32,20 @@ const WARFRAMES_DATA = {
   'chroma':    { stats: { dano: 3, sobrevivencia: 4, suporte: 1, controle: 0, furtividade: 0, complexidade: 2 }, color: '#7e8a2e' },
   'gauss':     { stats: { dano: 3, sobrevivencia: 4, suporte: 0, controle: 1, furtividade: 0, complexidade: 5 }, color: '#5b3d7e' },
   'kullervo':  { stats: { dano: 5, sobrevivencia: 3, suporte: 0, controle: 1, furtividade: 0, complexidade: 2 }, color: '#2c7891' },
+  // Narin (Update 44, frame #66): Lutador PROVISÓRIO, proposta do projeto (Dano 5, Surv 3,
+  // Suporte 1, CC 2, Frt 0, Cmx 4). Falta o Yuri confirmar; `provisional` mostra o aviso.
+  // wiki: https://wiki.warframe.com/w/Narin (U44)
+  'narin':     { stats: { dano: 5, sobrevivencia: 3, suporte: 1, controle: 2, furtividade: 0, complexidade: 4 }, color: '#6fa3c7', provisional: true },
   'nidus':     { stats: { dano: 3, sobrevivencia: 4, suporte: 1, controle: 1, furtividade: 0, complexidade: 3 }, color: '#c1701f' },
   'revenant':  { stats: { dano: 3, sobrevivencia: 5, suporte: 2, controle: 2, furtividade: 0, complexidade: 1 }, color: '#b97a78' },
   'valkyr':    { stats: { dano: 4, sobrevivencia: 5, suporte: 1, controle: 2, furtividade: 0, complexidade: 1 }, color: '#9aa334' },
   'wukong':    { stats: { dano: 3, sobrevivencia: 4, suporte: 0, controle: 1, furtividade: 2, complexidade: 0 }, color: '#9788b5' },
 
   // Disruptor
+  // Brysko (Update 45, frame #67): Disruptor PROVISÓRIO, proposta do projeto (Dano 4, Surv 2,
+  // Suporte 0, CC 3, Frt 0, Cmx 3). Falta o Yuri confirmar; `provisional` mostra o aviso.
+  // wiki: https://wiki.warframe.com/w/Brysko (U45)
+  'brysko':    { stats: { dano: 4, sobrevivencia: 2, suporte: 0, controle: 3, furtividade: 0, complexidade: 3 }, color: '#8c7355', provisional: true },
   'ember':     { stats: { dano: 3, sobrevivencia: 2, suporte: 0, controle: 3, furtividade: 0, complexidade: 2 }, color: '#889735' },
   'gara':      { stats: { dano: 4, sobrevivencia: 2, suporte: 2, controle: 4, furtividade: 0, complexidade: 3 }, color: '#5b3d7e' },
   'gyre':      { stats: { dano: 3, sobrevivencia: 0, suporte: 0, controle: 4, furtividade: 0, complexidade: 4 }, color: '#2289a6' },
@@ -91,6 +99,10 @@ const WARFRAMES_DATA = {
   'oraxia':    { stats: { dano: 3, sobrevivencia: 3, suporte: 1, controle: 2, furtividade: 3, complexidade: 3 }, color: '#7e8a2e' },
 
   // Estrategista
+  // Banshee: saiu de Rework após o rework do Update 44. Estrategista PROVISÓRIO, proposta do
+  // projeto (Dano 3, Surv 1, Suporte 3, CC 3, Frt 1, Cmx 2). Falta o Yuri confirmar.
+  // wiki: https://wiki.warframe.com/w/Banshee (U44)
+  'banshee':   { stats: { dano: 3, sobrevivencia: 1, suporte: 3, controle: 3, furtividade: 1, complexidade: 2 }, color: '#9aa334', provisional: true },
   'follie':    { stats: { dano: 4, sobrevivencia: 2, suporte: 5, controle: 3, furtividade: 0, complexidade: 4 }, color: '#b56b66' },
   'volt':      { stats: { dano: 3, sobrevivencia: 2, suporte: 3, controle: 3, furtividade: 0, complexidade: 1 }, color: '#2289a6' },
 
@@ -102,8 +114,8 @@ const WARFRAMES_DATA = {
   'equinox':   { stats: { dano: 3, sobrevivencia: 4, suporte: 5, controle: 3, furtividade: 0, complexidade: 5 }, color: '#9788b5' },
   'octavia':   { stats: { dano: 5, sobrevivencia: 0, suporte: 4, controle: 3, furtividade: 3, complexidade: 0 }, color: '#c1701f' },
 
-  // Rework
-  'banshee':   { stats: { dano: 2, sobrevivencia: 0, suporte: 1, controle: 2, furtividade: 2, complexidade: 1 }, color: '#9aa334' },
+  // Rework: vazio desde o Update 44 (Banshee virou Estrategista). O arquétipo continua em
+  // ARCHETYPES como fallback; a barra de arquétipos esconde arquétipos sem membros.
 };
 
 // Detalhes ricos: título, descrição e habilidades. Preenchido incrementalmente.
@@ -115,9 +127,9 @@ const WARFRAMES_DETAILS = {
     abilities: [
       { type: 'passive', name: 'Inspiração', icon: 'assets/abilities/octavia/passive.png', description: 'Ao ativar qualquer habilidade, Octavia e aliados em até 15 m ganham o buff Inspiração: 1 de energia por segundo durante 30 segundos. Recastar uma habilidade renova a duração.' },
       { name: 'Mallet', icon: 'assets/abilities/octavia/mallet.png', description: 'Arremessa um dispositivo flutuante e invulnerável que toca a Percussão da música. Provoca inimigos próximos a atacá-lo e devolve o dano absorvido como Explosão, distribuído entre as batidas do ritmo.' },
-      { name: 'Resonator', icon: 'assets/abilities/octavia/resonator.png', description: 'Solta uma esfera rolante que toca o Baixo e encanta inimigos a segui-la — quanto mais seguidores, maior o raio. Se houver um Mallet ativo, o Resonator o carrega consigo, combinando atração e dano.' },
-      { name: 'Metronome', icon: 'assets/abilities/octavia/metronome.png', description: 'Cria uma aura de Melodia que dá armadura aos aliados dentro dela. Ações sincronizadas com o ritmo concedem buffs: pulo (Vivace — velocidade), agachar (Nocturne — invisibilidade), atirar (Opera — multidisparo) e corpo a corpo (Forte — dano de melee).' },
-      { name: 'Amp', icon: 'assets/abilities/octavia/amp.png', description: 'Lança um amplificador que transforma o chão num campo sonoro de 8–14 m. Aliados dentro dele recebem bônus de dano de arma proporcional ao som ambiente — tiros, passos, alarmes e as próprias habilidades alimentam o multiplicador.' },
+      { name: 'Resonator', icon: 'assets/abilities/octavia/resonator.png', description: 'Solta uma esfera rolante que toca o Baixo e encanta inimigos a segui-la: quanto mais seguidores, maior o raio. Se houver um Mallet ativo, o Resonator o carrega consigo, combinando atração e dano.' },
+      { name: 'Metronome', icon: 'assets/abilities/octavia/metronome.png', description: 'Cria uma aura de Melodia que dá armadura aos aliados dentro dela. Ações sincronizadas com o ritmo concedem buffs: pulo (Vivace: velocidade), agachar (Nocturne: invisibilidade), atirar (Opera: multidisparo) e corpo a corpo (Forte: dano de melee).' },
+      { name: 'Amp', icon: 'assets/abilities/octavia/amp.png', description: 'Lança um amplificador que transforma o chão num campo sonoro de 8–14 m. Aliados dentro dele recebem bônus de dano de arma proporcional ao som ambiente: tiros, passos, alarmes e as próprias habilidades alimentam o multiplicador.' },
     ],
     acquisition: {
       source_type: 'quest_reward',
@@ -149,7 +161,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa da Rotação A de Follie\'s Hunt em Vesper Relay, Vênus (5% normal, 6% Steel Path). Requer Chains of Harrow.',
       parts: 'Blueprints de componentes também droppam da Rotação A de Follie\'s Hunt a 5% (6% no Steel Path) cada.',
       alternative: 'Alternativamente, compre com o Aspirant Zorba em qualquer relay usando Atramentum obtido em Follie\'s Hunt (400 por componente, 1200 para o principal; 2400 no total).',
-      recommended_farm: 'Vesper Relay / Vênus — Follie\'s Hunt no Steel Path para drop chance melhor e Atramentum mais rápido.',
+      recommended_farm: 'Vesper Relay / Vênus: Follie\'s Hunt no Steel Path para drop chance melhor e Atramentum mais rápido.',
     },
     craftCost: {
       neuroptics: { neurodes: 2, gallium: 3, cryotic: 150, neural_sensors: 2 },
@@ -198,7 +210,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'quest_reward',
       blueprint: 'Blueprint principal comprada no Mercado. Aquisição liberada após completar a quest The New War.',
       parts: 'Blueprints de componentes droppam das Narmer Bounties (Cetus ou Fortuna, Lvl 50-70) como drop incomum. O componente disponível roda aleatoriamente a cada 2,5 horas. Taxas em torno de 5,45-8,11% por stage.',
-      recommended_farm: 'Faça Narmer Bounties Lvl 50-70 Stages 2 & 3 — ~12 stages esperados por componente.',
+      recommended_farm: 'Faça Narmer Bounties Lvl 50-70 Stages 2 & 3, ~12 stages esperados por componente.',
     },
     craftCost: {
       neuroptics: { anomaly_shard: 3, narmer_isoplast: 12, neural_sensors: 10, tralok_eyes: 20 },
@@ -221,11 +233,11 @@ const WARFRAMES_DETAILS = {
     acquisition: {
       source_type: 'railjack',
       blueprint: 'Comprado no Mercado.',
-      parts: 'Componentes droppam de Points of Interest (caches) em missões Railjack/Empyrean. Neuroptics e Sistemas em Earth Proxima, Chassis em Saturn Proxima — 10% de chance cada por cache "A".',
+      parts: 'Componentes droppam de Points of Interest (caches) em missões Railjack/Empyrean. Neuroptics e Sistemas em Earth Proxima, Chassis em Saturn Proxima. 10% de chance cada por cache "A".',
       alternative: 'Disponível também no Circuit (Duviri) nas semanas em que Oberon está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
       recommended_farm: 'Earth Proxima cobre 2 dos 3 componentes (Neuroptics + Sistemas). Pra evitar RNG, Circuit garante drops tier-based quando Oberon estiver disponível.',
     },
-    // §20.5 — Alt farms in Railjack. Each entry renders as a clickable link
+    // §20.5: Alt farms in Railjack. Each entry renders as a clickable link
     // that jumps to the Empyrean tab with the planet expanded and the listed
     // mission types pre-applied as filters.
     railjackFarms: [
@@ -262,7 +274,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'boss_drop',
       blueprint: 'Blueprint principal comprada no Mercado. Equinox requer construir tanto o Night Aspect quanto o Day Aspect (cada um com seus próprios Neuroptics, Chassis e Sistemas) antes de craftar.',
       parts: 'Todas as partes Day e Night Aspect droppam do assassinato do Tyl Regor em Titania, Urano. Blueprints de Aspect a 22,56% cada, blueprints de componentes a 25,81% cada.',
-      recommended_farm: 'Titania / Urano — repita assassinatos do Tyl Regor; espere farm longo devido às 8 partes distintas necessárias.',
+      recommended_farm: 'Titania / Urano: repita assassinatos do Tyl Regor; espere farm longo devido às 8 partes distintas necessárias.',
     },
     // Equinox is built from two sub-frames (Day + Night), each itself a full
     // 4-part build. The final main BP only needs 1 Forma to combine them.
@@ -295,14 +307,15 @@ const WARFRAMES_DETAILS = {
   },
   'banshee': {
     title: 'A Sonora',
-    description: 'Mestra do som, Banshee expõe pontos fracos inimigos e silencia armas no campo. Combina controle de massa acústico com amplificação de dano para a equipe.',
+    // Rework do Update 44. wiki: https://wiki.warframe.com/w/Banshee/Abilities (U44)
+    description: 'Mestra do som, Banshee arranca a armadura dos inimigos com ondas sônicas, expõe pontos fracos para o time inteiro, silencia a área e transforma o chão numa zona de dano Explosivo. Desde o rework do Update 44, nenhuma habilidade a prende no lugar.',
     portraits: { base: 'assets/icons/base/banshee.png', prime: 'assets/icons/prime/banshee.png' },
     abilities: [
-      { type: 'passive', name: 'Silenciador', icon: 'assets/abilities/banshee/passive.png', description: 'Os disparos de Banshee são silenciados, impedindo que inimigos ouçam seus tiros. Facilita ataques furtivos e ganchos surpresa.' },
-      { name: 'Sonic Boom', icon: 'assets/abilities/banshee/sonic-boom.png', description: 'Libera uma onda sônica concentrada à frente, arremessando inimigos. Pode remover armadura em variações modificadas pela Helminth.' },
-      { name: 'Sonar', icon: 'assets/abilities/banshee/sonar.png', description: 'Detecta inimigos em ampla área e marca pontos fracos brilhantes em seus corpos. Acertos nesses pontos multiplicam drasticamente o dano causado.' },
-      { name: 'Silence', icon: 'assets/abilities/banshee/silence.png', description: 'Emite uma aura que ensurdece inimigos próximos, atordoando-os. Enquanto silenciados, eles não conseguem chamar reforços nem usar habilidades especiais.' },
-      { name: 'Sound Quake', icon: 'assets/abilities/banshee/sound-quake.png', description: 'Banshee crava as mãos no solo, gerando reverberações sísmicas contínuas. Inimigos na área cambaleiam sem parar enquanto recebem dano.' },
+      { type: 'passive', name: 'Silenciador', icon: 'assets/abilities/banshee/passive.png', description: 'Toda habilidade de Banshee aplica 5 status de Penetração nos inimigos a até 20 m. Além disso, as armas dela (e as do Sentinel) são silenciosas, então os inimigos não escutam os tiros.' },
+      { name: 'Sonic Boom', icon: 'assets/abilities/banshee/sonic-boom.png', description: 'Onda sônica em cone de 180° que causa dano Colisivo com status garantido, remove 70% da Armadura dos inimigos atingidos e os empurra, deixando-os cambaleando. É lançada com uma mão só, sem parar Banshee, e quebra containers.' },
+      { name: 'Sonar', icon: 'assets/abilities/banshee/sonar.png', description: 'Revela os inimigos ao redor e destaca uma parte do corpo de cada um. Acertos nesse ponto causam até 5x de dano e contam como ponto fraco, ativando mods e arcanos de ponto fraco. Vale para o time inteiro.' },
+      { name: 'Silence', icon: 'assets/abilities/banshee/silence.png', description: 'Cria uma aura que atordoa por 2 s os inimigos que entram nela e os impede de usar habilidades e de ouvir o combate. Pode ser relançada para renovar a duração e atordoar de novo.' },
+      { name: 'Sound Quake', icon: 'assets/abilities/banshee/sound-quake.png', description: 'Banshee fica invulnerável por um instante e cria uma zona sísmica de até 20 m de raio que dura até 25 s. Inimigos dentro levam dano Explosivo por segundo, cambaleiam e recebem de 1 a 5 status Explosivo (mais perto do centro, mais status). Não é mais canalizada.' },
     ],
     acquisition: {
       source_type: 'dojo_research',
@@ -332,7 +345,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam de missões de Railjack: Sistemas de Venus Proxima, Neuroptics de Neptune Proxima, Chassis de Pluto Proxima (Defense/Survival Rotação A em ~12,5-13,3%).',
       alternative: 'Também disponível no Circuit (Duviri) quando o Ash está na rotação: todas as blueprints obtidas ao alcançar recompensas de Tier 10.',
-      recommended_farm: 'Faça Defense ou Survival no Proxima correspondente para cada componente — ~7-8 rotações A esperadas por parte.',
+      recommended_farm: 'Faça Defense ou Survival no Proxima correspondente para cada componente, ~7-8 rotações A esperadas por parte.',
     },
     railjackFarms: [
       {
@@ -374,7 +387,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest The Hex.',
       parts: 'Blueprints de componentes droppam como recompensa incomum das Höllvania Central Mall Bounties: Chassis Lvl 65-70 (12,20%), Neuroptics Lvl 75-80 (11,63%), Sistemas Lvl 85-90 (13,33%).',
       alternative: 'Alternativamente, compre com o Amir do The Hex: blueprints de componentes por 20.000 de standing cada (Rank 2 - Fresh Slice) e blueprint principal por 50.000 de standing (Rank 4 - Hot & Fresh).',
-      recommended_farm: 'Faça Höllvania Central Mall Bounties no nível apropriado para cada componente — ~7-8 stages cada.',
+      recommended_farm: 'Faça Höllvania Central Mall Bounties no nível apropriado para cada componente, ~7-8 stages cada.',
     },
   },
   'voruna': {
@@ -393,7 +406,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa da Rotação C de Conjunction Survival (Yuvarium/Circulus, Lua). Tier 2 12,24%, Tier 1 6,82%. Requer The War Within.',
       parts: 'Blueprints de componentes também droppam da Rotação C de Conjunction Survival: Tier 2 8,16%, Tier 1 4,55% cada.',
       alternative: 'Alternativamente, compre com a Archimedean Yonta no Chrysalith usando Lua Thrax Plasm de Conjunction Survival (75 por componente, 125 para o principal; 350 no total).',
-      recommended_farm: 'Circulus / Lua Conjunction Survival no Steel Path — melhor taxa de Plasm/rotação; mate Hollow Thrax para Plasm extra.',
+      recommended_farm: 'Circulus / Lua Conjunction Survival no Steel Path: melhor taxa de Plasm/rotação; mate Hollow Thrax para Plasm extra.',
     },
     craftCost: {
       neuroptics: { somatic_fibers: 20, alloy_plate: 2500, polymer_bundle: 800, lua_thrax_plasm: 25 },
@@ -405,11 +418,13 @@ const WARFRAMES_DETAILS = {
   'citrine': {
     title: 'O Bastião Cristalino',
     description: 'Seu poder cristalino sustenta os aliados no campo de batalha, transformando cada gema em escudo, prisma de status ou jaula afiada para os inimigos.',
-    portraits: { base: 'assets/icons/base/citrine.png' },
+    // Prime: Citrine Prime (Prime Access, Update 44). wiki: https://wiki.warframe.com/w/Citrine_Prime (U44)
+    portraits: { base: 'assets/icons/base/citrine.png', prime: 'assets/icons/prime/citrine.png' },
     abilities: [
       { type: 'passive', name: 'Geoluminescência', icon: 'assets/abilities/citrine/passive.png', description: 'Aliados próximos regeneram saúde continuamente. Coletar orbes de saúde aumenta a taxa de regeneração, recompensando o time por se manter unido.' },
       { name: 'Fractured Blast', icon: 'assets/abilities/citrine/fractured-blast.png', description: 'Arremessa fragmentos de cristal que dilaceram um cone de inimigos. Alvos afetados deixam cair orbes de saúde e energia com chance ampliada quando abatidos.' },
-      { name: 'Preserving Shell', icon: 'assets/abilities/citrine/preserving-shell.png', description: 'Envolve Citrine e aliados em uma barreira cristalina com redução de dano. A resistência cresce a cada inimigo abatido, recompensando combate sustentado.' },
+      // Update 44: a casca também protege Companions.
+      { name: 'Preserving Shell', icon: 'assets/abilities/citrine/preserving-shell.png', description: 'Envolve Citrine, os aliados e os Companions próximos em uma barreira cristalina com redução de dano. A resistência cresce a cada inimigo abatido, recompensando combate sustentado.' },
       { name: 'Prismatic Gem', icon: 'assets/abilities/citrine/prismatic-gem.png', description: 'Conjura uma gema estacionária que dispara um raio rotativo aplicando Calor, Frio, Toxina e Eletricidade. Também amplifica chance e duração de status para o time.' },
       { name: 'Crystallize', icon: 'assets/abilities/citrine/crystallize.png', description: 'Provoca um impacto no solo que prende inimigos em formações cristalinas. Os cristais possuem chance crítica massiva, transformando o campo em zona de execução.' },
     ],
@@ -418,7 +433,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa da Rotação C de Mirror Defense em Tyana Pass, Marte (9,30%). Requer conclusão de Heart of Deimos.',
       parts: 'Blueprints de componentes também droppam da Rotação C de Mirror Defense Tyana Pass a 6,10% cada.',
       alternative: 'Alternativamente, compre as blueprints com o Otak no Necralisk usando Belric e Rania Crystal Fragments obtidos no Mirror Defense.',
-      recommended_farm: 'Tyana Pass / Marte — Mirror Defense, foque na Rotação C; troque fragmentos com o Otak como suplemento.',
+      recommended_farm: 'Tyana Pass / Marte: Mirror Defense, foque na Rotação C; troque fragmentos com o Otak como suplemento.',
     },
     craftCost: {
       neuroptics: { rubedo: 1000, salvage: 1500, faceted_tiametrite: 15, argon_crystal: 2 },
@@ -435,8 +450,9 @@ const WARFRAMES_DETAILS = {
       { type: 'passive', name: 'Fé Inquebrantável', icon: 'assets/abilities/harrow/passive.png', description: 'Capacidade máxima de sobrescudos dobrada e missões começam com energia cheia. A devoção de Harrow se manifesta como proteção e recursos constantes.' },
       { name: 'Condemn', icon: 'assets/abilities/harrow/condemn.png', description: 'Lança correntes que imobilizam inimigos em linha reta. Cada alvo aprisionado recarrega instantaneamente os escudos de Harrow, criando defesa a partir do ataque.' },
       { name: 'Penance', icon: 'assets/abilities/harrow/penance.png', description: 'Sacrifica escudos para conceder a Harrow e aliados aumento massivo de cadência, recarga e roubo de vida. Quanto mais escudos perdidos, maior a recompensa.' },
-      { name: 'Thurible', icon: 'assets/abilities/harrow/thurible.png', description: 'Canaliza um ritual sagrado que armazena energia. Ao liberar, abates concedem energia aos aliados, com headshots multiplicando a oferenda.' },
-      { name: 'Covenant', icon: 'assets/abilities/harrow/covenant.png', description: 'Torna Harrow e aliados invulneráveis por breves instantes. O dano absorvido é convertido em chance crítica massiva, amplificada ainda mais em headshots.' },
+      // Update 44: Thurible e Covenant passaram de "headshot" para "ponto fraco". wiki: https://wiki.warframe.com/w/Thurible
+      { name: 'Thurible', icon: 'assets/abilities/harrow/thurible.png', description: 'Canaliza um ritual sagrado que armazena energia. Ao liberar, abates concedem energia aos aliados, com abates em ponto fraco multiplicando a oferenda.' },
+      { name: 'Covenant', icon: 'assets/abilities/harrow/covenant.png', description: 'Torna Harrow e aliados invulneráveis por breves instantes. O dano absorvido é convertido em chance crítica massiva, amplificada ainda mais em acertos em ponto fraco.' },
     ],
     acquisition: {
       source_type: 'quest_reward',
@@ -468,7 +484,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Lephantis em Magnacidium, Deimos a 33,33% cada.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Nekros está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Magnacidium / Deimos Lephantis — ~17 kills garantem cada componente.',
+      recommended_farm: 'Magnacidium / Deimos Lephantis: ~17 kills garantem cada componente.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -493,7 +509,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Ambulas em Hades, Plutão. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Trinity está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Plutão / Hades — assassinato do Ambulas; ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Plutão / Hades: assassinato do Ambulas; ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -516,7 +532,7 @@ const WARFRAMES_DETAILS = {
     acquisition: {
       source_type: 'dojo_research',
       blueprint: 'Todas as blueprints obtidas no Dagath\'s Hollow no Clan Dojo (sem necessidade de pesquisa, disponível após construção da sala).',
-      parts: 'Componentes requerem 102 Vainthorns no total, obtidos na Abyssal Zone em Ceres — acessada via Abyssal Beacons (Faction Syndicate Rank 2, 5.000 de standing). Cada clear dá 6-8 Vainthorns (8-12 no Steel Path).',
+      parts: 'Componentes requerem 102 Vainthorns no total, obtidos na Abyssal Zone em Ceres, acessada via Abyssal Beacons (Faction Syndicate Rank 2, 5.000 de standing). Cada clear dá 6-8 Vainthorns (8-12 no Steel Path).',
       recommended_farm: 'Acumule Abyssal Beacons em qualquer Faction Syndicate e faça a Abyssal Zone no Steel Path para máximo de Vainthorns por run.',
     },
     craftCost: {
@@ -542,7 +558,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Uma das três warframes iniciais disponíveis na quest Awakening. Blueprint principal também pode ser comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do Lieutenant Lech Kril em War, Marte. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri): Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Principal). Versão pronta pode ser comprada do Teshin por 60.000 standing do Conclave.',
-      recommended_farm: 'War / Marte — assassinato rápido do Lech Kril, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'War / Marte: assassinato rápido do Lech Kril, ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -567,7 +583,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest Vox Solaris. Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes droppam das Fortuna Bounties no Orb Vallis: Chassis em Lvl 5-15, Sistemas em Lvl 10-30, Neuroptics em Lvl 20-40 (final stages ~22,50-27,60%).',
       alternative: 'Também disponível no Circuit (Duviri) quando a Garuda está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Orb Vallis — faça a Fortuna Bounty do nível apropriado para cada componente; final stages têm as melhores chances.',
+      recommended_farm: 'Orb Vallis: faça a Fortuna Bounty do nível apropriado para cada componente; final stages têm as melhores chances.',
     },
     craftCost: {
       neuroptics: { vega_toroid: 2, star_amarast: 6, axidrol_alloy: 40, nano_spores: 5000 },
@@ -642,7 +658,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato da Kela De Thaym em Merrow, Sedna. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Saryn está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Sedna / Merrow — assassinato da Kela De Thaym; ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Sedna / Merrow: assassinato da Kela De Thaym; ~14 kills garantem Neuroptics/Chassis.',
     },
     // Note: Saryn was the first frame to swap Alloy Plate → Circuits in Neuroptics.
     craftCost: {
@@ -667,7 +683,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'quest_reward',
       blueprint: 'Blueprint principal obtida ao completar a quest Call of the Tempestarii. Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes têm 10% de bonus drop chance no fim de missões Void Storm: Neptune Proxima (Meso/Neo, 9,52%), Pluto Proxima (Neo, 10%), Veil Proxima (Axi, 10%).',
-      recommended_farm: 'Faça Void Storms em Pluto ou Veil Proxima — o bonus reward é separado das recompensas de Relic, ~10 rotações esperadas por parte.',
+      recommended_farm: 'Faça Void Storms em Pluto ou Veil Proxima: o bonus reward é separado das recompensas de Relic, ~10 rotações esperadas por parte.',
     },
     // Void Storms can spawn over ANY mission type, so no filter is pre-applied.
     railjackFarms: [
@@ -684,7 +700,7 @@ const WARFRAMES_DETAILS = {
       {
         planet: 'veil-proxima',
         missionTypes: [],
-        note: { en: 'Parts · 10% bonus reward from Void Storms (Axi fissures — highest tier).', 'pt-BR': 'Partes · 10% de bonus reward em Void Storms (fissuras Axi — tier mais alto).' },
+        note: { en: 'Parts · 10% bonus reward from Void Storms (Axi fissures, highest tier).', 'pt-BR': 'Partes · 10% de bonus reward em Void Storms (fissuras Axi, tier mais alto).' },
       },
     ],
     craftCost: {
@@ -705,24 +721,28 @@ const WARFRAMES_DETAILS = {
         { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/graviticslash.png', name: 'Gravitic Slash', description: 'Um corte frontal amplo que inflige status de Corte enquanto remove Armadura e Escudos dos inimigos atingidos.' },
       ] },
       { name: 'Jade Stars / Astral Shell', forms: [
-        { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/jadestars.png', name: 'Jade Stars', description: 'Invoca motes de Luz Jade que disparam contra os inimigos atacados, causando dano Ígneo e status.' },
+        // 43.0.5: 100% de chance de status Ígneo; 43.5: exige linha de visão. wiki: https://wiki.warframe.com/w/Jade_Stars
+        { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/jadestars.png', name: 'Jade Stars', description: 'Invoca 7 motes de Luz Jade que se regeneram com o tempo e disparam contra os inimigos atacados, causando dano Ígneo com 100% de chance de status. Precisa de linha de visão até o alvo.' },
         { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/astralshell.png', name: 'Astral Shell', description: 'Envolve Orion (e Sirius) em uma casca que, ao receber dano, gera um chamariz invulnerável que atrai a atenção inimiga.' },
       ] },
       { name: "Light's Sanctuary / Event Horizon", forms: [
         { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/lightssanctuary.png', name: "Light's Sanctuary", description: 'Cria um santuário em expansão que cura aliados, concede Redução de Dano e revive quem estiver caído na área.' },
-        { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/eventhorizon.png', name: 'Event Horizon', description: 'Lança um buraco negro errante que ragdolla e puxa os inimigos, causando dano enquanto os agrupa.' },
+        // 43.0.5: raio 6 m -> 8 m (rank máximo). wiki: https://wiki.warframe.com/w/Event_Horizon
+        { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/eventhorizon.png', name: 'Event Horizon', description: 'Lança um buraco negro errante (até 8 m de raio) que ragdolla e puxa os inimigos, causando dano enquanto os agrupa.' },
       ] },
-      { name: 'Celestial Clash', icon: 'assets/abilities/sirius and orion/celestialclash.png', description: 'Ultimate compartilhada: Sirius e Orion duelam no ar consumindo Constellation Stars para causar dano radial massivo Explosivo, com crítico bônus quando as cores se alinham.' },
+      // 43.5: Sirius sempre aplica Ígneo e Orion sempre aplica Corte. wiki: https://wiki.warframe.com/w/Celestial_Clash
+      { name: 'Celestial Clash', icon: 'assets/abilities/sirius and orion/celestialclash.png', description: 'Ultimate compartilhada: Sirius e Orion duelam no ar consumindo Constellation Stars para causar dano em área massivo. Os ataques de Sirius sempre aplicam status Ígneo e os de Orion sempre aplicam status de Corte; quando a cor da estrela combina com a do Warframe, o crítico ganha bônus.' },
     ],
     acquisition: {
       source_type: 'railjack',
       blueprint: 'Blueprint principal recompensada ao concluir a quest Jade Shadows: Constellations.',
-      parts: 'Blueprints de componentes dropam de Scoria\'s Angel no Uranus Proxima (Railjack), conteúdo pós-quest.',
-      alternative: 'Alternativamente, compre com o Hunhow na Pontis Tower: principal por 275 Emerald/Crimson Talents e cada parte por 90 (365 Talents no total).',
-      recommended_farm: 'Uranus Proxima (Railjack) — repita Scoria\'s Angel para as partes; agora jogável também no Steel Path.',
+      // wiki: https://wiki.warframe.com/w/Sirius_%26_Orion (componentes: Scoria's Angel ou The Kuva Wytch; 545 Talents no total)
+      parts: 'Blueprints de componentes dropam de Scoria\'s Angel ou The Kuva Wytch no Uranus Proxima (Railjack), conteúdo pós-quest.',
+      alternative: 'Alternativamente, compre com o Hunhow na Pontis Tower: principal por 275 Emerald/Crimson Talents e cada parte por 90 (545 Talents no total).',
+      recommended_farm: 'Uranus Proxima (Railjack): repita Scoria\'s Angel para as partes; agora jogável também no Steel Path.',
     },
     railjackFarms: [
-      { planet: 'uranus-proxima', missionTypes: [], note: { en: 'Component blueprints drop from Scoria\'s Angel.', 'pt-BR': 'Diagramas de componentes dropam de Scoria\'s Angel.' } },
+      { planet: 'uranus-proxima', missionTypes: [], note: { en: 'Component blueprints drop from Scoria\'s Angel or The Kuva Wytch.', 'pt-BR': 'Diagramas de componentes dropam de Scoria\'s Angel ou The Kuva Wytch.' } },
     ],
   },
   'temple': {
@@ -741,7 +761,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa de Stage Defense em Solstice Square, Höllvania. Drop rates muito baixas em A/B (0,97-1,98%), melhores na Rotação C (4,58%). Requer a quest The Hex e Rank 4 - Hot & Fresh.',
       parts: 'Blueprints de componentes também droppam de Stage Defense nas mesmas taxas (Rotação C 4,58%).',
       alternative: 'Alternativamente, compre com o Flare do The Hex (Rank 4 - Hot & Fresh) usando Beating Heartstrings de Stage Defense (65 por componente, 195 para o principal; 390 no total).',
-      recommended_farm: 'Solstice Square Stage Defense — chegue na Rotação C; complemente com compras de Beating Heartstrings com o Flare.',
+      recommended_farm: 'Solstice Square Stage Defense: chegue na Rotação C; complemente com compras de Beating Heartstrings com o Flare.',
     },
     craftCost: {
       neuroptics: { experimental_arc_relay: 22, plastids: 800, neural_sensors: 1, neurodes: 2 },
@@ -765,7 +785,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'quest_reward',
       blueprint: 'Blueprint principal obtida ao completar a quest Heart of Deimos. Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes droppam das Necralisk Bounties no Cambion Drift: Neuroptics em Lvl 15-25 (~12%), Sistemas em Lvl 30-40 (~11%), Chassis em Lvl 40-60 ou Steel Path Lvl 100 (~13%). Requer Solaris United Rank 5 ou Vox Solaris Rank 1 para Gyromag Systems usado na construção.',
-      recommended_farm: 'Cambion Drift — faça a Necralisk Bounty correspondente para cada componente; foque nos final stages (~21-26%).',
+      recommended_farm: 'Cambion Drift: faça a Necralisk Bounty correspondente para cada componente; foque nos final stages (~21-26%).',
     },
     craftCost: {
       neuroptics: { neural_sensors: 10, thaumic_distillate: 60, sharrac_teeth: 20, esher_devar: 40 },
@@ -790,7 +810,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes garantidas em missões especiais de Europa desbloqueadas por Locators comprados na Arbitration Honors (25 Vitus Essence cada). Cada missão tem restrições pesadas (sem gear, mods, operator, arcanes, etc.).',
       alternative: 'Neuroptics Locator desbloqueia Archaeo-freighter (Survival de 20 min), Chassis Locator desbloqueia Icefields of Riddah (Defense de 6 ondas), Systems Locator desbloqueia Mines of Karishh (Excavation de 800 Cryotic).',
-      recommended_farm: 'Farme Vitus Essence em Arbitrations, depois faça cada missão única de Europa. Missões são apenas pre-made — leve squad.',
+      recommended_farm: 'Farme Vitus Essence em Arbitrations, depois faça cada missão única de Europa. Missões são apenas pre-made: leve squad.',
     },
     craftCost: {
       neuroptics: { argon_crystal: 2, control_module: 5, ferrite: 3500, alloy_plate: 3800 },
@@ -815,7 +835,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Jackal em Fossa, Vênus. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Rhino está na rotação: todas as blueprints obtidas ao alcançar recompensas de Tier 10.',
-      recommended_farm: 'Vênus / Fossa — assassinato rápido do Jackal, um dos farms de boss mais rápidos do jogo.',
+      recommended_farm: 'Vênus / Fossa: assassinato rápido do Jackal, um dos farms de boss mais rápidos do jogo.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neurodes: 1, polymer_bundle: 150, rubedo: 500 },
@@ -840,9 +860,9 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Captain Vor & Lieutenant Lech Kril em Exta, Ceres. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Frost está na rotação: todas as blueprints obtidas ao alcançar recompensas de Tier 10.',
-      recommended_farm: 'Ceres / Exta — farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Ceres / Exta: farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
     },
-    // §16.6 — resource costs per part. Aggregated at render time into the total
+    // §16.6: resource costs per part. Aggregated at render time into the total
     // shopping list. Slugs match RESOURCES so each pill links to the farm modal.
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -867,7 +887,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Councilor Vay Hek em Oro, Terra (requer Mastery Rank 5). Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Hydroid está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Terra / Oro — assassinato do Vay Hek; ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Terra / Oro: assassinato do Vay Hek; ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, control_module: 1, polymer_bundle: 150, argon_crystal: 2 },
@@ -892,7 +912,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam de missões de assassinato do Phorid que aparecem durante Infested Invasions. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Nyx está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Espere um alerta de Invasion com Phorid Manifestation — partes da Nyx só ficam disponíveis então. ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Espere um alerta de Invasion com Phorid Manifestation: partes da Nyx só ficam disponíveis então. ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -917,7 +937,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam da Rotação C de missões Spy: Sistemas em Easy (Lvl 1-15, 22,56%), Chassis em Medium (Lvl 16-25), Neuroptics em Hard (Lvl 26+). Variantes Proxima Spy dão 36% cada.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Ivara está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Faça missões Proxima Spy (36% Rotação C) — Orvin-Haarc (Sistemas), Brom Cluster (Chassis), Peregrine Axis (Neuroptics). Todos os vaults precisam de sucesso.',
+      recommended_farm: 'Faça missões Proxima Spy (36% Rotação C): Orvin-Haarc (Sistemas), Brom Cluster (Chassis), Peregrine Axis (Neuroptics). Todos os vaults precisam de sucesso.',
     },
     craftCost: {
       neuroptics: { neurodes: 5, plastids: 800, polymer_bundle: 2600, argon_crystal: 2 },
@@ -942,7 +962,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest The Jordas Precept. Cópias adicionais podem ser compradas do Cephalon Simaris por 50.000 de standing.',
       parts: 'Blueprints de componentes droppam do assassinato do Jordas Golem em Eris. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Atlas está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Eris / Jordas Golem Assassinate — ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Eris / Jordas Golem Assassinate: ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { polymer_bundle: 1400, alloy_plate: 1100, circuits: 800, neurodes: 5 },
@@ -996,7 +1016,7 @@ const WARFRAMES_DETAILS = {
     },
     // Resource costs per part. The Volt / Ember / Frost / Saryn parts that
     // Chroma requires are tracked separately in `requiresParts` (they're not
-    // farmable resources — they're built from another frame's blueprints).
+    // farmable resources: they're built from another frame's blueprints).
     craftCost: {
       neuroptics: { plastids: 200, neural_sensors: 2, polymer_bundle: 350 },
       chassis:    { neurodes: 2, salvage: 900, plastids: 50 },
@@ -1025,7 +1045,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'enemy_drop',
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam da Rotação C de Disruption em Kappa, Sedna a 7,84% cada.',
-      recommended_farm: 'Kappa / Sedna Disruption — limpe ao menos 4 conduits por round para Rotação C; ~12 rotações C esperadas por parte.',
+      recommended_farm: 'Kappa / Sedna Disruption: limpe ao menos 4 conduits por round para Rotação C; ~12 rotações C esperadas por parte.',
     },
     craftCost: {
       neuroptics: { argon_crystal: 1, rubedo: 1600, salvage: 6200, alloy_plate: 2950 },
@@ -1037,10 +1057,12 @@ const WARFRAMES_DETAILS = {
   'kullervo': {
     title: 'O Renegado Carmesim',
     description: 'Warframe focado em dano corpo-a-corpo, especialmente com adagas, tematizado em traição e vingança. Tanque de vida sem escudos que pune inimigos com lâmina pessoal.',
-    portraits: { base: 'assets/icons/base/kullervo.png' },
+    // Prime: Kullervo Prime (Prime Access, Update 45). wiki: https://wiki.warframe.com/w/Kullervo_Prime (U45)
+    portraits: { base: 'assets/icons/base/kullervo.png', prime: 'assets/icons/prime/kullervo.png' },
     abilities: [
       { type: 'passive', name: 'Maestria Pesada', icon: 'assets/abilities/kullervo/passive.png', description: 'Todos os ataques pesados de Kullervo têm eficiência drasticamente melhorada e tempo de carga muito mais rápido em qualquer arma corpo-a-corpo.' },
-      { name: 'Wrathful Advance', icon: 'assets/abilities/kullervo/wrathfuladvance.png', description: 'Carrega um ataque pesado e se teleporta até um inimigo alvo, já com chance crítica corpo-a-corpo enormemente amplificada para o golpe.' },
+      // Update 45: segurar teleporta para qualquer ponto marcado. wiki: https://wiki.warframe.com/w/Wrathful_Advance
+      { name: 'Wrathful Advance', icon: 'assets/abilities/kullervo/wrathfuladvance.png', description: 'Carrega um ataque pesado e se teleporta até um inimigo alvo, já com chance crítica corpo-a-corpo enormemente amplificada para o golpe. Segurar o botão teleporta Kullervo para qualquer ponto marcado e desfere o ataque pesado nos inimigos perto do pouso.' },
       { name: 'Recompense', icon: 'assets/abilities/kullervo/recompense.png', description: 'Faz adagas girarem ao seu redor, restaurando Vida ao cortarem inimigos e concedendo uma camada de Overguard protetor.' },
       { name: 'Collective Curse', icon: 'assets/abilities/kullervo/collectivecurse.png', description: 'Encadeia vários inimigos em uma maldição compartilhada, fazendo com que o dano causado a um seja transferido para todos os alvos ligados.' },
       { name: 'Storm of Ukko', icon: 'assets/abilities/kullervo/stormofukko.png', description: 'Convoca uma tempestade de adagas em um ponto escolhido, aplicando rapidamente status de Corte e desorientando todos os inimigos na área.' },
@@ -1058,13 +1080,40 @@ const WARFRAMES_DETAILS = {
       main_bp: { pathos_clamps: 10 },
     },
   },
+  // Narin (Update 44, frame #66). wiki: https://wiki.warframe.com/w/Narin (U44)
+  // Habilidades: https://wiki.warframe.com/w/Narin/Abilities · Custo: Module:Blueprints/data
+  'narin': {
+    title: 'A Garça Glacial',
+    description: 'Espadachim do gelo inspirada nas xamãs coreanas e na garça. Acumula status Glacial com a rapieira Neote, converte esse frio em Escudos e Overguard e termina a luta numa dança de espada que estilhaça inimigos congelados.',
+    portraits: { base: 'assets/icons/base/narin.png' },
+    abilities: [
+      { type: 'passive', name: 'Sangodae', icon: 'assets/abilities/narin/passive.png', description: 'Inimigos mortos com status Glacial de Narin têm 1% de chance por acúmulo (10% com 10) de soltar uma runa Sangodae. Quem pega ganha, por 15 s, um acerto extra de 50% como dano Glacial nas armas primária e secundária; Narin também ganha +25% de dano Glacial nas habilidades.' },
+      { name: 'Neote', icon: 'assets/abilities/narin/neote.png', description: 'Avança com a rapieira Neote e solta uma rajada de lâminas espectrais à frente: cada inimigo leva 5 golpes de dano Glacial, somando 10 status Glacial e 5 de Penetração, e cambaleia. Cada acerto enche o medidor de Gelo.' },
+      { name: 'Naraemagi', icon: 'assets/abilities/narin/naraemagi.png', description: 'Absorve os status Glacial dos inimigos próximos e transforma cada acúmulo em Escudos. Com os Escudos cheios, gera Overguard (até 15.000 no rank máximo). Precisa de pelo menos um inimigo com status Glacial no alcance.' },
+      { name: 'Hakchum', icon: 'assets/abilities/narin/hakchum.png', description: 'Narin alça voo, invulnerável, e mergulha no ponto mirado aplicando 5 status Glacial na área. O pouso deixa uma tempestade de gelo por 15 s que causa dano Glacial contínuo e dá até +150% de Vulnerabilidade a dano Glacial a quem estiver dentro.' },
+      { name: 'Nurinarim', icon: 'assets/abilities/narin/nurinarim.png', description: 'Com o medidor de Gelo cheio, Narin entra numa dança de espada (até 20 s) com uma aura Glacial ao redor. Atirar dispara cortes de gelo que removem Armadura e Escudos conforme os status Glacial do alvo; alvos marcados levam dano dobrado sem gastar Gelo, e inimigos congelados explodem em dano Glacial em área.' },
+    ],
+    acquisition: {
+      source_type: 'enemy_drop',
+      blueprint: 'Blueprint principal dropa em Halako Perimeter (Exterminate) e The Greenway (Mobile Defense), no Zariman Ten Zero (8,89%).',
+      parts: 'Componentes dropam no Zariman: Chassis em Everview Arc (Void Flood), Neuroptics em Tuvul Commons (Void Cascade) e Sistemas em Oro Works (Void Armageddon). Rotações A/B/C: 4,23% / 4,60% / 8,33%.',
+      alternative: 'Alternativamente, compre com a Cephalon Melica (Yuvan\'s Peak ou entrada do Chrysalith) usando Entropic Kuva, que dropa dos Entropic Eximus no Zariman: 400 pelo principal e 130 por componente (790 no total). Requer Angels of the Zariman e Whispers in the Walls.',
+      recommended_farm: 'Zariman Ten Zero: jogue Void Cascade, Void Flood e Void Armageddon até a Rotação C e mate os Entropic Eximus no caminho pra juntar Entropic Kuva.',
+    },
+    craftCost: {
+      neuroptics: { plastids: 2900, neural_sensors: 4, entrati_lanthorn: 6, thrax_plasm: 400 },
+      chassis: { alloy_plate: 3300, polymer_bundle: 1200, cryotic: 800, morphics: 10 },
+      systems: { voidgel_orb: 55, argon_crystal: 2, circuits: 2100, control_module: 10 },
+      main_bp: { orokin_cell: 1 },
+    },
+  },
   'nidus': {
     title: 'O Flagelo Adaptável',
     description: 'Warframe tematizado em Infestação focado em dano, sobrevivência e controle de multidão, ganhando poder ao acumular pilhas de Mutação durante o combate.',
     portraits: { base: 'assets/icons/base/nidus.png', prime: 'assets/icons/prime/nidus.png', variants: [{ key: 'mutated', label: 'Mutated' }] },
     abilities: [
       { type: 'passive', name: 'Pilhas de Mutação', icon: 'assets/abilities/nidus/passive.png', description: 'Acumula até 200 pilhas de Mutação (antes 100). Se Nidus morreria tendo pilhas suficientes, ele as consome para ganhar invulnerabilidade temporária e restaurar parte da vida. O retoque do Update 43 elevou a Vida base (555→675; Prime 650→825) e dobrou a regeneração de vida nativa.' },
-      { name: 'Virulence', icon: 'assets/abilities/nidus/virulence.png', description: 'Bate no chão liberando um caminho de crescimento fúngico que causa dano no acerto inicial e continua causando dano ao longo do tempo nos inimigos tocados durante a duração — ambos geram pilhas de Mutação, então não é mais preciso ficar repetindo a habilidade. O reembolso de energia por acerto vale só no acerto inicial; a travessia em superfícies de alturas variadas foi melhorada.' },
+      { name: 'Virulence', icon: 'assets/abilities/nidus/virulence.png', description: 'Bate no chão liberando um caminho de crescimento fúngico que causa dano no acerto inicial e continua causando dano ao longo do tempo nos inimigos tocados durante a duração. Ambos geram pilhas de Mutação, então não é mais preciso ficar repetindo a habilidade. O reembolso de energia por acerto vale só no acerto inicial; a travessia em superfícies de alturas variadas foi melhorada.' },
       { name: 'Larva', icon: 'assets/abilities/nidus/larva.png', description: 'Lança um casulo Infestado que agarra os inimigos próximos e os aglomera em um ponto central, prontos para serem destruídos em sequência.' },
       { name: 'Parasitic Link', icon: 'assets/abilities/nidus/parasiticlink.png', description: 'Cria um elo com um alvo; em aliados aumenta dano de arma e Força; em inimigos redireciona uma parte do dano que Nidus receberia para eles.' },
       { name: 'Ravenous', icon: 'assets/abilities/nidus/ravenous.png', description: 'Cria um campo Infestado cujo raio agora escala com Alcance de Habilidade, regenerando 75 de vida por segundo (antes 20) e limpando efeitos de status nos pulsos de cura. Gera Maggots que se prendem aos inimigos e explodem ao seu redor; recastar enquanto está sobre o campo faz os Maggots explodirem.' },
@@ -1074,7 +1123,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida na quest The Glast Gambit. Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes droppam de Infested Salvage em Oestrus, Eris: Rotações A/B 7,69%, Rotação C 14,29% cada.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Nidus está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Oestrus / Eris Infested Salvage — chegue na Rotação C (~20 min) para melhores chances, ~6 rotações C esperadas por parte.',
+      recommended_farm: 'Oestrus / Eris Infested Salvage: chegue na Rotação C (~20 min) para melhores chances, ~6 rotações C esperadas por parte.',
     },
     craftCost: {
       neuroptics: { mutagen_sample: 10, polymer_bundle: 2600, plastids: 1000, neural_sensors: 3 },
@@ -1099,7 +1148,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest Mask of the Revenant (requer Rank 2 - Observer com The Quills). Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes droppam das Cetus Bounties: Sistemas em Lvl 20-40, Chassis em Lvl 30-50, Neuroptics em Lvl 40-60. Chassis de Plague Star Bounty ~14-16%. Final stages têm melhores chances (21-26%).',
       alternative: 'Também disponível no Circuit (Duviri) quando o Revenant está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Plains of Eidolon — faça a Cetus Bounty correspondente; o evento Plague Star (quando ativo) é a fonte mais rápida do Chassis.',
+      recommended_farm: 'Plains of Eidolon: faça a Cetus Bounty correspondente; o evento Plague Star (quando ativo) é a fonte mais rápida do Chassis.',
     },
     craftCost: {
       neuroptics: { neural_sensors: 3, intact_sentient_core: 15, polymer_bundle: 6000, rubedo: 2200 },
@@ -1124,7 +1173,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Alad V em Themisto, Júpiter. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Valkyr está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Júpiter / Themisto — assassinato do Alad V; ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Júpiter / Themisto: assassinato do Alad V; ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { circuits: 150, neural_sensors: 1, polymer_bundle: 200, salvage: 500 },
@@ -1172,7 +1221,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada com a Little Duck por 5.000 de standing no Rank 2 - Agent com Vox Solaris.',
       parts: 'Blueprints de componentes droppam do Exploiter Orb no Orb Vallis. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Hildryn está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Exploiter Orb — luta rápida no Deck 12; ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Exploiter Orb: luta rápida no Deck 12; ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { lazulite_toroid: 2, argon_crystal: 1, mytocardia_spore: 85, circuits: 1600 },
@@ -1197,7 +1246,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal e componentes obtidos pela quest Sands of Inaros. A blueprint da quest é tradeable, ou pode ser comprada do Baro Ki\'Teer por 100 Ducats + 25.000 créditos.',
       parts: 'Todos os componentes vêm de completar a quest Sands of Inaros. Cópias adicionais custam 25.000 de standing (componentes) ou 50.000 de standing (principal) com o Cephalon Simaris.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Inaros está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Complete Sands of Inaros — repetível para builds adicionais via Simaris ou trade.',
+      recommended_farm: 'Complete Sands of Inaros, repetível para builds adicionais via Simaris ou trade.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 1500, nitain_extract: 2, polymer_bundle: 350, plastids: 500 },
@@ -1294,7 +1343,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'boss_drop',
       blueprint: 'Blueprint principal dropa do assassinato do Ropalolyst em Júpiter a 22,56%.',
       parts: 'Blueprints de componentes droppam do Ropalolyst em The Ropalolyst, Júpiter a 25,81% cada.',
-      recommended_farm: 'Júpiter / The Ropalolyst — ~3-4 kills garantem cada componente; a frame inteira pode dropar desse único boss.',
+      recommended_farm: 'Júpiter / The Ropalolyst: ~3-4 kills garantem cada componente; a frame inteira pode dropar desse único boss.',
     },
     craftCost: {
       neuroptics: { hexenon: 300, tellurium: 2, plastids: 950, polymer_bundle: 2200 },
@@ -1319,13 +1368,41 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do Hyena Pack em Psamathe, Netuno. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando o Loki está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Netuno / Psamathe — assassinato do Hyena Pack, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Netuno / Psamathe: assassinato do Hyena Pack, ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
       chassis: { morphics: 1, ferrite: 1000, rubedo: 300 },
       systems: { control_module: 1, morphics: 1, salvage: 500, plastids: 220 },
       main_bp: { orokin_cell: 1 },
+    },
+  },
+  // Brysko (Update 45, frame #67). wiki: https://wiki.warframe.com/w/Brysko (U45)
+  // Habilidades: https://wiki.warframe.com/w/Brysko/Abilities · Custo: Module:Blueprints/data
+  // Recursos novos de Tau no craftCost: slugs a criar em RESOURCES (lane Star Chart).
+  'brysko': {
+    title: 'O Detetive Noir',
+    description: 'Detetive particular de Fornax, metade Warframe e metade Sentient, que joga cartas, aposta a própria vida e trabalha ao lado da sua Hound, Laika. Prepara os inimigos com status Elétrico, prende todos num campo de levitação e fecha a conta com o revólver exaltado.',
+    portraits: { base: 'assets/icons/base/brysko.png' },
+    abilities: [
+      { type: 'passive', name: 'Core Retriever', icon: 'assets/abilities/brysko/passive.png', description: 'Brysko anda sempre com Laika, uma Hound Sentient que ocupa o próprio slot (dá pra levar outro Companion junto). Ao receber dano fatal, você passa a controlar Laika, invulnerável, e precisa coletar 2 Sentient Cores pra reviver Brysko. Não funciona se Laika estiver morta.' },
+      { name: "Deadman's Hand", icon: 'assets/abilities/brysko/deadmans-hand.png', description: 'Arremessa 7 cartas de Portau teleguiadas que causam dano Elétrico e, logo depois, chamam raios sobre os alvos, com chance de status Elétrico acima de 100%. Alvos com 10 status Tau dobram essa chance.' },
+      { name: 'Takedown', icon: 'assets/abilities/brysko/takedown.png', description: 'Laika cria um campo de 8 m que levita os inimigos e os puxa devagar. Parte do dano que Brysko causa a um inimigo preso (até 50% no rank máximo) é dividida entre todos os outros, ignorando armadura. Também revive Laika na hora.' },
+      { name: 'Blood Gambit', icon: 'assets/abilities/brysko/blood-gambit.png', description: 'Brysko aposta a própria vida: parte do dano recebido (até 50%) vira um status de Corte nele mesmo, sofrido ao longo de 6 s. Em troca, as habilidades ganham Roubo de Vida (cura ele e Laika) e as armas ganham Disparo Múltiplo, dobrado no Corecracker. Abates têm 10% de chance de limpar o Corte (100% em Eximus).' },
+      { name: 'Corecracker', icon: 'assets/abilities/brysko/corecracker.png', description: 'Saca o Corecracker, seu revólver exaltado. O tiro normal é preciso e instantâneo; o alternativo, Fan the Hammer, esvazia o tambor num leque de balas explosivas. Abates com ele criam uma oversphere que dispara 3 feixes de dano Tau, cada um aplicando 10 status Tau.' },
+    ],
+    acquisition: {
+      source_type: 'quest_reward',
+      blueprint: 'Blueprint principal recompensada ao concluir a quest Tau. Também vendida pelo Takkatamma no Lastbloom Lounge por 50.000 de standing (Fornax Alliance, Rank 4 - Celebrity).',
+      parts: 'Componentes dropam das Bounties de Fornax, cada um num hub: Neuroptics no Lastbloom Lounge, Sistemas no Manifold 90-BF e Chassis no Elder Rustgarden (13,16% nos níveis 70-85, 13,89% nos níveis 90-105).',
+      alternative: 'Alternativamente, compre cada componente com o Takkatamma por 20.000 de standing (Fornax Alliance, Rank 2 - Feature).',
+      recommended_farm: 'Fornax: faça as Bounties de nível 90-105 de cada hub (melhor chance) e use o standing da Fornax Alliance pra comprar o que faltar com o Takkatamma.',
+    },
+    craftCost: {
+      neuroptics: { sentient_vitalizer: 1010, lastbloom_signet: 150, universal_amniotika: 50, hive_drowned_core: 250 },
+      chassis: { hydraulystic_fluid: 80, lastbloom_signet: 40, hive_drowned_core: 150, distilled_lashali: 80 },
+      systems: { sentient_vitalizer: 300, universal_amniotika: 120, hive_drowned_core: 200, distilled_lashali: 80 },
+      main_bp: { chimeric_distillate: 10 },
     },
   },
   'ember': {
@@ -1344,7 +1421,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do General Sargas Ruk em Tethys, Saturno. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Ember está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Saturno / Tethys — farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Saturno / Tethys: farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -1369,7 +1446,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest Saya\'s Vigil. Cópias adicionais custam 50.000 de standing com o Cephalon Simaris.',
       parts: 'Blueprints de componentes droppam das Cetus Bounties no Plains of Eidolon: Chassis em Lvl 5-15, Sistemas em Lvl 10-30, Neuroptics em Lvl 20-40 (maiores chances nos final stages, ~23-30%).',
       alternative: 'Também disponível no Circuit (Duviri) quando a Gara está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Plains of Eidolon — faça a Cetus Bounty do nível apropriado para cada componente; final stages têm as melhores chances.',
+      recommended_farm: 'Plains of Eidolon: faça a Cetus Bounty do nível apropriado para cada componente; final stages têm as melhores chances.',
     },
     craftCost: {
       neuroptics: { neurodes: 2, grokdrul: 65, pyrotic_alloy: 90, circuits: 700 },
@@ -1393,7 +1470,7 @@ const WARFRAMES_DETAILS = {
       source_type: 'enemy_drop',
       blueprint: 'Blueprint principal dropa das Zariman Bounties no Chrysalith: Lvl 90-95 ou Lvl 110-115 (12,99% cada).',
       parts: 'Blueprints de componentes droppam das Zariman Bounties: Neuroptics Lvl 50-55 (13,04%), Chassis Lvl 60-65 (13,56%), Sistemas Lvl 70-75 (11,90%).',
-      recommended_farm: 'Chrysalith / Zariman — faça a bounty do nível apropriado para cada componente, ~7-8 stages esperados por parte.',
+      recommended_farm: 'Chrysalith / Zariman: faça a bounty do nível apropriado para cada componente, ~7-8 stages esperados por parte.',
     },
     craftCost: {
       neuroptics: { neural_sensors: 6, thrax_plasm: 300, voidgel_orb: 60, plastids: 4500 },
@@ -1418,7 +1495,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do Sanctuary Onslaught padrão (não Elite): Rotação A 7,14%, B 7,14%, C 9,09% cada. Cada duas stages é uma rotação (A-A-B-C).',
       alternative: 'Também disponível no Circuit (Duviri) quando a Khora está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Sanctuary Onslaught — chegue na Rotação C (stage 8) para melhores chances; leve uma frame de DPS/eficiência.',
+      recommended_farm: 'Sanctuary Onslaught: chegue na Rotação C (stage 8) para melhores chances; leve uma frame de DPS/eficiência.',
     },
     craftCost: {
       neuroptics: { kavat_genetic_code: 2, kuaka_spinal_claw: 35, polymer_bundle: 1500, salvage: 16000 },
@@ -1443,7 +1520,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa de Shrine Defense em Saya\'s Visions, Terra a 4,09%. Requer Saya\'s Vigil e Once Awake.',
       parts: 'Blueprints de componentes também droppam de Shrine Defense a 4,09% cada.',
       alternative: 'Alternativamente, compre no Koumei\'s Shrine em Cetus usando Fate Pearls dropadas pelo Infested Oni no fim de Shrine Defense (55 por componente, 165 para o principal; 330 no total).',
-      recommended_farm: 'Saya\'s Visions / Terra Shrine Defense — colete Fate Pearls dos kills do Oni; Steel Path dobra os pearls (20-24 vs 14-18).',
+      recommended_farm: 'Saya\'s Visions / Terra Shrine Defense: colete Fate Pearls dos kills do Oni; Steel Path dobra os pearls (20-24 vs 14-18).',
     },
     craftCost: {
       neuroptics: { fate_pearl: 24, rubedo: 100, neurodes: 1, iradite: 50 },
@@ -1492,7 +1569,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Uma das três warframes iniciais disponíveis na quest Awakening. Blueprint principal também pode ser comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato do The Sergeant em Iliad, Phobos. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri): Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Principal). Versão pronta pode ser comprada do Teshin por 60.000 standing do Conclave.',
-      recommended_farm: 'Phobos / Iliad — farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Phobos / Iliad: farm rápido de assassinato, ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -1542,7 +1619,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal comprada no Mercado.',
       parts: 'Blueprints de componentes droppam do assassinato dos Raptors em Naamah, Europa. Taxas: Neuroptics 38,72%, Chassis 38,72%, Sistemas 22,56%.',
       alternative: 'Também disponível no Circuit (Duviri) quando a Nova está na rotação: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Sistemas), Tier 10 (Blueprint principal).',
-      recommended_farm: 'Europa / Naamah — assassinato dos Raptors, ~14 kills garantem Neuroptics/Chassis.',
+      recommended_farm: 'Europa / Naamah: assassinato dos Raptors, ~14 kills garantem Neuroptics/Chassis.',
     },
     craftCost: {
       neuroptics: { alloy_plate: 150, neural_sensors: 1, polymer_bundle: 150, rubedo: 500 },
@@ -1592,7 +1669,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest The Old Peace.',
       parts: 'Blueprints de componentes droppam de Roathe\'s Oblivion em Infernium 21 do The Descendia a 12,50% cada.',
       alternative: 'Alternativamente, compre com o Roathe em La Cathėdrale, Sanctum Anatomica usando Maphica de The Descendia (25 por componente, 75 para o principal; 150 no total).',
-      recommended_farm: 'Roathe / Infernium 21 — ~8 rotações esperadas por parte; colete Maphica para compras na loja de fragmentos.',
+      recommended_farm: 'Roathe / Infernium 21: ~8 rotações esperadas por parte; colete Maphica para compras na loja de fragmentos.',
     },
     craftCost: {
       neuroptics: { agnovidisc: 625, laudavi: 340, servoris: 135 },
@@ -1642,7 +1719,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa da Rotação C de Disruption em Armatus, Deimos (7,50%). Requer The Deadlock Protocol e Whispers in the Walls.',
       parts: 'Blueprints de componentes também droppam da Rotação C de Armatus Disruption a 5% cada.',
       alternative: 'Alternativamente, compre com o Loid no Sanctum Anatomica usando Vessel Capillaries dropadas pelos Demolishers (90 por componente, 270 para o principal; 540 no total).',
-      recommended_farm: 'Armatus / Deimos Disruption — mate Demolishers para Vessel Capillaries enquanto farma drops da Rotação C.',
+      recommended_farm: 'Armatus / Deimos Disruption: mate Demolishers para Vessel Capillaries enquanto farma drops da Rotação C.',
     },
     craftCost: {
       neuroptics: { entrati_lanthorn: 3, control_module: 10, voca: 4, neural_sensors: 4 },
@@ -1667,7 +1744,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal obtida ao completar a quest Jade Shadows.',
       parts: 'Blueprints de componentes droppam de Ascension em Brutus, Urano a 4,63% cada.',
       alternative: 'Alternativamente, compre com o Ordis no Drifter\'s Camp usando Vestigial Motes obtidos em Ascension (150 por componente, 450 para o principal; 900 no total).',
-      recommended_farm: 'Brutus / Urano Ascension no Steel Path — complete o objetivo Sisters of Parvos para máximo de Vestigial Motes.',
+      recommended_farm: 'Brutus / Urano Ascension no Steel Path: complete o objetivo Sisters of Parvos para máximo de Vestigial Motes.',
     },
     craftCost: {
       neuroptics: { circuits: 1000, polymer_bundle: 750, neural_sensors: 3, neurodes: 4 },
@@ -1787,7 +1864,7 @@ const WARFRAMES_DETAILS = {
       blueprint: 'Blueprint principal dropa da Rotação A de Isleweaver em Duviri a 7,69%. Requer a quest The Hex.',
       parts: 'Blueprints de componentes também droppam de Isleweaver Rotação A a 7,69% cada.',
       alternative: 'Alternativamente, compre com a Acrithis no Dormizone usando Scuttler Husks obtidos em Isleweaver (20 por componente, 60 para o principal; 120 no total).',
-      recommended_farm: 'Faça Isleweaver em Duviri — Steel Path tem as mesmas chances; ~13 rotações A esperadas por parte.',
+      recommended_farm: 'Faça Isleweaver em Duviri. Steel Path tem as mesmas chances; ~13 rotações A esperadas por parte.',
     },
     craftCost: {
       neuroptics: { temporal_dust: 50, entrati_obols: 1500, kovnik: 200, neural_sensors: 4 },
@@ -1806,9 +1883,9 @@ const WARFRAMES_DETAILS_EN = {
     abilities: [
       { type: 'passive', name: 'Inspiration', description: 'When activating any ability, Octavia and allies within 15 m gain the Inspiration buff: 1 energy per second for 30 seconds. Recasting an ability refreshes the duration.' },
       { name: 'Mallet', description: 'Throws a floating, invulnerable device that plays the Percussion of the song. Taunts nearby enemies into attacking it and returns absorbed damage as Blast, distributed across the rhythm beats.' },
-      { name: 'Resonator', description: 'Releases a rolling sphere that plays the Bass and charms enemies into following it — the more followers, the larger the radius. If a Mallet is active, the Resonator carries it along, combining attraction and damage.' },
-      { name: 'Metronome', description: 'Creates a Melody aura that grants armor to allies inside it. Actions synchronized with the rhythm grant buffs: jump (Vivace — speed), crouch (Nocturne — invisibility), shoot (Opera — multishot), and melee (Forte — melee damage).' },
-      { name: 'Amp', description: 'Deploys an amplifier that turns the ground into a sound field of 8–14 m. Allies inside it receive a weapon damage bonus proportional to ambient sound — gunfire, footsteps, alarms, and abilities themselves feed the multiplier.' },
+      { name: 'Resonator', description: 'Releases a rolling sphere that plays the Bass and charms enemies into following it: the more followers, the larger the radius. If a Mallet is active, the Resonator carries it along, combining attraction and damage.' },
+      { name: 'Metronome', description: 'Creates a Melody aura that grants armor to allies inside it. Actions synchronized with the rhythm grant buffs: jump (Vivace: speed), crouch (Nocturne: invisibility), shoot (Opera: multishot), and melee (Forte: melee damage).' },
+      { name: 'Amp', description: 'Deploys an amplifier that turns the ground into a sound field of 8–14 m. Allies inside it receive a weapon damage bonus proportional to ambient sound: gunfire, footsteps, alarms, and abilities themselves feed the multiplier.' },
     ],
     acquisition: {
       source_type: 'quest_reward',
@@ -1833,7 +1910,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Rotation A of Follie\'s Hunt on Vesper Relay, Venus (5% normal, 6% Steel Path). Requires Chains of Harrow.',
       parts: 'Component blueprints also drop from Rotation A of Follie\'s Hunt at 5% (6% on Steel Path) each.',
       alternative: 'Alternatively, purchase from Aspirant Zorba in any relay using Atramentum awarded from Follie\'s Hunt (400 per component, 1200 for main; 2400 total).',
-      recommended_farm: 'Vesper Relay / Venus — Follie\'s Hunt on Steel Path for improved drop chance and faster Atramentum.',
+      recommended_farm: 'Vesper Relay / Venus: Follie\'s Hunt on Steel Path for improved drop chance and faster Atramentum.',
     },
   },
   'volt': {
@@ -1868,7 +1945,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'quest_reward',
       blueprint: 'Main blueprint purchased from the Market. Acquisition unlocked after completing The New War quest.',
       parts: 'Component blueprints drop from Narmer Bounties (Cetus or Fortuna, Lvl 50-70) as an uncommon drop. Which component rotates randomly every 2.5 hours. Drop rates around 5.45-8.11% per stage.',
-      recommended_farm: 'Run Narmer Bounties Lvl 50-70 Stages 2 & 3 — ~12 stages expected per component.',
+      recommended_farm: 'Run Narmer Bounties Lvl 50-70 Stages 2 & 3, ~12 stages expected per component.',
     },
   },
   'oberon': {
@@ -1884,7 +1961,7 @@ const WARFRAMES_DETAILS_EN = {
     acquisition: {
       source_type: 'railjack',
       blueprint: 'Purchased from the in-game Market.',
-      parts: 'Components drop from Points of Interest (caches) in Railjack/Empyrean missions. Neuroptics and Systems on Earth Proxima, Chassis on Saturn Proxima — 10% drop chance per "A" cache.',
+      parts: 'Components drop from Points of Interest (caches) in Railjack/Empyrean missions. Neuroptics and Systems on Earth Proxima, Chassis on Saturn Proxima. 10% drop chance per "A" cache.',
       alternative: 'Also available in The Circuit (Duviri) during weeks when Oberon is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
       recommended_farm: 'Earth Proxima covers 2 of 3 components (Neuroptics + Systems). To skip RNG, The Circuit gives guaranteed tier-based unlocks when Oberon is available.',
     },
@@ -1903,18 +1980,18 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'boss_drop',
       blueprint: 'Main blueprint purchased from the Market. Equinox requires building both Night Aspect and Day Aspect (each with their own Neuroptics, Chassis, and Systems) before crafting.',
       parts: 'All Day and Night Aspect parts drop from Tyl Regor assassination on Titania, Uranus. Aspect blueprints at 22.56% each, component blueprints at 25.81% each.',
-      recommended_farm: 'Titania / Uranus — repeat Tyl Regor assassinations; expect long farm due to 8 distinct parts needed.',
+      recommended_farm: 'Titania / Uranus: repeat Tyl Regor assassinations; expect long farm due to 8 distinct parts needed.',
     },
   },
   'banshee': {
     title: 'The Sonic',
-    description: 'Master of sound, Banshee exposes enemy weak points and silences weapons on the field. Combines acoustic crowd control with damage amplification for the team.',
+    description: 'Master of sound, Banshee strips enemy armor with sonic waves, exposes weak points for the whole team, silences the area and turns the ground into a Blast damage zone. Since the Update 44 rework, none of her abilities root her in place.',
     abilities: [
-      { type: 'passive', name: 'Silencer', description: "Banshee's shots are silenced, preventing enemies from hearing her gunfire. Facilitates stealth attacks and surprise approaches." },
-      { name: 'Sonic Boom', description: 'Releases a concentrated sonic wave forward, throwing enemies back. Can strip armor in variations modified by Helminth.' },
-      { name: 'Sonar', description: 'Detects enemies in a wide area and marks glowing weak points on their bodies. Hits on these points dramatically multiply the damage dealt.' },
-      { name: 'Silence', description: 'Emits an aura that deafens nearby enemies, stunning them. While silenced, they cannot call reinforcements or use special abilities.' },
-      { name: 'Sound Quake', description: 'Banshee slams her hands into the ground, generating continuous seismic reverberations. Enemies in the area stagger endlessly while taking damage.' },
+      { type: 'passive', name: 'Silencer', description: 'Every Banshee ability applies 5 Puncture statuses to enemies within 20m. Her weapons (and her Sentinel\'s) are also silent, so enemies do not hear her shots.' },
+      { name: 'Sonic Boom', description: 'A 180° sonic wave that deals Impact damage with a guaranteed status, strips 70% of the Armor of enemies hit and pushes them back, leaving them staggered. It is cast one-handed without stopping Banshee, and it breaks containers.' },
+      { name: 'Sonar', description: 'Reveals nearby enemies and highlights one body part on each. Hits there deal up to 5x damage and count as weak point hits, triggering weak point mods and arcanes. Works for the whole team.' },
+      { name: 'Silence', description: 'Creates an aura that stuns enemies entering it for 2s and stops them from using abilities or hearing combat. It can be recast to refresh the duration and stun again.' },
+      { name: 'Sound Quake', description: 'Banshee becomes briefly invulnerable and creates a seismic zone with up to a 20m radius that lasts up to 25s. Enemies inside take Blast damage every second, stagger and receive 1 to 5 Blast statuses (more near the center). It is no longer channeled.' },
     ],
     acquisition: {
       source_type: 'dojo_research',
@@ -1937,7 +2014,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Railjack missions: Systems from Venus Proxima, Neuroptics from Neptune Proxima, Chassis from Pluto Proxima (Defense/Survival Rotation A at ~12.5-13.3%).',
       alternative: 'Also available in The Circuit (Duviri) when Ash is in rotation: all blueprints earned after reaching Tier 10 rewards.',
-      recommended_farm: 'Run Defense or Survival on the relevant Proxima for each component — ~7-8 A rotations expected per part.',
+      recommended_farm: 'Run Defense or Survival on the relevant Proxima for each component, ~7-8 A rotations expected per part.',
     },
   },
   'cyte-09': {
@@ -1955,7 +2032,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint acquired upon completing The Hex quest.',
       parts: 'Component blueprints drop as an uncommon reward from Höllvania Central Mall Bounties: Chassis Lvl 65-70 (12.20%), Neuroptics Lvl 75-80 (11.63%), Systems Lvl 85-90 (13.33%).',
       alternative: 'Alternatively, purchase from Amir of The Hex: component blueprints for 20,000 standing each (Rank 2 - Fresh Slice) and main blueprint for 50,000 standing (Rank 4 - Hot & Fresh).',
-      recommended_farm: 'Run Höllvania Central Mall Bounties at the appropriate level for each component — ~7-8 stages each.',
+      recommended_farm: 'Run Höllvania Central Mall Bounties at the appropriate level for each component, ~7-8 stages each.',
     },
   },
   'voruna': {
@@ -1973,7 +2050,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Rotation C of Conjunction Survival (Yuvarium/Circulus, Lua). Tier 2 12.24%, Tier 1 6.82%. Requires The War Within.',
       parts: 'Component blueprints also drop from Rotation C of Conjunction Survival: Tier 2 8.16%, Tier 1 4.55% each.',
       alternative: 'Alternatively, purchase from Archimedean Yonta on the Chrysalith using Lua Thrax Plasm from Conjunction Survival (75 per component, 125 for main; 350 total).',
-      recommended_farm: 'Circulus / Lua Conjunction Survival on Steel Path — best Plasm/rotation rate; kill Hollow Thrax for extra Plasm.',
+      recommended_farm: 'Circulus / Lua Conjunction Survival on Steel Path: best Plasm/rotation rate; kill Hollow Thrax for extra Plasm.',
     },
   },
   'citrine': {
@@ -1982,7 +2059,7 @@ const WARFRAMES_DETAILS_EN = {
     abilities: [
       { type: 'passive', name: 'Geoluminescence', description: 'Nearby allies regenerate health continuously. Collecting health orbs increases the regeneration rate, rewarding the team for staying together.' },
       { name: 'Fractured Blast', description: 'Throws crystal shards that tear through a cone of enemies. Affected targets drop health and energy orbs with increased chance when slain.' },
-      { name: 'Preserving Shell', description: 'Envelops Citrine and allies in a crystalline barrier with damage reduction. The resistance grows with each enemy slain, rewarding sustained combat.' },
+      { name: 'Preserving Shell', description: 'Envelops Citrine, nearby allies and Companions in a crystalline barrier with damage reduction. The resistance grows with each enemy slain, rewarding sustained combat.' },
       { name: 'Prismatic Gem', description: 'Conjures a stationary gem that fires a rotating beam applying Heat, Cold, Toxin, and Electricity. Also amplifies status chance and duration for the team.' },
       { name: 'Crystallize', description: 'Triggers a ground impact that traps enemies in crystalline formations. The crystals have massive Critical Chance, turning the field into an execution zone.' },
     ],
@@ -1991,7 +2068,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Rotation C of Mirror Defense on Tyana Pass, Mars (9.30%). Requires completion of Heart of Deimos.',
       parts: 'Component blueprints also drop from Rotation C of Mirror Defense Tyana Pass at 6.10% each.',
       alternative: 'Alternatively, purchase blueprints from Otak in the Necralisk using Belric and Rania Crystal Fragments earned from Mirror Defense.',
-      recommended_farm: 'Tyana Pass / Mars — Mirror Defense, focus on Rotation C; trade fragments at Otak as supplement.',
+      recommended_farm: 'Tyana Pass / Mars: Mirror Defense, focus on Rotation C; trade fragments at Otak as supplement.',
     },
   },
   'harrow': {
@@ -2001,8 +2078,8 @@ const WARFRAMES_DETAILS_EN = {
       { type: 'passive', name: 'Unbreakable Faith', description: "Maximum overshield capacity doubled and missions begin with full energy. Harrow's devotion manifests as constant protection and resources." },
       { name: 'Condemn', description: "Launches chains that immobilize enemies in a straight line. Each imprisoned target instantly recharges Harrow's shields, creating defense from offense." },
       { name: 'Penance', description: 'Sacrifices shields to grant Harrow and allies a massive boost in fire rate, reload, and lifesteal. The more shields lost, the greater the reward.' },
-      { name: 'Thurible', description: 'Channels a sacred ritual that stores energy. Upon release, kills grant energy to allies, with headshots multiplying the offering.' },
-      { name: 'Covenant', description: 'Makes Harrow and allies invulnerable for brief moments. The absorbed damage is converted into massive Critical Chance, amplified even further on headshots.' },
+      { name: 'Thurible', description: 'Channels a sacred ritual that stores energy. Upon release, kills grant energy to allies, with weak point kills multiplying the offering.' },
+      { name: 'Covenant', description: 'Makes Harrow and allies invulnerable for brief moments. The absorbed damage is converted into massive Critical Chance, amplified even further on weak point hits.' },
     ],
     acquisition: {
       source_type: 'quest_reward',
@@ -2027,7 +2104,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Lephantis assassination on Magnacidium, Deimos at 33.33% each.',
       alternative: 'Also available in The Circuit (Duviri) when Nekros is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Magnacidium / Deimos Lephantis — ~17 kills near-guaranteed per component.',
+      recommended_farm: 'Magnacidium / Deimos Lephantis: ~17 kills near-guaranteed per component.',
     },
   },
   'trinity': {
@@ -2045,7 +2122,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Ambulas assassination on Hades, Pluto. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Trinity is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Pluto / Hades — Ambulas assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Pluto / Hades: Ambulas assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'dagath': {
@@ -2061,7 +2138,7 @@ const WARFRAMES_DETAILS_EN = {
     acquisition: {
       source_type: 'dojo_research',
       blueprint: 'All blueprints acquired from Dagath\'s Hollow in the Clan Dojo (no research required, available upon room construction).',
-      parts: 'Components require 102 Vainthorns total, obtained from the Abyssal Zone on Ceres — accessed via Abyssal Beacons (Faction Syndicate Rank 2, 5,000 standing). Each clear awards 6-8 Vainthorns (8-12 on Steel Path).',
+      parts: 'Components require 102 Vainthorns total, obtained from the Abyssal Zone on Ceres, accessed via Abyssal Beacons (Faction Syndicate Rank 2, 5,000 standing). Each clear awards 6-8 Vainthorns (8-12 on Steel Path).',
       recommended_farm: 'Stack Abyssal Beacons from any Faction Syndicate, then run the Abyssal Zone on Steel Path for max Vainthorns per run.',
     },
   },
@@ -2080,7 +2157,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'One of three starter Warframes available during the Awakening quest. Main blueprint can also be purchased from the Market.',
       parts: 'Component blueprints drop from Lieutenant Lech Kril on War, Mars. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri): Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main). Fully built version can be bought from Teshin for 60,000 Conclave standing.',
-      recommended_farm: 'War / Mars — quick Lech Kril assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'War / Mars: quick Lech Kril assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'garuda': {
@@ -2098,7 +2175,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint awarded upon completing the Vox Solaris quest. Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints drop from Orb Vallis Fortuna Bounties: Chassis from Lvl 5-15, Systems from Lvl 10-30, Neuroptics from Lvl 20-40 (final stages ~22.50-27.60%).',
       alternative: 'Also available in The Circuit (Duviri) when Garuda is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Orb Vallis — run the appropriate Fortuna Bounty tier for each component; final stages have best odds.',
+      recommended_farm: 'Orb Vallis: run the appropriate Fortuna Bounty tier for each component; final stages have best odds.',
     },
   },
   'mesa': {
@@ -2152,7 +2229,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Kela De Thaym assassination on Merrow, Sedna. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Saryn is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Sedna / Merrow — Kela De Thaym assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Sedna / Merrow: Kela De Thaym assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'sevagoth': {
@@ -2169,7 +2246,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'quest_reward',
       blueprint: 'Main blueprint acquired after completing Call of the Tempestarii quest. Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints have a 10% bonus drop chance at the end of Void Storm missions: Neptune Proxima (Meso/Neo, 9.52%), Pluto Proxima (Neo, 10%), Veil Proxima (Axi, 10%).',
-      recommended_farm: 'Run Pluto or Veil Proxima Void Storms — bonus reward is separate from Relic rewards, ~10 rotations expected per part.',
+      recommended_farm: 'Run Pluto or Veil Proxima Void Storms: bonus reward is separate from Relic rewards, ~10 rotations expected per part.',
     },
   },
   'sirius & orion': {
@@ -2182,15 +2259,23 @@ const WARFRAMES_DETAILS_EN = {
         { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/graviticslash.png', name: 'Gravitic Slash', description: 'A wide frontal slice that inflicts Slash status while stripping Armor and Shields from struck enemies.' },
       ] },
       { name: 'Jade Stars / Astral Shell', forms: [
-        { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/jadestars.png', name: 'Jade Stars', description: 'Summons Jade Light motes that launch at attacked enemies, dealing Heat damage and status.' },
+        { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/jadestars.png', name: 'Jade Stars', description: 'Summons 7 Jade Light motes that regenerate over time and launch at attacked enemies, dealing Heat damage with 100% status chance. Needs line of sight to the target.' },
         { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/astralshell.png', name: 'Astral Shell', description: 'Wraps Orion (and Sirius) in a shell that, when hit, spawns an invulnerable decoy that draws enemy attention.' },
       ] },
       { name: "Light's Sanctuary / Event Horizon", forms: [
         { label: 'Sirius', labelIcon: 'assets/icons/base/sirius.png', icon: 'assets/abilities/sirius and orion/lightssanctuary.png', name: "Light's Sanctuary", description: 'Creates an expanding sanctuary that heals allies, grants Damage Reduction, and revives anyone downed inside it.' },
-        { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/eventhorizon.png', name: 'Event Horizon', description: 'Throws a drifting black hole that ragdolls and pulls enemies, dealing damage while grouping them up.' },
+        { label: 'Orion', labelIcon: 'assets/icons/base/orion.png', icon: 'assets/abilities/sirius and orion/eventhorizon.png', name: 'Event Horizon', description: 'Throws a drifting black hole (up to an 8m radius) that ragdolls and pulls enemies, dealing damage while grouping them up.' },
       ] },
-      { name: 'Celestial Clash', icon: 'assets/abilities/sirius and orion/celestialclash.png', description: 'Shared ultimate: Sirius and Orion duel in the air, consuming Constellation Stars for massive radial Blast damage, with bonus crit when their colors align.' },
+      { name: 'Celestial Clash', icon: 'assets/abilities/sirius and orion/celestialclash.png', description: 'Shared ultimate: Sirius and Orion duel in the air, consuming Constellation Stars for massive area damage. Sirius\' attacks always apply Heat status and Orion\'s always apply Slash status; when the star\'s color matches the Warframe\'s, the crit gets a bonus.' },
     ],
+    // EN acquisition (antes caía no texto PT). wiki: https://wiki.warframe.com/w/Sirius_%26_Orion
+    acquisition: {
+      source_type: 'railjack',
+      blueprint: 'Main blueprint awarded for completing the Jade Shadows: Constellations quest.',
+      parts: 'Component blueprints drop from Scoria\'s Angel or The Kuva Wytch on Uranus Proxima (Railjack), post-quest content.',
+      alternative: 'Alternatively, buy them from Hunhow in Pontis Tower: the main blueprint for 275 Emerald/Crimson Talents and each part for 90 (545 Talents total).',
+      recommended_farm: 'Uranus Proxima (Railjack): repeat Scoria\'s Angel or The Kuva Wytch for the parts; also playable on the Steel Path.',
+    },
   },
   'temple': {
     title: 'The Rock Star',
@@ -2207,7 +2292,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Stage Defense at Solstice Square, Höllvania. Drop rates very low on A/B (0.97-1.98%), best on Rotation C (4.58%). Requires The Hex quest and Rank 4 - Hot & Fresh.',
       parts: 'Component blueprints also drop from Stage Defense at the same rates (Rotation C 4.58%).',
       alternative: 'Alternatively, purchase from Flare of The Hex (Rank 4 - Hot & Fresh) using Beating Heartstrings from Stage Defense (65 per component, 195 for main; 390 total).',
-      recommended_farm: 'Solstice Square Stage Defense — push to Rotation C; supplement with Beating Heartstrings purchases from Flare.',
+      recommended_farm: 'Solstice Square Stage Defense: push to Rotation C; supplement with Beating Heartstrings purchases from Flare.',
     },
   },
   'xaku': {
@@ -2224,7 +2309,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'quest_reward',
       blueprint: 'Main blueprint awarded upon completing the Heart of Deimos quest. Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints drop from Cambion Drift Necralisk Bounties: Neuroptics from Lvl 15-25 (~12%), Systems from Lvl 30-40 (~11%), Chassis from Lvl 40-60 or Steel Path Lvl 100 (~13%). Requires Solaris United Rank 5 or Vox Solaris Rank 1 for Gyromag Systems used in construction.',
-      recommended_farm: 'Cambion Drift — run the matching Necralisk Bounty tier per component; aim for final stages (~21-26%).',
+      recommended_farm: 'Cambion Drift: run the matching Necralisk Bounty tier per component; aim for final stages (~21-26%).',
     },
   },
   'grendel': {
@@ -2242,7 +2327,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints guaranteed from special Europa missions unlocked by Locators bought from Arbitration Honors (25 Vitus Essence each). Each mission has heavy restrictions (no gear, mods, operator, arcanes, etc.).',
       alternative: 'Neuroptics Locator unlocks Archaeo-freighter (20-min Survival), Chassis Locator unlocks Icefields of Riddah (6-wave Defense), Systems Locator unlocks Mines of Karishh (800 Cryotic Excavation).',
-      recommended_farm: 'Farm Vitus Essence in Arbitrations, then run each unique Europa mission. Missions are pre-made only — bring a squad.',
+      recommended_farm: 'Farm Vitus Essence in Arbitrations, then run each unique Europa mission. Missions are pre-made only: bring a squad.',
     },
   },
   'rhino': {
@@ -2260,7 +2345,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Jackal assassination on Fossa, Venus. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Rhino is in rotation: all blueprints earned after reaching Tier 10 rewards.',
-      recommended_farm: 'Venus / Fossa — quick Jackal assassination, one of the fastest boss farms in the game.',
+      recommended_farm: 'Venus / Fossa: quick Jackal assassination, one of the fastest boss farms in the game.',
     },
   },
   'frost': {
@@ -2278,7 +2363,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Captain Vor & Lieutenant Lech Kril assassination on Exta, Ceres. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Frost is in rotation: all blueprints earned after reaching Tier 10 rewards.',
-      recommended_farm: 'Ceres / Exta — quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Ceres / Exta: quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'hydroid': {
@@ -2296,7 +2381,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Councilor Vay Hek assassination on Oro, Earth (requires Mastery Rank 5). Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Hydroid is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Earth / Oro — Vay Hek assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Earth / Oro: Vay Hek assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'nyx': {
@@ -2314,7 +2399,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Phorid assassination missions that appear during Infested Invasions. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Nyx is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Wait for a Phorid Manifestation Invasion alert — Nyx parts only available then. ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Wait for a Phorid Manifestation Invasion alert: Nyx parts only available then. ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'ivara': {
@@ -2332,7 +2417,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Rotation C of Spy missions: Systems from Easy (Lvl 1-15, 22.56%), Chassis from Medium (Lvl 16-25), Neuroptics from Hard (Lvl 26+). Proxima Spy variants give 36% each.',
       alternative: 'Also available in The Circuit (Duviri) when Ivara is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Run Proxima Spy missions (36% Rotation C) — Orvin-Haarc (Systems), Brom Cluster (Chassis), Peregrine Axis (Neuroptics). All vaults must succeed.',
+      recommended_farm: 'Run Proxima Spy missions (36% Rotation C): Orvin-Haarc (Systems), Brom Cluster (Chassis), Peregrine Axis (Neuroptics). All vaults must succeed.',
     },
   },
   'atlas': {
@@ -2350,7 +2435,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint awarded upon completing The Jordas Precept quest. Additional copies can be bought from Cephalon Simaris for 50,000 standing.',
       parts: 'Component blueprints drop from Jordas Golem assassination on Eris. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Atlas is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Eris / Jordas Golem Assassinate — ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Eris / Jordas Golem Assassinate: ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'baruuk': {
@@ -2403,7 +2488,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'enemy_drop',
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Rotation C of Disruption on Kappa, Sedna at 7.84% each.',
-      recommended_farm: 'Kappa / Sedna Disruption — clear at least 4 conduits per round for Rotation C; ~12 C rotations expected per part.',
+      recommended_farm: 'Kappa / Sedna Disruption: clear at least 4 conduits per round for Rotation C; ~12 C rotations expected per part.',
     },
   },
   'kullervo': {
@@ -2411,7 +2496,7 @@ const WARFRAMES_DETAILS_EN = {
     description: 'A Warframe focused on melee damage, especially with daggers, themed on betrayal and vengeance. A shieldless health tank that punishes enemies with a personal blade.',
     abilities: [
       { type: 'passive', name: 'Heavy Mastery', description: "All of Kullervo's heavy attacks have drastically improved efficiency and much faster charge time on any melee weapon." },
-      { name: 'Wrathful Advance', description: 'Charges a heavy attack and teleports to a targeted enemy, with massively amplified melee critical chance for the strike.' },
+      { name: 'Wrathful Advance', description: 'Charges a heavy attack and teleports to a targeted enemy, with massively amplified melee critical chance for the strike. Holding the button teleports Kullervo to any marked spot and lands the heavy attack on enemies near where he arrives.' },
       { name: 'Recompense', description: 'Daggers spin around him, restoring Health as they cut enemies and granting a layer of protective Overguard.' },
       { name: 'Collective Curse', description: 'Chains multiple enemies in a shared curse, causing damage dealt to one to be transferred to all linked targets.' },
       { name: 'Storm of Ukko', description: 'Summons a storm of daggers at a chosen point, rapidly applying Slash status and disorienting all enemies in the area.' },
@@ -2423,12 +2508,31 @@ const WARFRAMES_DETAILS_EN = {
       recommended_farm: 'Run The Duviri Experience during Anger/Sorrow/Fear moods; speak with The Warden on Kullervo\'s Hold for the boss fight.',
     },
   },
+  // Narin (Update 44). wiki: https://wiki.warframe.com/w/Narin (U44)
+  'narin': {
+    title: 'The Glacial Crane',
+    description: 'An ice swordswoman inspired by Korean shamans and the crane. She stacks Cold status with her Neote rapier, turns that cold into Shields and Overguard, and ends fights with a sword dance that shatters frozen enemies.',
+    abilities: [
+      { type: 'passive', name: 'Sangodae', description: 'Enemies killed while carrying Narin\'s Cold statuses have a 1% chance per stack (10% at 10 stacks) to drop a Sangodae rune. Whoever picks it up gets, for 15s, an extra hit of 50% Cold damage on Primary and Secondary weapons; Narin also gets +25% Cold damage on her abilities.' },
+      { name: 'Neote', description: 'Lunges with her Neote rapier and unleashes a flurry of spectral blades ahead: each enemy takes 5 hits of Cold damage, adding 10 Cold and 5 Puncture statuses, and staggers. Every hit fills her Ice meter.' },
+      { name: 'Naraemagi', description: 'Absorbs the Cold statuses of nearby enemies and turns each stack into Shields. With full Shields it grants Overguard instead (up to 15,000 at max rank). Needs at least one Cold-afflicted enemy in range.' },
+      { name: 'Hakchum', description: 'Narin takes flight, invulnerable, then dives onto the target spot, applying 5 Cold statuses in the area. The landing leaves a 15s ice storm that deals constant Cold damage and gives enemies inside up to +150% Cold Damage Vulnerability.' },
+      { name: 'Nurinarim', description: 'With a full Ice meter, Narin starts a sword dance (up to 20s) with a Cold aura around her. Firing launches icy slashes that strip Armor and Shields based on the target\'s Cold statuses; marked targets take double damage and cost no Ice, and frozen enemies explode for area Cold damage.' },
+    ],
+    acquisition: {
+      source_type: 'enemy_drop',
+      blueprint: 'Main blueprint drops from Halako Perimeter (Exterminate) and The Greenway (Mobile Defense) on the Zariman Ten Zero (8.89%).',
+      parts: 'Components drop on the Zariman: Chassis from Everview Arc (Void Flood), Neuroptics from Tuvul Commons (Void Cascade) and Systems from Oro Works (Void Armageddon). Rotations A/B/C: 4.23% / 4.60% / 8.33%.',
+      alternative: 'Alternatively, buy them from Cephalon Melica (Yuvan\'s Peak or the Chrysalith entrance) with Entropic Kuva, dropped by Entropic Eximus on the Zariman: 400 for the main blueprint and 130 per component (790 total). Requires Angels of the Zariman and Whispers in the Walls.',
+      recommended_farm: 'Zariman Ten Zero: run Void Cascade, Void Flood and Void Armageddon to Rotation C and kill the Entropic Eximus along the way to collect Entropic Kuva.',
+    },
+  },
   'nidus': {
     title: 'The Adaptive Scourge',
     description: 'An Infestation-themed Warframe focused on damage, survival, and crowd control, gaining power by accumulating Mutation stacks during combat.',
     abilities: [
       { type: 'passive', name: 'Mutation Stacks', description: 'Builds up to 200 Mutation stacks (was 100). If Nidus would die with enough stacks, he consumes them to gain temporary invulnerability and restore part of his health. The Update 43 retouch raised his base Health (555→675; Prime 650→825) and doubled his innate health regeneration.' },
-      { name: 'Virulence', description: 'Slams the ground to release a path of fungal growth that deals damage on the initial hit and continues dealing damage over time to enemies touched during its duration — both contribute to Mutation stacks, so it no longer needs to be spammed. The per-hit energy refund still only applies to the initial hit; traversal across surfaces of varying heights was improved.' },
+      { name: 'Virulence', description: 'Slams the ground to release a path of fungal growth that deals damage on the initial hit and continues dealing damage over time to enemies touched during its duration. Both contribute to Mutation stacks, so it no longer needs to be spammed. The per-hit energy refund still only applies to the initial hit; traversal across surfaces of varying heights was improved.' },
       { name: 'Larva', description: 'Launches an Infested cocoon that grabs nearby enemies and clusters them at a central point, ready to be destroyed in sequence.' },
       { name: 'Parasitic Link', description: 'Creates a link with a target; on allies it boosts weapon damage and Strength; on enemies it redirects a portion of the damage Nidus would take to them.' },
       { name: 'Ravenous', description: "Creates an Infested field whose radius now scales with Ability Range, regenerating 75 health per second (up from 20) and cleansing Status Effects on its healing pulses. It spawns Maggots that latch onto enemies and explode around them; recasting while standing on the field makes the Maggots explode." },
@@ -2438,7 +2542,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint acquired from The Glast Gambit quest. Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints drop from Infested Salvage on Oestrus, Eris: Rotation A/B 7.69%, Rotation C 14.29% each.',
       alternative: 'Also available in The Circuit (Duviri) when Nidus is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Oestrus / Eris Infested Salvage — push to Rotation C (~20 min) for best odds, ~6 C rotations expected per part.',
+      recommended_farm: 'Oestrus / Eris Infested Salvage: push to Rotation C (~20 min) for best odds, ~6 C rotations expected per part.',
     },
   },
   'revenant': {
@@ -2456,7 +2560,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint awarded upon completing the Mask of the Revenant quest (requires Rank 2 - Observer with The Quills). Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints drop from Cetus Bounties: Systems from Lvl 20-40, Chassis from Lvl 30-50, Neuroptics from Lvl 40-60. Plague Star Bounty Chassis ~14-16%. Final stages have best odds (21-26%).',
       alternative: 'Also available in The Circuit (Duviri) when Revenant is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Plains of Eidolon — run the matching Cetus Bounty tier; Plague Star event (when active) is the fastest source for Chassis.',
+      recommended_farm: 'Plains of Eidolon: run the matching Cetus Bounty tier; Plague Star event (when active) is the fastest source for Chassis.',
     },
   },
   'valkyr': {
@@ -2474,7 +2578,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Alad V assassination on Themisto, Jupiter. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Valkyr is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Jupiter / Themisto — Alad V assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Jupiter / Themisto: Alad V assassination; ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'wukong': {
@@ -2508,7 +2612,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from Little Duck for 5,000 standing at Rank 2 - Agent with Vox Solaris.',
       parts: 'Component blueprints drop from Exploiter Orb in Orb Vallis. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Hildryn is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Exploiter Orb — fast fight in Deck 12; ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Exploiter Orb: fast fight in Deck 12; ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'inaros': {
@@ -2526,7 +2630,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main and component blueprints obtained from the Sands of Inaros quest. The quest blueprint is tradeable, or purchasable from Baro Ki\'Teer for 100 Ducats + 25,000 credits.',
       parts: 'All components come from completing the Sands of Inaros quest. Additional copies cost 25,000 standing (components) or 50,000 standing (main) from Cephalon Simaris.',
       alternative: 'Also available in The Circuit (Duviri) when Inaros is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Complete Sands of Inaros — repeatable for additional builds via Simaris or trade.',
+      recommended_farm: 'Complete Sands of Inaros, repeatable for additional builds via Simaris or trade.',
     },
   },
   'nezha': {
@@ -2595,7 +2699,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'boss_drop',
       blueprint: 'Main blueprint drops from Ropalolyst assassination on Jupiter at 22.56%.',
       parts: 'Component blueprints drop from the Ropalolyst on The Ropalolyst, Jupiter at 25.81% each.',
-      recommended_farm: 'Jupiter / The Ropalolyst — ~3-4 kills near-guaranteed per component; the entire frame can drop from this one boss.',
+      recommended_farm: 'Jupiter / The Ropalolyst: ~3-4 kills near-guaranteed per component; the entire frame can drop from this one boss.',
     },
   },
   'loki': {
@@ -2613,7 +2717,26 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Hyena Pack assassination on Psamathe, Neptune. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Loki is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Neptune / Psamathe — Hyena Pack assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Neptune / Psamathe: Hyena Pack assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+    },
+  },
+  // Brysko (Update 45). wiki: https://wiki.warframe.com/w/Brysko (U45)
+  'brysko': {
+    title: 'The Noir Detective',
+    description: 'A private eye from Fornax, part Warframe and part Sentient, who plays cards, gambles with his own life and works alongside his Hound, Laika. He primes enemies with Electricity status, traps them in a levitation field and settles the score with his exalted revolver.',
+    abilities: [
+      { type: 'passive', name: 'Core Retriever', description: 'Brysko is always joined by Laika, a Sentient Hound with her own loadout slot (he can still bring another Companion). On fatal damage you take control of Laika, now invulnerable, and collect 2 Sentient Cores to revive Brysko. It does not trigger if Laika is dead.' },
+      { name: "Deadman's Hand", description: 'Throws 7 homing Portau cards that deal Electricity damage, then call lightning strikes down on the targets, with an Electricity status chance above 100%. Targets carrying 10 Tau statuses double that chance.' },
+      { name: 'Takedown', description: 'Laika creates an 8m field that levitates enemies and slowly pulls them in. Part of the damage Brysko deals to one trapped enemy (up to 50% at max rank) is shared with all the others, ignoring armor. It also revives Laika instantly.' },
+      { name: 'Blood Gambit', description: 'Brysko gambles with his life: part of the damage he takes (up to 50%) becomes a Slash status on himself, dealt over 6s. In return, his abilities gain Life Steal (healing him and Laika) and his weapons gain Multishot, doubled on Corecracker. Kills have a 10% chance to clear the Slash (100% on Eximus).' },
+      { name: 'Corecracker', description: 'Draws Corecracker, his exalted revolver. Primary fire is a precise hitscan shot; alt fire, Fan the Hammer, empties the cylinder in a spread of explosive rounds. Kills with it spawn an oversphere that fires 3 beams of Tau damage, each applying 10 Tau statuses.' },
+    ],
+    acquisition: {
+      source_type: 'quest_reward',
+      blueprint: 'Main blueprint awarded for completing the Tau quest. Also sold by Takkatamma in the Lastbloom Lounge for 50,000 standing (Fornax Alliance, Rank 4 - Celebrity).',
+      parts: 'Components drop from Fornax Bounties, one per hub: Neuroptics from the Lastbloom Lounge, Systems from Manifold 90-BF and Chassis from the Elder Rustgarden (13.16% at levels 70-85, 13.89% at levels 90-105).',
+      alternative: 'Alternatively, buy each component from Takkatamma for 20,000 standing (Fornax Alliance, Rank 2 - Feature).',
+      recommended_farm: 'Fornax: run the level 90-105 Bounties at each hub (best odds) and spend Fornax Alliance standing at Takkatamma for whatever is missing.',
     },
   },
   'ember': {
@@ -2631,7 +2754,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from General Sargas Ruk assassination on Tethys, Saturn. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Ember is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Saturn / Tethys — quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Saturn / Tethys: quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'gara': {
@@ -2649,7 +2772,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint awarded upon completing Saya\'s Vigil quest. Additional copies cost 50,000 standing from Cephalon Simaris.',
       parts: 'Component blueprints drop from Plains of Eidolon Cetus Bounties: Chassis from Lvl 5-15, Systems from Lvl 10-30, Neuroptics from Lvl 20-40 (highest chances in final stages, ~23-30%).',
       alternative: 'Also available in The Circuit (Duviri) when Gara is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Plains of Eidolon — run the appropriate Cetus Bounty tier for each component; final stages have best odds.',
+      recommended_farm: 'Plains of Eidolon: run the appropriate Cetus Bounty tier for each component; final stages have best odds.',
     },
   },
   'gyre': {
@@ -2666,7 +2789,7 @@ const WARFRAMES_DETAILS_EN = {
       source_type: 'enemy_drop',
       blueprint: 'Main blueprint drops from Zariman Bounties on the Chrysalith: Lvl 90-95 or Lvl 110-115 (12.99% each).',
       parts: 'Component blueprints drop from Zariman Bounties: Neuroptics Lvl 50-55 (13.04%), Chassis Lvl 60-65 (13.56%), Systems Lvl 70-75 (11.90%).',
-      recommended_farm: 'Chrysalith / Zariman — run the appropriate bounty level for each component, ~7-8 stages expected per part.',
+      recommended_farm: 'Chrysalith / Zariman: run the appropriate bounty level for each component, ~7-8 stages expected per part.',
     },
   },
   'khora': {
@@ -2684,7 +2807,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from standard Sanctuary Onslaught (not Elite): Rotation A 7.14%, B 7.14%, C 9.09% each. Every two stages is one rotation (A-A-B-C).',
       alternative: 'Also available in The Circuit (Duviri) when Khora is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Sanctuary Onslaught — push to Rotation C (stage 8) for best odds; bring a high-DPS efficiency frame.',
+      recommended_farm: 'Sanctuary Onslaught: push to Rotation C (stage 8) for best odds; bring a high-DPS efficiency frame.',
     },
   },
   'koumei': {
@@ -2702,7 +2825,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Shrine Defense on Saya\'s Visions, Earth at 4.09%. Requires Saya\'s Vigil and Once Awake.',
       parts: 'Component blueprints also drop from Shrine Defense at 4.09% each.',
       alternative: 'Alternatively, purchase from Koumei\'s Shrine in Cetus using Fate Pearls dropped by the Infested Oni at the end of Shrine Defense (55 per component, 165 for main; 330 total).',
-      recommended_farm: 'Saya\'s Visions / Earth Shrine Defense — collect Fate Pearls from Oni kills; Steel Path doubles pearls (20-24 vs 14-18).',
+      recommended_farm: 'Saya\'s Visions / Earth Shrine Defense: collect Fate Pearls from Oni kills; Steel Path doubles pearls (20-24 vs 14-18).',
     },
   },
   'lavos': {
@@ -2737,7 +2860,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'One of three starter Warframes available during the Awakening quest. Main blueprint can also be purchased from the Market.',
       parts: 'Component blueprints drop from The Sergeant assassination on Iliad, Phobos. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri): Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main). Fully built version can be bought from Teshin for 60,000 Conclave standing.',
-      recommended_farm: 'Phobos / Iliad — quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Phobos / Iliad: quick assassination farm, ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'nokko': {
@@ -2773,7 +2896,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint purchased from the Market.',
       parts: 'Component blueprints drop from Raptors assassination on Naamah, Europa. Drop rates: Neuroptics 38.72%, Chassis 38.72%, Systems 22.56%.',
       alternative: 'Also available in The Circuit (Duviri) when Nova is in rotation: Tier 2 (Neuroptics), Tier 5 (Chassis), Tier 8 (Systems), Tier 10 (Main Blueprint).',
-      recommended_farm: 'Europa / Naamah — Raptors assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
+      recommended_farm: 'Europa / Naamah: Raptors assassination, ~14 kills near-guaranteed for Neuroptics/Chassis.',
     },
   },
   'qorvex': {
@@ -2809,7 +2932,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint acquired upon completing The Old Peace quest.',
       parts: 'Component blueprints drop from Roathe\'s Oblivion on Infernium 21 of The Descendia at 12.50% each.',
       alternative: 'Alternatively, purchase from Roathe in La Cathėdrale, Sanctum Anatomica using Maphica from The Descendia (25 per component, 75 for main; 150 total).',
-      recommended_farm: 'Roathe / Infernium 21 — ~8 rotations expected per part; collect Maphica for fragment shop purchases.',
+      recommended_farm: 'Roathe / Infernium 21: ~8 rotations expected per part; collect Maphica for fragment shop purchases.',
     },
   },
   'vauban': {
@@ -2845,7 +2968,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Rotation C of Disruption on Armatus, Deimos (7.50%). Requires The Deadlock Protocol and Whispers in the Walls.',
       parts: 'Component blueprints also drop from Rotation C of Armatus Disruption at 5% each.',
       alternative: 'Alternatively, purchase from Loid in Sanctum Anatomica using Vessel Capillaries dropped by Disruption Demolishers (90 per component, 270 for main; 540 total).',
-      recommended_farm: 'Armatus / Deimos Disruption — kill Demolishers for Vessel Capillaries while farming Rotation C drops.',
+      recommended_farm: 'Armatus / Deimos Disruption: kill Demolishers for Vessel Capillaries while farming Rotation C drops.',
     },
   },
   'jade': {
@@ -2863,7 +2986,7 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint acquired upon completing the Jade Shadows quest.',
       parts: 'Component blueprints drop from Ascension on Brutus, Uranus at 4.63% each.',
       alternative: 'Alternatively, purchase from Ordis in the Drifter\'s Camp using Vestigial Motes earned from Ascension (150 per component, 450 for main; 900 total).',
-      recommended_farm: 'Brutus / Uranus Ascension on Steel Path — complete Sisters of Parvos objective for max Vestigial Motes.',
+      recommended_farm: 'Brutus / Uranus Ascension on Steel Path: complete Sisters of Parvos objective for max Vestigial Motes.',
     },
   },
   'protea': {
@@ -2948,12 +3071,16 @@ const WARFRAMES_DETAILS_EN = {
       blueprint: 'Main blueprint drops from Rotation A of Isleweaver in Duviri at 7.69%. Requires The Hex quest.',
       parts: 'Component blueprints also drop from Isleweaver Rotation A at 7.69% each.',
       alternative: 'Alternatively, purchase from Acrithis in the Dormizone using Scuttler Husks awarded from Isleweaver (20 per component, 60 for main; 120 total).',
-      recommended_farm: 'Run Isleweaver in Duviri — Steel Path has same odds; ~13 A rotations expected per part.',
+      recommended_farm: 'Run Isleweaver in Duviri. Steel Path has same odds; ~13 A rotations expected per part.',
     },
   },
 };
 
 // ── Augment → faction syndicate mapping ─────────────────────────────────────
-// GERADO por scripts/_augment_syndicates.py a partir do WFCD. NÃO editar à mão.
-// AUGMENT_SYNDICATES: nome-normalizado do augment -> sindicatos de facção que vendem.
-// SYNDICATE_AUGMENTS: sindicato -> [{f:frame, a:augment}] (ordenado).
+// Os dois consts ficam em data/augments.js (linhas 1-2). Gerados originalmente por
+// scripts/_augment_syndicates.py (que ainda aponta pro script.js antigo); em 2026-12-16
+// foram editados à mão pros augments do U44/U45 (wiki) e ganharam as fontes "Conclave" e
+// "Nightwave" nos augments do Conclave liberados pro PvE.
+// AUGMENT_SYNDICATES: nome-normalizado do augment -> onde comprar (sindicatos de facção,
+// Conclave, Nightwave).
+// SYNDICATE_AUGMENTS: sindicato de facção -> [{f:frame, a:augment}] (ordenado).

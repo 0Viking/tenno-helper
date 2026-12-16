@@ -67,19 +67,22 @@ const SP_MODS = [
 ];
 
 const SP_DETAILS = [
+  // wiki: https://wiki.warframe.com/w/Steel_Essence ; https://wiki.warframe.com/w/The_Steel_Path (43.0.6: 2 per SP Railjack mission) ; https://wiki.warframe.com/w/Hokra_Brothers (U45)
   { t: { en: 'How you earn Essence', 'pt-BR': 'Como ganhar Essência de Aço' },
-    d: { en: 'Acolytes (2 each), Steel Path Incursions (5 each), clearing a full planet (25), Eidolons and SP relic cracking (1).', 'pt-BR': 'Acólitos (2 cada), Incursões do Percurso de Aço (5 cada), limpar um planeta inteiro (25), Eidolons e relíquias em Fissuras do Percurso de Aço (1).' } },
+    d: { en: 'Acolytes (2 each), Steel Path Incursions (5 each), clearing a full planet (25), Eidolons and SP relic cracking (1). Newer sources: Steel Path Railjack missions (2 each, since Hotfix 43.0.6) and the Hokra Brothers in Tau (2 each, Update 45).', 'pt-BR': 'Acólitos (2 cada), Incursões do Percurso de Aço (5 cada), limpar um planeta inteiro (25), Eidolons e relíquias em Fissuras do Percurso de Aço (1). Fontes novas: missões de Railjack no Percurso de Aço (2 cada, desde o Hotfix 43.0.6) e os Irmãos Hokra em Tau (2 cada, Update 45).' } },
   { t: { en: 'Teshin’s Steel Path Honors', 'pt-BR': 'Loja do Teshin (Honras do Percurso de Aço)' },
-    d: { en: 'Umbra Forma BP (150), Kuva, Arcane Adapters, a weekly Veiled Riven Cipher, Stance Forma, cosmetics — plus a rotating weekly offer.', 'pt-BR': 'Diagrama de Forma Umbra (150), Kuva, adaptadores de arcanos, um decodificador de riven oculto semanal, forma de postura, cosméticos — além de uma oferta semanal rotativa.' } },
+    d: { en: 'Umbra Forma BP (150), Kuva, Arcane Adapters, a weekly Veiled Riven Cipher, Stance Forma, cosmetics, plus a rotating weekly offer.', 'pt-BR': 'Diagrama de Forma Umbra (150), Kuva, adaptadores de arcanos, um decodificador de riven oculto semanal, forma de postura, cosméticos, além de uma oferta semanal rotativa.' } },
   { t: { en: 'Steel Path Incursions', 'pt-BR': 'Incursões do Percurso de Aço' },
     d: { en: '6 alert missions a day (reset 00:00 UTC), 5 Steel Essence each.', 'pt-BR': '6 missões-alerta por dia (renovam às 21h, horário de Brasília), 5 Essência de Aço cada.' } },
   { t: { en: 'The Circuit (weekly)', 'pt-BR': 'O Circuito (semanal)' },
-    d: { en: 'Offers Incarnon Genesis adapters — 2 of 5 selectable per week.', 'pt-BR': 'Oferece adaptadores de Incarnon Genesis — 2 de 5 escolhíveis por semana.' } },
+    d: { en: 'Offers Incarnon Genesis adapters: 2 of 5 selectable per week.', 'pt-BR': 'Oferece adaptadores de Incarnon Genesis: 2 de 5 escolhíveis por semana.' } },
 ];
 
 const SP_TIPS = [
-  { en: 'Enemies are tankier, not just more numerous — bring real damage and armor/shield strip.', 'pt-BR': 'Os inimigos são mais resistentes, não só mais numerosos — leve dano de verdade e remoção de armadura/escudo.' },
-  { en: 'Even solo, enemy spawns stay at the maximum (4-player) rate — normal missions scale to squad size, Steel Path doesn’t.', 'pt-BR': 'Mesmo solo, a quantidade de inimigos é sempre máxima (como num squad de 4) — no modo normal ela se adapta ao número de jogadores; no Percurso de Aço, não.' },
+  { en: 'Enemies are tankier, not just more numerous. Bring real damage and armor/shield strip.', 'pt-BR': 'Os inimigos são mais resistentes, não só mais numerosos. Leve dano de verdade e remoção de armadura/escudo.' },
+  { en: 'Even solo, enemy spawns stay at the maximum (4-player) rate: normal missions scale to squad size, Steel Path doesn’t.', 'pt-BR': 'Mesmo solo, a quantidade de inimigos é sempre máxima (como num squad de 4): no modo normal ela se adapta ao número de jogadores; no Percurso de Aço, não.' },
   { en: 'Steel Path Incursions are an easy, steady source of Steel Essence; Umbra Forma is the shop’s highest-value buy.', 'pt-BR': 'As Incursões do Percurso de Aço rendem Essência de Aço de forma fácil e constante. A Forma Umbra é a compra mais valiosa da loja.' },
+  // wiki: https://wiki.warframe.com/w/The_Steel_Path ; Tau nodes are level 70-75 (https://wiki.warframe.com/w/Perita), +100 on SP (U45)
+  { en: 'New in Update 45: the Tau system has its own Steel Path (enemies around level 170–175). It only needs the Origin System Steel Path unlocked, and pays Tau mastery a second time.', 'pt-BR': 'Novo no Update 45: o Sistema Tau tem seu próprio Percurso de Aço (inimigos por volta do nível 170–175). Só exige o Percurso de Aço do Sistema de Origem desbloqueado, e paga o mastery de Tau uma segunda vez.' },
 ];
 

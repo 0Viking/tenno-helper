@@ -1,12 +1,12 @@
-const AUGMENT_SYNDICATES = {"abatinglink":["New Loka","The Perrin Sequence"],"abundantmutation":["Steel Meridian","The Perrin Sequence"],"accumulatingwhipclaw":["Red Veil","Steel Meridian"],"aegisgale":["Cephalon Suda","The Perrin Sequence"],"afterburn":["Cephalon Suda","The Perrin Sequence"],"airburstrounds":["New Loka","Red Veil"],"anchoredglide":["New Loka","Red Veil"],"antimatterabsorb":["Cephalon Suda","Steel Meridian"],"assimilate":["Arbiters of Hexis","New Loka"],"axiosjavelineers":["Arbiters of Hexis","New Loka"],"balefiresurge":["Cephalon Suda","The Perrin Sequence"],"ballisticbullseye":["Red Veil","Steel Meridian"],"beguilinglantern":["New Loka","Red Veil"],"bitingfrost":["Cephalon Suda","Steel Meridian"],"blazingpillage":["Cephalon Suda","The Perrin Sequence"],"blendingtalons":["Red Veil","Steel Meridian"],"blindingreave":["Cephalon Suda","The Perrin Sequence"],"bloodforge":["Red Veil","Steel Meridian"],"calmfrenzy":["Arbiters of Hexis","New Loka"],"capacitance":["Arbiters of Hexis","Red Veil"],"cataclysmiccontinuum":["Arbiters of Hexis","Cephalon Suda"],"cataclysmicgate":["Cephalon Suda","New Loka"],"catapult":["Red Veil","Steel Meridian"],"cathodecurrent":["Arbiters of Hexis","The Perrin Sequence"],"celestialstomp":["Arbiters of Hexis","New Loka"],"championsblessing":["New Loka","The Perrin Sequence"],"chaossphere":["Arbiters of Hexis","New Loka"],"chillingglobe":["Cephalon Suda","Steel Meridian"],"chromaticblade":["Arbiters of Hexis","Steel Meridian"],"coilrecharge":["Arbiters of Hexis","The Perrin Sequence"],"concentratedarrow":["Cephalon Suda","The Perrin Sequence"],"conductivesphere":["Arbiters of Hexis","The Perrin Sequence"],"conductor":["Cephalon Suda","New Loka"],"contagioncloud":["Red Veil","Steel Meridian"],"controlledslide":["Cephalon Suda","Steel Meridian"],"counterpulse":["New Loka","The Perrin Sequence"],"creepingterrify":["Red Veil","The Perrin Sequence"],"criticalsurge":["Cephalon Suda","New Loka"],"damagedecoy":["Arbiters of Hexis","Red Veil"],"darkpropagation":["Cephalon Suda","The Perrin Sequence"],"desiccationscurse":["Arbiters of Hexis","The Perrin Sequence"],"despoil":["Red Veil","The Perrin Sequence"],"divineretribution":["Cephalon Suda","Steel Meridian"],"dreadward":["Red Veil","Steel Meridian"],"duality":["Arbiters of Hexis","New Loka"],"elementalsandstorm":["Arbiters of Hexis","The Perrin Sequence"],"elusiveretribution":["Arbiters of Hexis","New Loka"],"empoweredquiver":["Cephalon Suda","The Perrin Sequence"],"endlesslullaby":["Arbiters of Hexis","New Loka"],"enduringbastille":["Cephalon Suda","The Perrin Sequence"],"energytransfer":["Arbiters of Hexis","New Loka"],"enraged":["New Loka","The Perrin Sequence"],"envelopingcloud":["Arbiters of Hexis","New Loka"],"escapevelocity":["Cephalon Suda","Steel Meridian"],"eternalwar":["New Loka","The Perrin Sequence"],"everlastingward":["Cephalon Suda","The Perrin Sequence"],"exothermic":["Red Veil","Steel Meridian"],"explosivelegerdemain":["Arbiters of Hexis","Cephalon Suda"],"fireballfrenzy":["Red Veil","Steel Meridian"],"fracturingcrush":["New Loka","The Perrin Sequence"],"freezeforce":["Cephalon Suda","Steel Meridian"],"funnelclouds":["New Loka","Red Veil"],"furiousjavelin":["Arbiters of Hexis","Steel Meridian"],"fusedcrucible":["Cephalon Suda","Steel Meridian"],"fusedreservoir":["Cephalon Suda","New Loka"],"gastro":["Red Veil","Steel Meridian"],"gourmand":["Red Veil","Steel Meridian"],"greedypull":["New Loka","The Perrin Sequence"],"guardianarmor":["Cephalon Suda","The Perrin Sequence"],"guidedeffigy":["Cephalon Suda","The Perrin Sequence"],"hallofmalevolence":["Arbiters of Hexis","Cephalon Suda"],"hallowederuption":["New Loka","Steel Meridian"],"hallowedreckoning":["New Loka","Steel Meridian"],"healingflame":["Red Veil","Steel Meridian"],"heartynourishment":["Red Veil","Steel Meridian"],"hushedinvisibility":["Arbiters of Hexis","Red Veil"],"hystericalassault":["New Loka","The Perrin Sequence"],"icewaveimpedance":["Cephalon Suda","Steel Meridian"],"icyavalanche":["Cephalon Suda","Steel Meridian"],"immolatedradiance":["Red Veil","Steel Meridian"],"infiltrate":["Cephalon Suda","The Perrin Sequence"],"insatiable":["Steel Meridian","The Perrin Sequence"],"intrepidstand":["Arbiters of Hexis","New Loka"],"ironcladcharge":["Steel Meridian","The Perrin Sequence"],"ironcladflight":["New Loka","Red Veil"],"ironshrapnel":["Steel Meridian","The Perrin Sequence"],"irradiatingdisarm":["Arbiters of Hexis","Red Veil"],"jadesjudgment":["Arbiters of Hexis","Red Veil"],"jetstream":["New Loka","Red Veil"],"kumihimoloading":["Arbiters of Hexis","New Loka"],"larvaburst":["Steel Meridian","The Perrin Sequence"],"lastingcovenant":["Arbiters of Hexis","Red Veil"],"lingeringtransmutation":["New Loka","Red Veil"],"loyalmerulina":["Cephalon Suda","New Loka"],"machcrash":["Arbiters of Hexis","The Perrin Sequence"],"magnetizeddischarge":["New Loka","The Perrin Sequence"],"mendingsplinters":["Arbiters of Hexis","New Loka"],"merulinaguardian":["Cephalon Suda","New Loka"],"mesaswaltz":["Red Veil","Steel Meridian"],"mesmershield":["Cephalon Suda","The Perrin Sequence"],"mindfreak":["Arbiters of Hexis","New Loka"],"molecularfission":["Cephalon Suda","Steel Meridian"],"muzzleflash":["Red Veil","Steel Meridian"],"negationarmor":["Arbiters of Hexis","The Perrin Sequence"],"neutronstar":["Cephalon Suda","Steel Meridian"],"noctuaswarm":["Arbiters of Hexis","Cephalon Suda"],"omikujisfortune":["Arbiters of Hexis","New Loka"],"oregaze":["Red Veil","Steel Meridian"],"pacifyingbolts":["Arbiters of Hexis","New Loka"],"parasiticvitality":["Steel Meridian","The Perrin Sequence"],"partitionedmallet":["Cephalon Suda","New Loka"],"pathofstatues":["Red Veil","Steel Meridian"],"peacefulprovocation":["Arbiters of Hexis","New Loka"],"phoenixrenewal":["New Loka","Steel Meridian"],"photonrepeater":["Cephalon Suda","The Perrin Sequence"],"piercingnavigator":["Cephalon Suda","The Perrin Sequence"],"piercingroar":["Steel Meridian","The Perrin Sequence"],"pilferingstrangledome":["Red Veil","Steel Meridian"],"pilferingswarm":["Cephalon Suda","New Loka"],"pooloflife":["New Loka","The Perrin Sequence"],"preyofdynar":["Red Veil","Steel Meridian"],"primalrage":["Arbiters of Hexis","New Loka"],"prismaticcompanion":["Red Veil","Steel Meridian"],"prolongedparalysis":["New Loka","The Perrin Sequence"],"pyroclasticflow":["Cephalon Suda","Steel Meridian"],"radiantfinish":["Arbiters of Hexis","Steel Meridian"],"razormortar":["Cephalon Suda","The Perrin Sequence"],"razorwingblitz":["New Loka","Red Veil"],"reactivestorm":["Arbiters of Hexis","New Loka"],"reapingchakram":["Cephalon Suda","Steel Meridian"],"recrystalize":["Red Veil","Steel Meridian"],"regenerativemolt":["Red Veil","Steel Meridian"],"reinforcingstomp":["Steel Meridian","The Perrin Sequence"],"repairdispensary":["Arbiters of Hexis","The Perrin Sequence"],"rerootrampage":["Red Veil","The Perrin Sequence"],"resonance":["Cephalon Suda","The Perrin Sequence"],"resonatingquake":["Cephalon Suda","The Perrin Sequence"],"revealingspores":["Red Veil","Steel Meridian"],"reverserotorswell":["Arbiters of Hexis","The Perrin Sequence"],"rhythmguard":["New Loka","Steel Meridian"],"rifthaven":["Arbiters of Hexis","Cephalon Suda"],"rifttorrent":["Arbiters of Hexis","Cephalon Suda"],"risingstorm":["Arbiters of Hexis","Red Veil"],"rousingplunder":["Cephalon Suda","New Loka"],"rubbleheap":["Red Veil","Steel Meridian"],"safeguard":["Arbiters of Hexis","Cephalon Suda","Red Veil","Steel Meridian"],"safeguardswitch":["Arbiters of Hexis","Red Veil"],"savagesilence":["Cephalon Suda","The Perrin Sequence"],"saviordecoy":["Arbiters of Hexis","Red Veil"],"seekingshuriken":["Arbiters of Hexis","Red Veil"],"shadowhaze":["Cephalon Suda","The Perrin Sequence"],"shatteredstorm":["Arbiters of Hexis","New Loka"],"shieldofshadows":["Red Veil","The Perrin Sequence"],"shockingspeed":["Arbiters of Hexis","Red Veil"],"shocktrooper":["Arbiters of Hexis","Red Veil"],"smiteinfusion":["New Loka","Steel Meridian"],"smokeshadow":["Arbiters of Hexis","Red Veil"],"sonicfracture":["Cephalon Suda","The Perrin Sequence"],"soulsurvivor":["Red Veil","The Perrin Sequence"],"spectralspirit":["Red Veil","The Perrin Sequence"],"spectrosiphon":["Arbiters of Hexis","New Loka"],"spellboundharvest":["New Loka","Red Veil"],"staggeringshield":["Red Veil","Steel Meridian"],"surgingblades":["Cephalon Suda","New Loka"],"surgingdash":["Arbiters of Hexis","Steel Meridian"],"swiftbite":["New Loka","Red Veil"],"swingline":["New Loka","The Perrin Sequence"],"targetfixation":["New Loka","Red Veil"],"tectonicfracture":["Red Veil","Steel Meridian"],"teemingvirulence":["Steel Meridian","The Perrin Sequence"],"teleportrush":["Arbiters of Hexis","Red Veil"],"temporalartillery":["Arbiters of Hexis","The Perrin Sequence"],"temporalerosion":["Arbiters of Hexis","The Perrin Sequence"],"teslabank":["Cephalon Suda","The Perrin Sequence"],"tharroslethality":["Arbiters of Hexis","New Loka"],"therelentlesslost":["Cephalon Suda","Steel Meridian"],"thermaltransfer":["Arbiters of Hexis","The Perrin Sequence"],"thrallpact":["Cephalon Suda","The Perrin Sequence"],"tidalimpunity":["Cephalon Suda","New Loka"],"titanicrumbler":["Red Veil","Steel Meridian"],"totaleclipse":["Arbiters of Hexis","Cephalon Suda"],"transistorshield":["Arbiters of Hexis","Red Veil"],"tribunal":["Arbiters of Hexis","Red Veil"],"ulfrunsendurance":["Red Veil","Steel Meridian"],"untimerift":["Cephalon Suda","Steel Meridian"],"valenceformation":["New Loka","Red Veil"],"vampireleech":["New Loka","The Perrin Sequence"],"vampiricgrasp":["Cephalon Suda","Steel Meridian"],"venaribodyguard":["Red Veil","Steel Meridian"],"venomdose":["Red Veil","Steel Meridian"],"vexingretaliation":["Cephalon Suda","The Perrin Sequence"],"viraltempest":["Cephalon Suda","New Loka"],"volatilerecompense":["New Loka","Steel Meridian"],"wardingthurible":["Arbiters of Hexis","Red Veil"],"warriorsrest":["Arbiters of Hexis","Red Veil"],"wrathofukko":["New Loka","Steel Meridian"],"wreckingwall":["Cephalon Suda","Steel Meridian"]};
-const SYNDICATE_AUGMENTS = {"Steel Meridian":[{f:"Atlas",a:"Ore Gaze"},{f:"Atlas",a:"Path Of Statues"},{f:"Atlas",a:"Rubble Heap"},{f:"Atlas",a:"Tectonic Fracture"},{f:"Atlas",a:"Titanic Rumbler"},{f:"Citrine",a:"Prismatic Companion"},{f:"Citrine",a:"Recrystalize"},{f:"Ember",a:"Exothermic"},{f:"Ember",a:"Fireball Frenzy"},{f:"Ember",a:"Healing Flame"},{f:"Ember",a:"Immolated Radiance"},{f:"Excalibur",a:"Chromatic Blade"},{f:"Excalibur",a:"Furious Javelin"},{f:"Excalibur",a:"Radiant Finish"},{f:"Excalibur",a:"Surging Dash"},{f:"Frost",a:"Biting Frost"},{f:"Frost",a:"Chilling Globe"},{f:"Frost",a:"Freeze Force"},{f:"Frost",a:"Ice Wave Impedance"},{f:"Frost",a:"Icy Avalanche"},{f:"Garuda",a:"Blending Talons"},{f:"Garuda",a:"Blood Forge"},{f:"Garuda",a:"Dread Ward"},{f:"Grendel",a:"Catapult"},{f:"Grendel",a:"Gastro"},{f:"Grendel",a:"Gourmand"},{f:"Grendel",a:"Hearty Nourishment"},{f:"Khora",a:"Accumulating Whipclaw"},{f:"Khora",a:"Pilfering Strangledome"},{f:"Khora",a:"Venari Bodyguard"},{f:"Kullervo",a:"Volatile Recompense"},{f:"Kullervo",a:"Wrath Of Ukko"},{f:"Mesa",a:"Ballistic Bullseye"},{f:"Mesa",a:"Mesa's Waltz"},{f:"Mesa",a:"Muzzle Flash"},{f:"Mesa",a:"Staggering Shield"},{f:"Nezha",a:"Controlled Slide"},{f:"Nezha",a:"Divine Retribution"},{f:"Nezha",a:"Pyroclastic Flow"},{f:"Nezha",a:"Reaping Chakram"},{f:"Nezha",a:"Safeguard"},{f:"Nidus",a:"Abundant Mutation"},{f:"Nidus",a:"Insatiable"},{f:"Nidus",a:"Larva Burst"},{f:"Nidus",a:"Parasitic Vitality"},{f:"Nidus",a:"Teeming Virulence"},{f:"Nova",a:"Antimatter Absorb"},{f:"Nova",a:"Escape Velocity"},{f:"Nova",a:"Molecular Fission"},{f:"Nova",a:"Neutron Star"},{f:"Oberon",a:"Hallowed Eruption"},{f:"Oberon",a:"Hallowed Reckoning"},{f:"Oberon",a:"Phoenix Renewal"},{f:"Oberon",a:"Smite Infusion"},{f:"Qorvex",a:"Fused Crucible"},{f:"Qorvex",a:"Wrecking Wall"},{f:"Rhino",a:"Iron Shrapnel"},{f:"Rhino",a:"Ironclad Charge"},{f:"Rhino",a:"Piercing Roar"},{f:"Rhino",a:"Reinforcing Stomp"},{f:"Saryn",a:"Contagion Cloud"},{f:"Saryn",a:"Regenerative Molt"},{f:"Saryn",a:"Revealing Spores"},{f:"Saryn",a:"Venom Dose"},{f:"Temple",a:"Rhythm Guard"},{f:"Voruna",a:"Prey Of Dynar"},{f:"Voruna",a:"Ulfrun's Endurance"},{f:"Xaku",a:"The Relentless Lost"},{f:"Xaku",a:"Untime Rift"},{f:"Xaku",a:"Vampiric Grasp"}],"Arbiters of Hexis":[{f:"Ash",a:"Rising Storm"},{f:"Ash",a:"Seeking Shuriken"},{f:"Ash",a:"Smoke Shadow"},{f:"Ash",a:"Teleport Rush"},{f:"Baruuk",a:"Elusive Retribution"},{f:"Baruuk",a:"Endless Lullaby"},{f:"Baruuk",a:"Reactive Storm"},{f:"Dante",a:"Noctua Swarm"},{f:"Equinox",a:"Calm & Frenzy"},{f:"Equinox",a:"Duality"},{f:"Equinox",a:"Energy Transfer"},{f:"Equinox",a:"Peaceful Provocation"},{f:"Excalibur",a:"Chromatic Blade"},{f:"Excalibur",a:"Furious Javelin"},{f:"Excalibur",a:"Radiant Finish"},{f:"Excalibur",a:"Surging Dash"},{f:"Excalibur Umbra",a:"Warrior's Rest"},{f:"Gara",a:"Mending Splinters"},{f:"Gara",a:"Shattered Storm"},{f:"Gara",a:"Spectrosiphon"},{f:"Gauss",a:"Mach Crash"},{f:"Gauss",a:"Thermal Transfer"},{f:"Gyre",a:"Cathode Current"},{f:"Gyre",a:"Coil Recharge"},{f:"Gyre",a:"Conductive Sphere"},{f:"Gyre",a:"Reverse Rotorswell"},{f:"Harrow",a:"Lasting Covenant"},{f:"Harrow",a:"Tribunal"},{f:"Harrow",a:"Warding Thurible"},{f:"Inaros",a:"Desiccation's Curse"},{f:"Inaros",a:"Elemental Sandstorm"},{f:"Inaros",a:"Negation Armor"},{f:"Jade",a:"Jade's Judgment"},{f:"Koumei",a:"Kumihimo Loading"},{f:"Koumei",a:"Omikuji's Fortune"},{f:"Limbo",a:"Cataclysmic Continuum"},{f:"Limbo",a:"Rift Haven"},{f:"Limbo",a:"Rift Torrent"},{f:"Loki",a:"Damage Decoy"},{f:"Loki",a:"Hushed Invisibility"},{f:"Loki",a:"Irradiating Disarm"},{f:"Loki",a:"Safeguard Switch"},{f:"Loki",a:"Savior Decoy"},{f:"Mirage",a:"Explosive Legerdemain"},{f:"Mirage",a:"Hall Of Malevolence"},{f:"Mirage",a:"Total Eclipse"},{f:"Nezha",a:"Safeguard"},{f:"Nyx",a:"Assimilate"},{f:"Nyx",a:"Chaos Sphere"},{f:"Nyx",a:"Mind Freak"},{f:"Nyx",a:"Pacifying Bolts"},{f:"Protea",a:"Repair Dispensary"},{f:"Protea",a:"Temporal Artillery"},{f:"Protea",a:"Temporal Erosion"},{f:"Styanax",a:"Axios Javelineers"},{f:"Styanax",a:"Intrepid Stand"},{f:"Styanax",a:"Tharros Lethality"},{f:"Volt",a:"Capacitance"},{f:"Volt",a:"Shock Trooper"},{f:"Volt",a:"Shocking Speed"},{f:"Volt",a:"Transistor Shield"},{f:"Wukong",a:"Celestial Stomp"},{f:"Wukong",a:"Enveloping Cloud"},{f:"Wukong",a:"Primal Rage"}],"Cephalon Suda":[{f:"Banshee",a:"Resonance"},{f:"Banshee",a:"Resonating Quake"},{f:"Banshee",a:"Savage Silence"},{f:"Banshee",a:"Sonic Fracture"},{f:"Caliban",a:"Razor Mortar"},{f:"Chroma",a:"Afterburn"},{f:"Chroma",a:"Everlasting Ward"},{f:"Chroma",a:"Guardian Armor"},{f:"Chroma",a:"Guided Effigy"},{f:"Chroma",a:"Vexing Retaliation"},{f:"Dante",a:"Noctua Swarm"},{f:"Frost",a:"Biting Frost"},{f:"Frost",a:"Chilling Globe"},{f:"Frost",a:"Freeze Force"},{f:"Frost",a:"Ice Wave Impedance"},{f:"Frost",a:"Icy Avalanche"},{f:"Hildryn",a:"Aegis Gale"},{f:"Hildryn",a:"Balefire Surge"},{f:"Hildryn",a:"Blazing Pillage"},{f:"Hydroid",a:"Pilfering Swarm"},{f:"Hydroid",a:"Rousing Plunder"},{f:"Hydroid",a:"Tidal Impunity"},{f:"Hydroid",a:"Viral Tempest"},{f:"Ivara",a:"Concentrated Arrow"},{f:"Ivara",a:"Empowered Quiver"},{f:"Ivara",a:"Infiltrate"},{f:"Ivara",a:"Piercing Navigator"},{f:"Limbo",a:"Cataclysmic Continuum"},{f:"Limbo",a:"Rift Haven"},{f:"Limbo",a:"Rift Torrent"},{f:"Mirage",a:"Explosive Legerdemain"},{f:"Mirage",a:"Hall Of Malevolence"},{f:"Mirage",a:"Total Eclipse"},{f:"Nezha",a:"Controlled Slide"},{f:"Nezha",a:"Divine Retribution"},{f:"Nezha",a:"Pyroclastic Flow"},{f:"Nezha",a:"Reaping Chakram"},{f:"Nezha",a:"Safeguard"},{f:"Nova",a:"Antimatter Absorb"},{f:"Nova",a:"Escape Velocity"},{f:"Nova",a:"Molecular Fission"},{f:"Nova",a:"Neutron Star"},{f:"Octavia",a:"Conductor"},{f:"Octavia",a:"Partitioned Mallet"},{f:"Qorvex",a:"Fused Crucible"},{f:"Qorvex",a:"Wrecking Wall"},{f:"Revenant",a:"Blinding Reave"},{f:"Revenant",a:"Mesmer Shield"},{f:"Revenant",a:"Thrall Pact"},{f:"Sevagoth",a:"Dark Propagation"},{f:"Sevagoth",a:"Shadow Haze"},{f:"Vauban",a:"Enduring Bastille"},{f:"Vauban",a:"Photon Repeater"},{f:"Vauban",a:"Tesla Bank"},{f:"Wisp",a:"Cataclysmic Gate"},{f:"Wisp",a:"Critical Surge"},{f:"Wisp",a:"Fused Reservoir"},{f:"Xaku",a:"The Relentless Lost"},{f:"Xaku",a:"Untime Rift"},{f:"Xaku",a:"Vampiric Grasp"},{f:"Yareli",a:"Loyal Merulina"},{f:"Yareli",a:"Merulina Guardian"},{f:"Yareli",a:"Surging Blades"}],"The Perrin Sequence":[{f:"Banshee",a:"Resonance"},{f:"Banshee",a:"Resonating Quake"},{f:"Banshee",a:"Savage Silence"},{f:"Banshee",a:"Sonic Fracture"},{f:"Caliban",a:"Razor Mortar"},{f:"Chroma",a:"Afterburn"},{f:"Chroma",a:"Everlasting Ward"},{f:"Chroma",a:"Guardian Armor"},{f:"Chroma",a:"Guided Effigy"},{f:"Chroma",a:"Vexing Retaliation"},{f:"Dagath",a:"Spectral Spirit"},{f:"Gauss",a:"Mach Crash"},{f:"Gauss",a:"Thermal Transfer"},{f:"Gyre",a:"Cathode Current"},{f:"Gyre",a:"Coil Recharge"},{f:"Gyre",a:"Conductive Sphere"},{f:"Gyre",a:"Reverse Rotorswell"},{f:"Hildryn",a:"Aegis Gale"},{f:"Hildryn",a:"Balefire Surge"},{f:"Hildryn",a:"Blazing Pillage"},{f:"Inaros",a:"Desiccation's Curse"},{f:"Inaros",a:"Elemental Sandstorm"},{f:"Inaros",a:"Negation Armor"},{f:"Ivara",a:"Concentrated Arrow"},{f:"Ivara",a:"Empowered Quiver"},{f:"Ivara",a:"Infiltrate"},{f:"Ivara",a:"Piercing Navigator"},{f:"Mag",a:"Counter Pulse"},{f:"Mag",a:"Fracturing Crush"},{f:"Mag",a:"Greedy Pull"},{f:"Mag",a:"Magnetized Discharge"},{f:"Nekros",a:"Creeping Terrify"},{f:"Nekros",a:"Despoil"},{f:"Nekros",a:"Shield Of Shadows"},{f:"Nekros",a:"Soul Survivor"},{f:"Nidus",a:"Abundant Mutation"},{f:"Nidus",a:"Insatiable"},{f:"Nidus",a:"Larva Burst"},{f:"Nidus",a:"Parasitic Vitality"},{f:"Nidus",a:"Teeming Virulence"},{f:"Nokko",a:"Reroot Rampage"},{f:"Protea",a:"Repair Dispensary"},{f:"Protea",a:"Temporal Artillery"},{f:"Protea",a:"Temporal Erosion"},{f:"Revenant",a:"Blinding Reave"},{f:"Revenant",a:"Mesmer Shield"},{f:"Revenant",a:"Thrall Pact"},{f:"Rhino",a:"Iron Shrapnel"},{f:"Rhino",a:"Ironclad Charge"},{f:"Rhino",a:"Piercing Roar"},{f:"Rhino",a:"Reinforcing Stomp"},{f:"Sevagoth",a:"Dark Propagation"},{f:"Sevagoth",a:"Shadow Haze"},{f:"Trinity",a:"Abating Link"},{f:"Trinity",a:"Champion's Blessing"},{f:"Trinity",a:"Pool Of Life"},{f:"Trinity",a:"Vampire Leech"},{f:"Valkyr",a:"Enraged"},{f:"Valkyr",a:"Eternal War"},{f:"Valkyr",a:"Hysterical Assault"},{f:"Valkyr",a:"Prolonged Paralysis"},{f:"Valkyr",a:"Swing Line"},{f:"Vauban",a:"Enduring Bastille"},{f:"Vauban",a:"Photon Repeater"},{f:"Vauban",a:"Tesla Bank"}],"Red Veil":[{f:"Ash",a:"Rising Storm"},{f:"Ash",a:"Seeking Shuriken"},{f:"Ash",a:"Smoke Shadow"},{f:"Ash",a:"Teleport Rush"},{f:"Atlas",a:"Ore Gaze"},{f:"Atlas",a:"Path Of Statues"},{f:"Atlas",a:"Rubble Heap"},{f:"Atlas",a:"Tectonic Fracture"},{f:"Atlas",a:"Titanic Rumbler"},{f:"Citrine",a:"Prismatic Companion"},{f:"Citrine",a:"Recrystalize"},{f:"Dagath",a:"Spectral Spirit"},{f:"Ember",a:"Exothermic"},{f:"Ember",a:"Fireball Frenzy"},{f:"Ember",a:"Healing Flame"},{f:"Ember",a:"Immolated Radiance"},{f:"Excalibur Umbra",a:"Warrior's Rest"},{f:"Garuda",a:"Blending Talons"},{f:"Garuda",a:"Blood Forge"},{f:"Garuda",a:"Dread Ward"},{f:"Grendel",a:"Catapult"},{f:"Grendel",a:"Gastro"},{f:"Grendel",a:"Gourmand"},{f:"Grendel",a:"Hearty Nourishment"},{f:"Harrow",a:"Lasting Covenant"},{f:"Harrow",a:"Tribunal"},{f:"Harrow",a:"Warding Thurible"},{f:"Jade",a:"Jade's Judgment"},{f:"Khora",a:"Accumulating Whipclaw"},{f:"Khora",a:"Pilfering Strangledome"},{f:"Khora",a:"Venari Bodyguard"},{f:"Lavos",a:"Lingering Transmutation"},{f:"Lavos",a:"Swift Bite"},{f:"Lavos",a:"Valence Formation"},{f:"Loki",a:"Damage Decoy"},{f:"Loki",a:"Hushed Invisibility"},{f:"Loki",a:"Irradiating Disarm"},{f:"Loki",a:"Safeguard Switch"},{f:"Loki",a:"Savior Decoy"},{f:"Mesa",a:"Ballistic Bullseye"},{f:"Mesa",a:"Mesa's Waltz"},{f:"Mesa",a:"Muzzle Flash"},{f:"Mesa",a:"Staggering Shield"},{f:"Nekros",a:"Creeping Terrify"},{f:"Nekros",a:"Despoil"},{f:"Nekros",a:"Shield Of Shadows"},{f:"Nekros",a:"Soul Survivor"},{f:"Nezha",a:"Safeguard"},{f:"Nokko",a:"Reroot Rampage"},{f:"Saryn",a:"Contagion Cloud"},{f:"Saryn",a:"Regenerative Molt"},{f:"Saryn",a:"Revealing Spores"},{f:"Saryn",a:"Venom Dose"},{f:"Titania",a:"Beguiling Lantern"},{f:"Titania",a:"Ironclad Flight"},{f:"Titania",a:"Razorwing Blitz"},{f:"Titania",a:"Spellbound Harvest"},{f:"Volt",a:"Capacitance"},{f:"Volt",a:"Shock Trooper"},{f:"Volt",a:"Shocking Speed"},{f:"Volt",a:"Transistor Shield"},{f:"Voruna",a:"Prey Of Dynar"},{f:"Voruna",a:"Ulfrun's Endurance"},{f:"Zephyr",a:"Airburst Rounds"},{f:"Zephyr",a:"Anchored Glide"},{f:"Zephyr",a:"Funnel Clouds"},{f:"Zephyr",a:"Jet Stream"},{f:"Zephyr",a:"Target Fixation"}],"New Loka":[{f:"Baruuk",a:"Elusive Retribution"},{f:"Baruuk",a:"Endless Lullaby"},{f:"Baruuk",a:"Reactive Storm"},{f:"Equinox",a:"Calm & Frenzy"},{f:"Equinox",a:"Duality"},{f:"Equinox",a:"Energy Transfer"},{f:"Equinox",a:"Peaceful Provocation"},{f:"Gara",a:"Mending Splinters"},{f:"Gara",a:"Shattered Storm"},{f:"Gara",a:"Spectrosiphon"},{f:"Hydroid",a:"Pilfering Swarm"},{f:"Hydroid",a:"Rousing Plunder"},{f:"Hydroid",a:"Tidal Impunity"},{f:"Hydroid",a:"Viral Tempest"},{f:"Koumei",a:"Kumihimo Loading"},{f:"Koumei",a:"Omikuji's Fortune"},{f:"Kullervo",a:"Volatile Recompense"},{f:"Kullervo",a:"Wrath Of Ukko"},{f:"Lavos",a:"Lingering Transmutation"},{f:"Lavos",a:"Swift Bite"},{f:"Lavos",a:"Valence Formation"},{f:"Mag",a:"Counter Pulse"},{f:"Mag",a:"Fracturing Crush"},{f:"Mag",a:"Greedy Pull"},{f:"Mag",a:"Magnetized Discharge"},{f:"Nyx",a:"Assimilate"},{f:"Nyx",a:"Chaos Sphere"},{f:"Nyx",a:"Mind Freak"},{f:"Nyx",a:"Pacifying Bolts"},{f:"Oberon",a:"Hallowed Eruption"},{f:"Oberon",a:"Hallowed Reckoning"},{f:"Oberon",a:"Phoenix Renewal"},{f:"Oberon",a:"Smite Infusion"},{f:"Octavia",a:"Conductor"},{f:"Octavia",a:"Partitioned Mallet"},{f:"Styanax",a:"Axios Javelineers"},{f:"Styanax",a:"Intrepid Stand"},{f:"Styanax",a:"Tharros Lethality"},{f:"Temple",a:"Rhythm Guard"},{f:"Titania",a:"Beguiling Lantern"},{f:"Titania",a:"Ironclad Flight"},{f:"Titania",a:"Razorwing Blitz"},{f:"Titania",a:"Spellbound Harvest"},{f:"Trinity",a:"Abating Link"},{f:"Trinity",a:"Champion's Blessing"},{f:"Trinity",a:"Pool Of Life"},{f:"Trinity",a:"Vampire Leech"},{f:"Valkyr",a:"Enraged"},{f:"Valkyr",a:"Eternal War"},{f:"Valkyr",a:"Hysterical Assault"},{f:"Valkyr",a:"Prolonged Paralysis"},{f:"Valkyr",a:"Swing Line"},{f:"Wisp",a:"Cataclysmic Gate"},{f:"Wisp",a:"Critical Surge"},{f:"Wisp",a:"Fused Reservoir"},{f:"Wukong",a:"Celestial Stomp"},{f:"Wukong",a:"Enveloping Cloud"},{f:"Wukong",a:"Primal Rage"},{f:"Yareli",a:"Loyal Merulina"},{f:"Yareli",a:"Merulina Guardian"},{f:"Yareli",a:"Surging Blades"},{f:"Zephyr",a:"Airburst Rounds"},{f:"Zephyr",a:"Anchored Glide"},{f:"Zephyr",a:"Funnel Clouds"},{f:"Zephyr",a:"Jet Stream"},{f:"Zephyr",a:"Target Fixation"}]};
+const AUGMENT_SYNDICATES = {"abatinglink":["New Loka","The Perrin Sequence"],"abundantmutation":["Steel Meridian","The Perrin Sequence"],"accumulatingwhipclaw":["Red Veil","Steel Meridian"],"aegisgale":["Cephalon Suda","The Perrin Sequence"],"afterburn":["Cephalon Suda","The Perrin Sequence"],"airburstrounds":["New Loka","Red Veil"],"anchoredglide":["New Loka","Red Veil"],"antimatterabsorb":["Cephalon Suda","Steel Meridian"],"assimilate":["Arbiters of Hexis","New Loka"],"axiosjavelineers":["Arbiters of Hexis","New Loka"],"balefiresurge":["Cephalon Suda","The Perrin Sequence"],"ballisticbullseye":["Red Veil","Steel Meridian"],"beguilinglantern":["New Loka","Red Veil"],"bitingfrost":["Cephalon Suda","Steel Meridian"],"blazingglory":["Arbiters of Hexis","Red Veil"],"blazingpillage":["Cephalon Suda","The Perrin Sequence"],"blendingtalons":["Red Veil","Steel Meridian"],"blindingreave":["Cephalon Suda","The Perrin Sequence"],"bloodforge":["Red Veil","Steel Meridian"],"broodsoversurge":["Cephalon Suda","New Loka"],"calmfrenzy":["Arbiters of Hexis","New Loka"],"capacitance":["Arbiters of Hexis","Red Veil"],"cataclysmiccontinuum":["Arbiters of Hexis","Cephalon Suda"],"cataclysmicgate":["Cephalon Suda","New Loka"],"catapult":["Red Veil","Steel Meridian"],"cathodecurrent":["Arbiters of Hexis","The Perrin Sequence"],"celestialstomp":["Arbiters of Hexis","New Loka"],"championsblessing":["New Loka","The Perrin Sequence"],"chaossphere":["Arbiters of Hexis","New Loka"],"chillingglobe":["Cephalon Suda","Steel Meridian"],"chromaticblade":["Arbiters of Hexis","Steel Meridian"],"coilrecharge":["Arbiters of Hexis","The Perrin Sequence"],"coldfront":["Cephalon Suda","Steel Meridian"],"concentratedarrow":["Cephalon Suda","The Perrin Sequence"],"conductivesphere":["Arbiters of Hexis","The Perrin Sequence"],"conductor":["Cephalon Suda","New Loka"],"contagioncloud":["Red Veil","Steel Meridian"],"controlledslide":["Cephalon Suda","Steel Meridian"],"counterpulse":["New Loka","The Perrin Sequence"],"creepingterrify":["Red Veil","The Perrin Sequence"],"criticalsurge":["Cephalon Suda","New Loka"],"damagedecoy":["Arbiters of Hexis","Red Veil"],"darkpropagation":["Cephalon Suda","The Perrin Sequence"],"deceptivebond":["Conclave","Nightwave"],"desiccationscurse":["Arbiters of Hexis","The Perrin Sequence"],"despoil":["Red Veil","The Perrin Sequence"],"divineretribution":["Cephalon Suda","Steel Meridian"],"dreadward":["Red Veil","Steel Meridian"],"duality":["Arbiters of Hexis","New Loka"],"elementalsandstorm":["Arbiters of Hexis","The Perrin Sequence"],"elusiveretribution":["Arbiters of Hexis","New Loka"],"empoweredquiver":["Cephalon Suda","The Perrin Sequence"],"endlesslullaby":["Arbiters of Hexis","New Loka"],"enduringbastille":["Cephalon Suda","The Perrin Sequence"],"energytransfer":["Arbiters of Hexis","New Loka"],"enraged":["New Loka","The Perrin Sequence"],"envelopingcloud":["Arbiters of Hexis","New Loka"],"escapevelocity":["Cephalon Suda","Steel Meridian"],"eternalwar":["New Loka","The Perrin Sequence"],"everlastingward":["Cephalon Suda","The Perrin Sequence"],"exothermic":["Red Veil","Steel Meridian"],"explosivelegerdemain":["Arbiters of Hexis","Cephalon Suda"],"fireballfrenzy":["Red Veil","Steel Meridian"],"fracturingcrush":["New Loka","The Perrin Sequence"],"freezeforce":["Cephalon Suda","Steel Meridian"],"funnelclouds":["New Loka","Red Veil"],"furiousjavelin":["Arbiters of Hexis","Steel Meridian"],"fusedcrucible":["Cephalon Suda","Steel Meridian"],"fusedreservoir":["Cephalon Suda","New Loka"],"gaseousquake":["Cephalon Suda","The Perrin Sequence"],"gastro":["Red Veil","Steel Meridian"],"gastroparesis":["Red Veil","Steel Meridian"],"gourmand":["Red Veil","Steel Meridian"],"greedypull":["New Loka","The Perrin Sequence"],"guardianarmor":["Cephalon Suda","The Perrin Sequence"],"guidedeffigy":["Cephalon Suda","The Perrin Sequence"],"hallofmalevolence":["Arbiters of Hexis","Cephalon Suda"],"hallowederuption":["New Loka","Steel Meridian"],"hallowedreckoning":["New Loka","Steel Meridian"],"healingflame":["Red Veil","Steel Meridian"],"heartynourishment":["Red Veil","Steel Meridian"],"hushedinvisibility":["Arbiters of Hexis","Red Veil"],"hystericalassault":["New Loka","The Perrin Sequence"],"icewaveimpedance":["Cephalon Suda","Steel Meridian"],"icyavalanche":["Cephalon Suda","Steel Meridian"],"immolatedradiance":["Red Veil","Steel Meridian"],"infernum":["Steel Meridian","The Perrin Sequence"],"infiltrate":["Cephalon Suda","The Perrin Sequence"],"insatiable":["Steel Meridian","The Perrin Sequence"],"intrepidstand":["Arbiters of Hexis","New Loka"],"ironcladcharge":["Steel Meridian","The Perrin Sequence"],"ironcladflight":["New Loka","Red Veil"],"ironshrapnel":["Steel Meridian","The Perrin Sequence"],"irradiatingdisarm":["Arbiters of Hexis","Red Veil"],"jadesjudgment":["Arbiters of Hexis","Red Veil"],"jetstream":["New Loka","Red Veil"],"kumihimoloading":["Arbiters of Hexis","New Loka"],"larvaburst":["Steel Meridian","The Perrin Sequence"],"lastingcovenant":["Arbiters of Hexis","Red Veil"],"lingeringtransmutation":["New Loka","Red Veil"],"loyalmerulina":["Cephalon Suda","New Loka"],"machcrash":["Arbiters of Hexis","The Perrin Sequence"],"magnetizeddischarge":["New Loka","The Perrin Sequence"],"mendingsplinters":["Arbiters of Hexis","New Loka"],"merulinaguardian":["Cephalon Suda","New Loka"],"mesaswaltz":["Red Veil","Steel Meridian"],"mesmershield":["Cephalon Suda","The Perrin Sequence"],"mindfreak":["Arbiters of Hexis","New Loka"],"molecularfission":["Cephalon Suda","Steel Meridian"],"muzzleflash":["Red Veil","Steel Meridian"],"negationarmor":["Arbiters of Hexis","The Perrin Sequence"],"neutronstar":["Cephalon Suda","Steel Meridian"],"noctuaswarm":["Arbiters of Hexis","Cephalon Suda"],"omikujisfortune":["Arbiters of Hexis","New Loka"],"oregaze":["Red Veil","Steel Meridian"],"pacifyingbolts":["Arbiters of Hexis","New Loka"],"parasiticvitality":["Steel Meridian","The Perrin Sequence"],"partitionedmallet":["Cephalon Suda","New Loka"],"pathofstatues":["Red Veil","Steel Meridian"],"peacefulprovocation":["Arbiters of Hexis","New Loka"],"phoenixrenewal":["New Loka","Steel Meridian"],"photonrepeater":["Cephalon Suda","The Perrin Sequence"],"piercingnavigator":["Cephalon Suda","The Perrin Sequence"],"piercingroar":["Steel Meridian","The Perrin Sequence"],"pilferingstrangledome":["Red Veil","Steel Meridian"],"pilferingswarm":["Cephalon Suda","New Loka"],"pooloflife":["New Loka","The Perrin Sequence"],"powerofthree":["Conclave","Nightwave"],"preyofdynar":["Red Veil","Steel Meridian"],"primalrage":["Arbiters of Hexis","New Loka"],"prismaticcompanion":["Red Veil","Steel Meridian"],"prismguard":["Conclave","Nightwave"],"prolongedparalysis":["New Loka","The Perrin Sequence"],"purgingslash":["Conclave","Nightwave"],"purifyingflames":["Conclave","Nightwave"],"pyroclasticflow":["Cephalon Suda","Steel Meridian"],"radiantfinish":["Arbiters of Hexis","Steel Meridian"],"rakhalischarge":["Red Veil","The Perrin Sequence"],"razormortar":["Cephalon Suda","The Perrin Sequence"],"razorwingblitz":["New Loka","Red Veil"],"reactivestorm":["Arbiters of Hexis","New Loka"],"reapingchakram":["Cephalon Suda","Steel Meridian"],"rechargebarrier":["Conclave","Nightwave"],"recrystalize":["Red Veil","Steel Meridian"],"redlinebarrage":["Arbiters of Hexis","The Perrin Sequence"],"regenerativemolt":["Red Veil","Steel Meridian"],"reinforcingstomp":["Steel Meridian","The Perrin Sequence"],"repairdispensary":["Arbiters of Hexis","The Perrin Sequence"],"rerootrampage":["Red Veil","The Perrin Sequence"],"resonance":["Cephalon Suda","The Perrin Sequence"],"revealingspores":["Red Veil","Steel Meridian"],"reverserotorswell":["Arbiters of Hexis","The Perrin Sequence"],"rhythmguard":["New Loka","Steel Meridian"],"rifthaven":["Arbiters of Hexis","Cephalon Suda"],"rifttorrent":["Arbiters of Hexis","Cephalon Suda"],"risingstorm":["Arbiters of Hexis","Red Veil"],"rousingplunder":["Cephalon Suda","New Loka"],"rubbleheap":["Red Veil","Steel Meridian"],"rumbled":["Conclave","Nightwave"],"safeguard":["Arbiters of Hexis","Cephalon Suda","Red Veil","Steel Meridian"],"safeguardswitch":["Arbiters of Hexis","Red Veil"],"savagesilence":["Cephalon Suda","The Perrin Sequence"],"saviordecoy":["Arbiters of Hexis","Red Veil"],"seekingshuriken":["Arbiters of Hexis","Red Veil"],"shadowhaze":["Cephalon Suda","The Perrin Sequence"],"shatteredstorm":["Arbiters of Hexis","New Loka"],"shieldofshadows":["Red Veil","The Perrin Sequence"],"shockingspeed":["Arbiters of Hexis","Red Veil"],"shocktrooper":["Arbiters of Hexis","Red Veil"],"singularity":["Conclave","Nightwave"],"smiteinfusion":["New Loka","Steel Meridian"],"smokeshadow":["Arbiters of Hexis","Red Veil"],"sonicsiphon":["Cephalon Suda","The Perrin Sequence"],"soulsurvivor":["Red Veil","The Perrin Sequence"],"spectralspirit":["Red Veil","The Perrin Sequence"],"spectrosiphon":["Arbiters of Hexis","New Loka"],"spellboundharvest":["New Loka","Red Veil"],"staggeringshield":["Red Veil","Steel Meridian"],"surgingblades":["Cephalon Suda","New Loka"],"surgingdash":["Arbiters of Hexis","Steel Meridian"],"swiftbite":["New Loka","Red Veil"],"swingline":["New Loka","The Perrin Sequence"],"targetfixation":["New Loka","Red Veil"],"tectonicfracture":["Red Veil","Steel Meridian"],"teemingvirulence":["Steel Meridian","The Perrin Sequence"],"teleportrush":["Arbiters of Hexis","Red Veil"],"temporalartillery":["Arbiters of Hexis","The Perrin Sequence"],"temporalerosion":["Arbiters of Hexis","The Perrin Sequence"],"teslabank":["Cephalon Suda","The Perrin Sequence"],"tharroslethality":["Arbiters of Hexis","New Loka"],"therelentlesslost":["Cephalon Suda","Steel Meridian"],"thermaltransfer":["Arbiters of Hexis","The Perrin Sequence"],"thrallpact":["Cephalon Suda","The Perrin Sequence"],"tidalimpunity":["Cephalon Suda","New Loka"],"titanicrumbler":["Red Veil","Steel Meridian"],"totaleclipse":["Arbiters of Hexis","Cephalon Suda"],"transistorshield":["Arbiters of Hexis","Red Veil"],"tribunal":["Arbiters of Hexis","Red Veil"],"ulfrunsendurance":["Red Veil","Steel Meridian"],"undyingrampage":["Arbiters of Hexis","The Perrin Sequence"],"untimerift":["Cephalon Suda","Steel Meridian"],"valenceformation":["New Loka","Red Veil"],"vampireleech":["New Loka","The Perrin Sequence"],"vampiricgrasp":["Cephalon Suda","Steel Meridian"],"venaribodyguard":["Red Veil","Steel Meridian"],"venomdose":["Red Veil","Steel Meridian"],"vexingretaliation":["Cephalon Suda","The Perrin Sequence"],"viraltempest":["Cephalon Suda","New Loka"],"volatilerecompense":["New Loka","Steel Meridian"],"wardingthurible":["Arbiters of Hexis","Red Veil"],"warriorsrest":["Arbiters of Hexis","Red Veil"],"wrathofukko":["New Loka","Steel Meridian"],"wreckingwall":["Cephalon Suda","Steel Meridian"]};
+const SYNDICATE_AUGMENTS = {"Steel Meridian":[{f:"Atlas",a:"Ore Gaze"},{f:"Atlas",a:"Path Of Statues"},{f:"Atlas",a:"Rubble Heap"},{f:"Atlas",a:"Tectonic Fracture"},{f:"Atlas",a:"Titanic Rumbler"},{f:"Citrine",a:"Prismatic Companion"},{f:"Citrine",a:"Recrystalize"},{f:"Ember",a:"Exothermic"},{f:"Ember",a:"Fireball Frenzy"},{f:"Ember",a:"Healing Flame"},{f:"Ember",a:"Immolated Radiance"},{f:"Excalibur",a:"Chromatic Blade"},{f:"Excalibur",a:"Furious Javelin"},{f:"Excalibur",a:"Radiant Finish"},{f:"Excalibur",a:"Surging Dash"},{f:"Frost",a:"Biting Frost"},{f:"Frost",a:"Chilling Globe"},{f:"Frost",a:"Cold Front"},{f:"Frost",a:"Freeze Force"},{f:"Frost",a:"Ice Wave Impedance"},{f:"Frost",a:"Icy Avalanche"},{f:"Garuda",a:"Blending Talons"},{f:"Garuda",a:"Blood Forge"},{f:"Garuda",a:"Dread Ward"},{f:"Grendel",a:"Catapult"},{f:"Grendel",a:"Gastro"},{f:"Grendel",a:"Gastroparesis"},{f:"Grendel",a:"Gourmand"},{f:"Grendel",a:"Hearty Nourishment"},{f:"Khora",a:"Accumulating Whipclaw"},{f:"Khora",a:"Pilfering Strangledome"},{f:"Khora",a:"Venari Bodyguard"},{f:"Kullervo",a:"Volatile Recompense"},{f:"Kullervo",a:"Wrath Of Ukko"},{f:"Mesa",a:"Ballistic Bullseye"},{f:"Mesa",a:"Mesa's Waltz"},{f:"Mesa",a:"Muzzle Flash"},{f:"Mesa",a:"Staggering Shield"},{f:"Nezha",a:"Controlled Slide"},{f:"Nezha",a:"Divine Retribution"},{f:"Nezha",a:"Pyroclastic Flow"},{f:"Nezha",a:"Reaping Chakram"},{f:"Nezha",a:"Safeguard"},{f:"Nidus",a:"Abundant Mutation"},{f:"Nidus",a:"Insatiable"},{f:"Nidus",a:"Larva Burst"},{f:"Nidus",a:"Parasitic Vitality"},{f:"Nidus",a:"Teeming Virulence"},{f:"Nova",a:"Antimatter Absorb"},{f:"Nova",a:"Escape Velocity"},{f:"Nova",a:"Molecular Fission"},{f:"Nova",a:"Neutron Star"},{f:"Oberon",a:"Hallowed Eruption"},{f:"Oberon",a:"Hallowed Reckoning"},{f:"Oberon",a:"Phoenix Renewal"},{f:"Oberon",a:"Smite Infusion"},{f:"Qorvex",a:"Fused Crucible"},{f:"Qorvex",a:"Wrecking Wall"},{f:"Rhino",a:"Iron Shrapnel"},{f:"Rhino",a:"Ironclad Charge"},{f:"Rhino",a:"Piercing Roar"},{f:"Rhino",a:"Reinforcing Stomp"},{f:"Saryn",a:"Contagion Cloud"},{f:"Saryn",a:"Regenerative Molt"},{f:"Saryn",a:"Revealing Spores"},{f:"Saryn",a:"Venom Dose"},{f:"Temple",a:"Rhythm Guard"},{f:"Uriel",a:"Infernum"},{f:"Voruna",a:"Prey Of Dynar"},{f:"Voruna",a:"Ulfrun's Endurance"},{f:"Xaku",a:"The Relentless Lost"},{f:"Xaku",a:"Untime Rift"},{f:"Xaku",a:"Vampiric Grasp"}],"Arbiters of Hexis":[{f:"Ash",a:"Rising Storm"},{f:"Ash",a:"Seeking Shuriken"},{f:"Ash",a:"Smoke Shadow"},{f:"Ash",a:"Teleport Rush"},{f:"Baruuk",a:"Elusive Retribution"},{f:"Baruuk",a:"Endless Lullaby"},{f:"Baruuk",a:"Reactive Storm"},{f:"Dante",a:"Noctua Swarm"},{f:"Equinox",a:"Calm & Frenzy"},{f:"Equinox",a:"Duality"},{f:"Equinox",a:"Energy Transfer"},{f:"Equinox",a:"Peaceful Provocation"},{f:"Excalibur",a:"Chromatic Blade"},{f:"Excalibur",a:"Furious Javelin"},{f:"Excalibur",a:"Radiant Finish"},{f:"Excalibur",a:"Surging Dash"},{f:"Excalibur Umbra",a:"Warrior's Rest"},{f:"Gara",a:"Mending Splinters"},{f:"Gara",a:"Shattered Storm"},{f:"Gara",a:"Spectrosiphon"},{f:"Gauss",a:"Mach Crash"},{f:"Gauss",a:"Redline Barrage"},{f:"Gauss",a:"Thermal Transfer"},{f:"Gyre",a:"Cathode Current"},{f:"Gyre",a:"Coil Recharge"},{f:"Gyre",a:"Conductive Sphere"},{f:"Gyre",a:"Reverse Rotorswell"},{f:"Harrow",a:"Lasting Covenant"},{f:"Harrow",a:"Tribunal"},{f:"Harrow",a:"Warding Thurible"},{f:"Inaros",a:"Desiccation's Curse"},{f:"Inaros",a:"Elemental Sandstorm"},{f:"Inaros",a:"Negation Armor"},{f:"Inaros",a:"Undying Rampage"},{f:"Jade",a:"Blazing Glory"},{f:"Jade",a:"Jade's Judgment"},{f:"Koumei",a:"Kumihimo Loading"},{f:"Koumei",a:"Omikuji's Fortune"},{f:"Limbo",a:"Cataclysmic Continuum"},{f:"Limbo",a:"Rift Haven"},{f:"Limbo",a:"Rift Torrent"},{f:"Loki",a:"Damage Decoy"},{f:"Loki",a:"Hushed Invisibility"},{f:"Loki",a:"Irradiating Disarm"},{f:"Loki",a:"Safeguard Switch"},{f:"Loki",a:"Savior Decoy"},{f:"Mirage",a:"Explosive Legerdemain"},{f:"Mirage",a:"Hall Of Malevolence"},{f:"Mirage",a:"Total Eclipse"},{f:"Nezha",a:"Safeguard"},{f:"Nyx",a:"Assimilate"},{f:"Nyx",a:"Chaos Sphere"},{f:"Nyx",a:"Mind Freak"},{f:"Nyx",a:"Pacifying Bolts"},{f:"Protea",a:"Repair Dispensary"},{f:"Protea",a:"Temporal Artillery"},{f:"Protea",a:"Temporal Erosion"},{f:"Styanax",a:"Axios Javelineers"},{f:"Styanax",a:"Intrepid Stand"},{f:"Styanax",a:"Tharros Lethality"},{f:"Volt",a:"Capacitance"},{f:"Volt",a:"Shock Trooper"},{f:"Volt",a:"Shocking Speed"},{f:"Volt",a:"Transistor Shield"},{f:"Wukong",a:"Celestial Stomp"},{f:"Wukong",a:"Enveloping Cloud"},{f:"Wukong",a:"Primal Rage"}],"Cephalon Suda":[{f:"Banshee",a:"Gaseous Quake"},{f:"Banshee",a:"Resonance"},{f:"Banshee",a:"Savage Silence"},{f:"Banshee",a:"Sonic Siphon"},{f:"Caliban",a:"Razor Mortar"},{f:"Chroma",a:"Afterburn"},{f:"Chroma",a:"Everlasting Ward"},{f:"Chroma",a:"Guardian Armor"},{f:"Chroma",a:"Guided Effigy"},{f:"Chroma",a:"Vexing Retaliation"},{f:"Dante",a:"Noctua Swarm"},{f:"Frost",a:"Biting Frost"},{f:"Frost",a:"Chilling Globe"},{f:"Frost",a:"Cold Front"},{f:"Frost",a:"Freeze Force"},{f:"Frost",a:"Ice Wave Impedance"},{f:"Frost",a:"Icy Avalanche"},{f:"Hildryn",a:"Aegis Gale"},{f:"Hildryn",a:"Balefire Surge"},{f:"Hildryn",a:"Blazing Pillage"},{f:"Hydroid",a:"Pilfering Swarm"},{f:"Hydroid",a:"Rousing Plunder"},{f:"Hydroid",a:"Tidal Impunity"},{f:"Hydroid",a:"Viral Tempest"},{f:"Ivara",a:"Concentrated Arrow"},{f:"Ivara",a:"Empowered Quiver"},{f:"Ivara",a:"Infiltrate"},{f:"Ivara",a:"Piercing Navigator"},{f:"Limbo",a:"Cataclysmic Continuum"},{f:"Limbo",a:"Rift Haven"},{f:"Limbo",a:"Rift Torrent"},{f:"Mirage",a:"Explosive Legerdemain"},{f:"Mirage",a:"Hall Of Malevolence"},{f:"Mirage",a:"Total Eclipse"},{f:"Nezha",a:"Controlled Slide"},{f:"Nezha",a:"Divine Retribution"},{f:"Nezha",a:"Pyroclastic Flow"},{f:"Nezha",a:"Reaping Chakram"},{f:"Nezha",a:"Safeguard"},{f:"Nova",a:"Antimatter Absorb"},{f:"Nova",a:"Escape Velocity"},{f:"Nova",a:"Molecular Fission"},{f:"Nova",a:"Neutron Star"},{f:"Octavia",a:"Conductor"},{f:"Octavia",a:"Partitioned Mallet"},{f:"Oraxia",a:"Brood's Oversurge"},{f:"Qorvex",a:"Fused Crucible"},{f:"Qorvex",a:"Wrecking Wall"},{f:"Revenant",a:"Blinding Reave"},{f:"Revenant",a:"Mesmer Shield"},{f:"Revenant",a:"Thrall Pact"},{f:"Sevagoth",a:"Dark Propagation"},{f:"Sevagoth",a:"Shadow Haze"},{f:"Vauban",a:"Enduring Bastille"},{f:"Vauban",a:"Photon Repeater"},{f:"Vauban",a:"Tesla Bank"},{f:"Wisp",a:"Cataclysmic Gate"},{f:"Wisp",a:"Critical Surge"},{f:"Wisp",a:"Fused Reservoir"},{f:"Xaku",a:"The Relentless Lost"},{f:"Xaku",a:"Untime Rift"},{f:"Xaku",a:"Vampiric Grasp"},{f:"Yareli",a:"Loyal Merulina"},{f:"Yareli",a:"Merulina Guardian"},{f:"Yareli",a:"Surging Blades"}],"The Perrin Sequence":[{f:"Banshee",a:"Gaseous Quake"},{f:"Banshee",a:"Resonance"},{f:"Banshee",a:"Savage Silence"},{f:"Banshee",a:"Sonic Siphon"},{f:"Caliban",a:"Razor Mortar"},{f:"Chroma",a:"Afterburn"},{f:"Chroma",a:"Everlasting Ward"},{f:"Chroma",a:"Guardian Armor"},{f:"Chroma",a:"Guided Effigy"},{f:"Chroma",a:"Vexing Retaliation"},{f:"Dagath",a:"Rakhali's Charge"},{f:"Dagath",a:"Spectral Spirit"},{f:"Gauss",a:"Mach Crash"},{f:"Gauss",a:"Redline Barrage"},{f:"Gauss",a:"Thermal Transfer"},{f:"Gyre",a:"Cathode Current"},{f:"Gyre",a:"Coil Recharge"},{f:"Gyre",a:"Conductive Sphere"},{f:"Gyre",a:"Reverse Rotorswell"},{f:"Hildryn",a:"Aegis Gale"},{f:"Hildryn",a:"Balefire Surge"},{f:"Hildryn",a:"Blazing Pillage"},{f:"Inaros",a:"Desiccation's Curse"},{f:"Inaros",a:"Elemental Sandstorm"},{f:"Inaros",a:"Negation Armor"},{f:"Inaros",a:"Undying Rampage"},{f:"Ivara",a:"Concentrated Arrow"},{f:"Ivara",a:"Empowered Quiver"},{f:"Ivara",a:"Infiltrate"},{f:"Ivara",a:"Piercing Navigator"},{f:"Mag",a:"Counter Pulse"},{f:"Mag",a:"Fracturing Crush"},{f:"Mag",a:"Greedy Pull"},{f:"Mag",a:"Magnetized Discharge"},{f:"Nekros",a:"Creeping Terrify"},{f:"Nekros",a:"Despoil"},{f:"Nekros",a:"Shield Of Shadows"},{f:"Nekros",a:"Soul Survivor"},{f:"Nidus",a:"Abundant Mutation"},{f:"Nidus",a:"Insatiable"},{f:"Nidus",a:"Larva Burst"},{f:"Nidus",a:"Parasitic Vitality"},{f:"Nidus",a:"Teeming Virulence"},{f:"Nokko",a:"Reroot Rampage"},{f:"Protea",a:"Repair Dispensary"},{f:"Protea",a:"Temporal Artillery"},{f:"Protea",a:"Temporal Erosion"},{f:"Revenant",a:"Blinding Reave"},{f:"Revenant",a:"Mesmer Shield"},{f:"Revenant",a:"Thrall Pact"},{f:"Rhino",a:"Iron Shrapnel"},{f:"Rhino",a:"Ironclad Charge"},{f:"Rhino",a:"Piercing Roar"},{f:"Rhino",a:"Reinforcing Stomp"},{f:"Sevagoth",a:"Dark Propagation"},{f:"Sevagoth",a:"Shadow Haze"},{f:"Trinity",a:"Abating Link"},{f:"Trinity",a:"Champion's Blessing"},{f:"Trinity",a:"Pool Of Life"},{f:"Trinity",a:"Vampire Leech"},{f:"Uriel",a:"Infernum"},{f:"Valkyr",a:"Enraged"},{f:"Valkyr",a:"Eternal War"},{f:"Valkyr",a:"Hysterical Assault"},{f:"Valkyr",a:"Prolonged Paralysis"},{f:"Valkyr",a:"Swing Line"},{f:"Vauban",a:"Enduring Bastille"},{f:"Vauban",a:"Photon Repeater"},{f:"Vauban",a:"Tesla Bank"}],"Red Veil":[{f:"Ash",a:"Rising Storm"},{f:"Ash",a:"Seeking Shuriken"},{f:"Ash",a:"Smoke Shadow"},{f:"Ash",a:"Teleport Rush"},{f:"Atlas",a:"Ore Gaze"},{f:"Atlas",a:"Path Of Statues"},{f:"Atlas",a:"Rubble Heap"},{f:"Atlas",a:"Tectonic Fracture"},{f:"Atlas",a:"Titanic Rumbler"},{f:"Citrine",a:"Prismatic Companion"},{f:"Citrine",a:"Recrystalize"},{f:"Dagath",a:"Rakhali's Charge"},{f:"Dagath",a:"Spectral Spirit"},{f:"Ember",a:"Exothermic"},{f:"Ember",a:"Fireball Frenzy"},{f:"Ember",a:"Healing Flame"},{f:"Ember",a:"Immolated Radiance"},{f:"Excalibur Umbra",a:"Warrior's Rest"},{f:"Garuda",a:"Blending Talons"},{f:"Garuda",a:"Blood Forge"},{f:"Garuda",a:"Dread Ward"},{f:"Grendel",a:"Catapult"},{f:"Grendel",a:"Gastro"},{f:"Grendel",a:"Gastroparesis"},{f:"Grendel",a:"Gourmand"},{f:"Grendel",a:"Hearty Nourishment"},{f:"Harrow",a:"Lasting Covenant"},{f:"Harrow",a:"Tribunal"},{f:"Harrow",a:"Warding Thurible"},{f:"Jade",a:"Blazing Glory"},{f:"Jade",a:"Jade's Judgment"},{f:"Khora",a:"Accumulating Whipclaw"},{f:"Khora",a:"Pilfering Strangledome"},{f:"Khora",a:"Venari Bodyguard"},{f:"Lavos",a:"Lingering Transmutation"},{f:"Lavos",a:"Swift Bite"},{f:"Lavos",a:"Valence Formation"},{f:"Loki",a:"Damage Decoy"},{f:"Loki",a:"Hushed Invisibility"},{f:"Loki",a:"Irradiating Disarm"},{f:"Loki",a:"Safeguard Switch"},{f:"Loki",a:"Savior Decoy"},{f:"Mesa",a:"Ballistic Bullseye"},{f:"Mesa",a:"Mesa's Waltz"},{f:"Mesa",a:"Muzzle Flash"},{f:"Mesa",a:"Staggering Shield"},{f:"Nekros",a:"Creeping Terrify"},{f:"Nekros",a:"Despoil"},{f:"Nekros",a:"Shield Of Shadows"},{f:"Nekros",a:"Soul Survivor"},{f:"Nezha",a:"Safeguard"},{f:"Nokko",a:"Reroot Rampage"},{f:"Saryn",a:"Contagion Cloud"},{f:"Saryn",a:"Regenerative Molt"},{f:"Saryn",a:"Revealing Spores"},{f:"Saryn",a:"Venom Dose"},{f:"Titania",a:"Beguiling Lantern"},{f:"Titania",a:"Ironclad Flight"},{f:"Titania",a:"Razorwing Blitz"},{f:"Titania",a:"Spellbound Harvest"},{f:"Volt",a:"Capacitance"},{f:"Volt",a:"Shock Trooper"},{f:"Volt",a:"Shocking Speed"},{f:"Volt",a:"Transistor Shield"},{f:"Voruna",a:"Prey Of Dynar"},{f:"Voruna",a:"Ulfrun's Endurance"},{f:"Zephyr",a:"Airburst Rounds"},{f:"Zephyr",a:"Anchored Glide"},{f:"Zephyr",a:"Funnel Clouds"},{f:"Zephyr",a:"Jet Stream"},{f:"Zephyr",a:"Target Fixation"}],"New Loka":[{f:"Baruuk",a:"Elusive Retribution"},{f:"Baruuk",a:"Endless Lullaby"},{f:"Baruuk",a:"Reactive Storm"},{f:"Equinox",a:"Calm & Frenzy"},{f:"Equinox",a:"Duality"},{f:"Equinox",a:"Energy Transfer"},{f:"Equinox",a:"Peaceful Provocation"},{f:"Gara",a:"Mending Splinters"},{f:"Gara",a:"Shattered Storm"},{f:"Gara",a:"Spectrosiphon"},{f:"Hydroid",a:"Pilfering Swarm"},{f:"Hydroid",a:"Rousing Plunder"},{f:"Hydroid",a:"Tidal Impunity"},{f:"Hydroid",a:"Viral Tempest"},{f:"Koumei",a:"Kumihimo Loading"},{f:"Koumei",a:"Omikuji's Fortune"},{f:"Kullervo",a:"Volatile Recompense"},{f:"Kullervo",a:"Wrath Of Ukko"},{f:"Lavos",a:"Lingering Transmutation"},{f:"Lavos",a:"Swift Bite"},{f:"Lavos",a:"Valence Formation"},{f:"Mag",a:"Counter Pulse"},{f:"Mag",a:"Fracturing Crush"},{f:"Mag",a:"Greedy Pull"},{f:"Mag",a:"Magnetized Discharge"},{f:"Nyx",a:"Assimilate"},{f:"Nyx",a:"Chaos Sphere"},{f:"Nyx",a:"Mind Freak"},{f:"Nyx",a:"Pacifying Bolts"},{f:"Oberon",a:"Hallowed Eruption"},{f:"Oberon",a:"Hallowed Reckoning"},{f:"Oberon",a:"Phoenix Renewal"},{f:"Oberon",a:"Smite Infusion"},{f:"Octavia",a:"Conductor"},{f:"Octavia",a:"Partitioned Mallet"},{f:"Oraxia",a:"Brood's Oversurge"},{f:"Styanax",a:"Axios Javelineers"},{f:"Styanax",a:"Intrepid Stand"},{f:"Styanax",a:"Tharros Lethality"},{f:"Temple",a:"Rhythm Guard"},{f:"Titania",a:"Beguiling Lantern"},{f:"Titania",a:"Ironclad Flight"},{f:"Titania",a:"Razorwing Blitz"},{f:"Titania",a:"Spellbound Harvest"},{f:"Trinity",a:"Abating Link"},{f:"Trinity",a:"Champion's Blessing"},{f:"Trinity",a:"Pool Of Life"},{f:"Trinity",a:"Vampire Leech"},{f:"Valkyr",a:"Enraged"},{f:"Valkyr",a:"Eternal War"},{f:"Valkyr",a:"Hysterical Assault"},{f:"Valkyr",a:"Prolonged Paralysis"},{f:"Valkyr",a:"Swing Line"},{f:"Wisp",a:"Cataclysmic Gate"},{f:"Wisp",a:"Critical Surge"},{f:"Wisp",a:"Fused Reservoir"},{f:"Wukong",a:"Celestial Stomp"},{f:"Wukong",a:"Enveloping Cloud"},{f:"Wukong",a:"Primal Rage"},{f:"Yareli",a:"Loyal Merulina"},{f:"Yareli",a:"Merulina Guardian"},{f:"Yareli",a:"Surging Blades"},{f:"Zephyr",a:"Airburst Rounds"},{f:"Zephyr",a:"Anchored Glide"},{f:"Zephyr",a:"Funnel Clouds"},{f:"Zephyr",a:"Jet Stream"},{f:"Zephyr",a:"Target Fixation"}]};
 
 // ============== Augments ==============
 // Augments are keyed by warframe slug, then by ability index (0 = passive, 1-4 = abilities).
 // Each augment: { name, description, image }. Descriptions verbatim from wiki.warframe.com.
 const AUGMENTS = {
-  // Update 43 (Jade Shadows: Constellations) — augments novos (Faction Syndicates).
-  // Imagens são placeholders (screenshots dos cards) até a wiki publicar as oficiais.
+  // Update 43 (Jade Shadows: Constellations): augments novos (Faction Syndicates).
+  // Imagens: cards oficiais da wiki (<Nome>Mod.png), trocados em 2026-12-16.
   dante: {
     1: [
       {
@@ -133,16 +133,28 @@ const AUGMENTS = {
           'pt-BR': 'Cria um único rumbler com 300% de Vida e 400% de Dano. Reativar fará com que ele bata no chão e derrube inimigos num raio de 15m.',
         },
       },
+      // Augment do Conclave liberado pro PvE (U27.4); vendido no Conclave e na Nightwave.
+      // wiki: https://wiki.warframe.com/w/Rumbled
+      {
+        name: 'Rumbled',
+        image: 'assets/augments/atlas/rumbled.png',
+        description: {
+          en: 'Rumblers Augment: Atlas becomes a Rumbler with Rock Armor that grants Overguard and absorbs up to 300% of damage to Max Health.',
+          'pt-BR': 'Augment de Rumblers: Atlas vira um Rumbler com Armadura de Pedra que concede Overguard e absorve até 300% da Vida Máxima em dano.',
+        },
+      },
     ],
   },
   banshee: {
+    // Rework do Update 44: Sonic Fracture virou Sonic Siphon (a remoção de armadura foi pro Sonic Boom).
+    // wiki: https://wiki.warframe.com/w/Sonic_Siphon (U44)
     1: [
       {
-        name: 'Sonic Fracture',
-        image: 'assets/augments/banshee/sonicfracture.png',
+        name: 'Sonic Siphon',
+        image: 'assets/augments/banshee/sonicsiphon.png',
         description: {
-          en: 'Enemy Armor is reduced by 70%.',
-          'pt-BR': 'A Armadura dos inimigos é reduzida em 70%.',
+          en: 'Sonic Boom Augment: Gain 50 Armor for each enemy hit by Sonic Boom, up to 1,500, for 20s. Hitting an enemy again refreshes the duration.',
+          'pt-BR': 'Augment de Sonic Boom: ganhe 50 de Armadura por inimigo atingido pelo Sonic Boom, até 1.500, por 20s. Acertar um inimigo de novo renova a duração.',
         },
       },
     ],
@@ -166,13 +178,15 @@ const AUGMENTS = {
         },
       },
     ],
+    // Rework do Update 44: Resonating Quake virou Gaseous Quake (assume o antigo Sound Quake canalizado).
+    // wiki: https://wiki.warframe.com/w/Gaseous_Quake (U44)
     4: [
       {
-        name: 'Resonating Quake',
-        image: 'assets/augments/banshee/resonatingquake.png',
+        name: 'Gaseous Quake',
+        image: 'assets/augments/banshee/gaseousquake.png',
         description: {
-          en: 'Forgoes channeling to create a shockwave that deals 20x Damage at the epicenter, gradually weakening as it expands out.',
-          'pt-BR': 'Abre mão do canalizamento para criar uma onda de choque que causa 20x de Dano no epicentro, enfraquecendo gradualmente conforme se expande.',
+          en: 'Sound Quake Augment: Sound Quake becomes channeled again. Banshee roots herself and leaks Gas damage and status on enemies in sight, with a 2.75x damage multiplier that grows every second. The Energy drain also grows every second.',
+          'pt-BR': 'Augment de Sound Quake: o Sound Quake volta a ser canalizado. Banshee fica parada e espalha dano e status Gasoso nos inimigos à vista, com um multiplicador de 2,75x que cresce a cada segundo. O gasto de Energia também cresce a cada segundo.',
         },
       },
     ],
@@ -294,6 +308,17 @@ const AUGMENTS = {
         },
       },
     ],
+    // Update 45. wiki: https://wiki.warframe.com/w/Rakhali%27s_Charge
+    4: [
+      {
+        name: 'Rakhali\'s Charge',
+        image: 'assets/augments/dagath/rakhalischarge.png',
+        description: {
+          en: 'Rakhali\'s Cavalry Augment: Dagath mounts her warhorse Rakhali. Trampling foes or Secondary kills while mounted increase Max Health by 15% and add 0.5% Life Steal for Dagath and her allies for 30s.',
+          'pt-BR': 'Augment de Rakhali\'s Cavalry: Dagath monta seu cavalo de guerra Rakhali. Atropelar inimigos ou abates com a secundária enquanto montada aumentam a Vida Máxima em 15% e dão 0,5% de Roubo de Vida a Dagath e aos aliados por 30s.',
+        },
+      },
+    ],
   },
   ember: {
     1: [
@@ -323,6 +348,15 @@ const AUGMENTS = {
         description: {
           en: 'Each enemy hit heals by 25 to 50 depending on current Immolation level. With Ember, over healing grants you Overguard.',
           'pt-BR': 'Cada inimigo atingido cura de 25 a 50 dependendo do nível atual de Immolation. Com Ember, cura excedente concede Overguard.',
+        },
+      },
+      // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Purifying_Flames
+      {
+        name: 'Purifying Flames',
+        image: 'assets/augments/ember/purifyingflames.png',
+        description: {
+          en: 'Fire Blast Augment: Allies hit by the expanding ring of fire are cured of Status Effects and granted 4s of Status Immunity.',
+          'pt-BR': 'Augment de Fire Blast: aliados atingidos pelo anel de fogo em expansão são curados de Efeitos de Status e ganham 4s de Imunidade a Status.',
         },
       },
     ],
@@ -399,6 +433,15 @@ const AUGMENTS = {
           'pt-BR': 'Cada inimigo atingido durante Slash Dash aumenta ainda mais seu Contador Corpo a Corpo em 8.',
         },
       },
+      // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Purging_Slash
+      {
+        name: 'Purging Slash',
+        image: 'assets/augments/excalibur/purgingslash.png',
+        description: {
+          en: 'Slash Dash Augment: Allies in the path of Slash Dash have 4 debuffs removed and 70% Shields restored.',
+          'pt-BR': 'Augment de Slash Dash: aliados no caminho do Slash Dash têm 4 debuffs removidos e 70% dos Escudos restaurados.',
+        },
+      },
     ],
     2: [
       {
@@ -469,6 +512,15 @@ const AUGMENTS = {
         description: {
           en: 'Enemies that enter have a 50% chance to become frozen solid for 10s.',
           'pt-BR': 'Inimigos que entram têm 50% de chance de ficarem congelados por completo por 10s.',
+        },
+      },
+      // Update 44; vai no slot Exilus e não combina com Chilling Globe. wiki: https://wiki.warframe.com/w/Cold_Front
+      {
+        name: 'Cold Front',
+        image: 'assets/augments/frost/coldfront.png',
+        description: {
+          en: 'Snow Globe Augment: Snow Globe is now attached to Frost with a smaller radius while increasing your mobility. Kills on frozen enemies increase the Globe health by 4% per kill. Fits the Exilus slot.',
+          'pt-BR': 'Augment de Snow Globe: o Snow Globe passa a acompanhar Frost, com raio menor e mais mobilidade. Abates em inimigos congelados aumentam a vida do Globe em 4% por abate. Vai no slot Exilus.',
         },
       },
     ],
@@ -568,8 +620,30 @@ const AUGMENTS = {
         },
       },
     ],
+    // Update 45. wiki: https://wiki.warframe.com/w/Redline_Barrage
+    4: [
+      {
+        name: 'Redline Barrage',
+        image: 'assets/augments/gauss/redlinebarrage.png',
+        description: {
+          en: 'Redline Augment: Accumulate up to 35 energy bolts, 1/s and 2 per enemy run over. TAP to launch a quarter of bolts at enemies. HOLD to launch them all, ending Redline.',
+          'pt-BR': 'Augment de Redline: acumule até 35 raios de energia, 1 por segundo e 2 por inimigo atropelado. TOQUE para lançar um quarto dos raios nos inimigos. SEGURE para lançar todos, encerrando o Redline.',
+        },
+      },
+    ],
   },
   grendel: {
+    // Update 44. wiki: https://wiki.warframe.com/w/Gastroparesis
+    0: [
+      {
+        name: 'Gastroparesis',
+        image: 'assets/augments/grendel/gastroparesis.png',
+        description: {
+          en: 'Passive Augment: Each enemy consumed adds 15% Extra Gas Damage to Primary and Secondary Weapons.',
+          'pt-BR': 'Augment da Passiva: cada inimigo engolido adiciona 15% de Dano Gasoso extra às armas Primária e Secundária.',
+        },
+      },
+    ],
     1: [
       {
         name: 'Gourmand',
@@ -678,9 +752,10 @@ const AUGMENTS = {
       {
         name: 'Lasting Covenant',
         image: 'assets/augments/harrow/lastingcovenant.png',
+        // Update 44: "On Headshot" virou "On Weakpoint".
         description: {
-          en: 'Headshot kills increase Critical Chance bonus duration by 3s.',
-          'pt-BR': 'Abates com tiro na cabeça aumentam a duração do bônus de Chance Crítica em 3s.',
+          en: 'Weak Point kills increase Critical Chance bonus duration by 3s.',
+          'pt-BR': 'Abates em ponto fraco aumentam a duração do bônus de Chance Crítica em 3s.',
         },
       },
     ],
@@ -760,6 +835,17 @@ const AUGMENTS = {
     ],
   },
   inaros: {
+    // Update 45. wiki: https://wiki.warframe.com/w/Undying_Rampage
+    0: [
+      {
+        name: 'Undying Rampage',
+        image: 'assets/augments/inaros/undyingrampage.png',
+        description: {
+          en: 'Passive Augment: On Melee Kill, Inaros sacrifices 2% Max Health to gain 20% Melee Damage. On Bleedout, the revive meter is refilled by the amount of Health sacrificed.',
+          'pt-BR': 'Augment da Passiva: a cada abate corpo a corpo, Inaros sacrifica 2% da Vida Máxima para ganhar 20% de Dano Corpo a Corpo. Ao cair, o medidor de revive é recarregado com a Vida sacrificada.',
+        },
+      },
+    ],
     1: [
       {
         name: 'Desiccation\'s Curse',
@@ -801,6 +887,15 @@ const AUGMENTS = {
           'pt-BR': 'Dashwire concede aos aliados 100% de Dano Crítico. A flecha Cloak tem 100% de chance de prevenir Efeitos de Status.',
         },
       },
+      // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Power_of_Three
+      {
+        name: 'Power of Three',
+        image: 'assets/augments/ivara/powerofthree.png',
+        description: {
+          en: 'Quiver Augment: Quiver fires three arrows and consumes 20 more Energy.',
+          'pt-BR': 'Augment de Quiver: o Quiver dispara três flechas e consome 20 de Energia a mais.',
+        },
+      },
     ],
     2: [
       {
@@ -834,13 +929,25 @@ const AUGMENTS = {
     ],
   },
   jade: {
-    0: [
+    // Jade's Judgment é augment de Light's Judgment (habilidade 1); antes estava no índice 0 (passiva).
+    1: [
       {
         name: 'Jade\'s Judgment',
         image: 'assets/augments/jade/jadesjudgment.png',
         description: {
           en: 'Enemies damaged by the well have a 5% chance per hit to spawn a Jade Light above them, damaging them for 3s.',
           'pt-BR': 'Inimigos atingidos pelo poço têm 5% de chance por acerto de gerar uma Jade Light acima deles, causando dano por 3s.',
+        },
+      },
+    ],
+    // Update 45. wiki: https://wiki.warframe.com/w/Blazing_Glory
+    4: [
+      {
+        name: 'Blazing Glory',
+        image: 'assets/augments/jade/blazingglory.png',
+        description: {
+          en: 'Glory On High Augment: Glory on High kills add 10% Melee Heat Damage for 25s after Glory ends, using Melee ends it immediately. While Blazing Glory is active Melee kills while buffed increase Glory\'s Fire Rate by 10%.',
+          'pt-BR': 'Augment de Glory on High: abates com Glory on High adicionam 10% de Dano Ígneo corpo a corpo por 25s depois que o Glory termina; usar o corpo a corpo encerra o Glory na hora. Com o Blazing Glory ativo, abates corpo a corpo aumentam a Cadência do Glory em 10%.',
         },
       },
     ],
@@ -1003,6 +1110,15 @@ const AUGMENTS = {
           'pt-BR': 'Decoy pode ser conjurado em inimigos. Inimigos que atacam essa isca recebem 5 Efeitos de Status aleatórios, e o dano refletido é aumentado em 350%.',
         },
       },
+      // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Deceptive_Bond
+      {
+        name: 'Deceptive Bond',
+        image: 'assets/augments/loki/deceptivebond.png',
+        description: {
+          en: 'Decoy Augment: 50% of damage Loki takes is transferred to Decoy, and vice versa.',
+          'pt-BR': 'Augment de Decoy: 50% do dano que Loki recebe é transferido para o Decoy, e vice-versa.',
+        },
+      },
     ],
     2: [
       {
@@ -1147,6 +1263,17 @@ const AUGMENTS = {
         description: {
           en: 'While active, allies within 15m benefit from Eclipse.',
           'pt-BR': 'Enquanto ativa, aliados em até 15m se beneficiam de Eclipse.',
+        },
+      },
+    ],
+    // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Prism_Guard
+    4: [
+      {
+        name: 'Prism Guard',
+        image: 'assets/augments/mirage/prismguard.png',
+        description: {
+          en: 'Prism Augment: Prism follows above Mirage. Duration changed to 4s.',
+          'pt-BR': 'Augment de Prism: o Prism passa a flutuar acima de Mirage. A duração muda para 4s.',
         },
       },
     ],
@@ -1379,6 +1506,15 @@ const AUGMENTS = {
           'pt-BR': 'Nyx pode usar armas durante Absorb e sua duração é infinita, mas consome 6,5 de Energia/s e sua área de efeito é reduzida pela metade.',
         },
       },
+      // Augment do Conclave liberado pro PvE (U27.4); não combina com Assimilate. wiki: https://wiki.warframe.com/w/Singularity
+      {
+        name: 'Singularity',
+        image: 'assets/augments/nyx/singularity.png',
+        description: {
+          en: 'Absorb Augment: Create a ring every 3s that drags in enemies at 15m/s.',
+          'pt-BR': 'Augment de Absorb: cria um anel a cada 3s que puxa os inimigos a 15m/s.',
+        },
+      },
     ],
   },
   oberon: {
@@ -1441,6 +1577,19 @@ const AUGMENTS = {
         description: {
           en: 'Reactivate the ability to command Resonator to move to your aim point at 150% Speed.',
           'pt-BR': 'Reative a habilidade para comandar Resonator a se mover até seu ponto de mira a 150% de Velocidade.',
+        },
+      },
+    ],
+  },
+  oraxia: {
+    // Update 44. wiki: https://wiki.warframe.com/w/Brood%27s_Oversurge
+    3: [
+      {
+        name: 'Brood\'s Oversurge',
+        image: 'assets/augments/oraxia/broodsoversurge.png',
+        description: {
+          en: 'Widow\'s Brood Augment: Scuttlers are galvanized with Electricity. Hold to direct all active Scuttlers at the aimed target, inflicting 2000 Electricity Damage and Status Effect in a radius.',
+          'pt-BR': 'Augment de Widow\'s Brood: os Scuttlers ficam carregados de Eletricidade. Segure para mandar todos os Scuttlers ativos contra o alvo mirado, causando 2000 de Dano Elétrico e status em área.',
         },
       },
     ],
@@ -1749,6 +1898,19 @@ const AUGMENTS = {
       },
     ],
   },
+  uriel: {
+    // Update 44. wiki: https://wiki.warframe.com/w/Infernum
+    1: [
+      {
+        name: 'Infernum',
+        image: 'assets/augments/uriel/infernum.png',
+        description: {
+          en: 'Infernalis Augment: Release Fireballs for 1500 Heat Damage with larger volleys when grabbing Vythelas\' Runes during flight. Hits from Fireballs slowly charge Brimstone.',
+          'pt-BR': 'Augment de Infernalis: solta bolas de fogo de 1500 de Dano Ígneo, com rajadas maiores ao pegar as Runas de Vythelas durante o voo. Acertos das bolas de fogo carregam o Brimstone aos poucos.',
+        },
+      },
+    ],
+  },
   valkyr: {
     1: [
       {
@@ -1859,6 +2021,15 @@ const AUGMENTS = {
         description: {
           en: 'Allies can pick up Electric Shield. 300% of damage absorbed will be added to Volt\'s Static Discharge.',
           'pt-BR': 'Aliados podem pegar o Electric Shield. 300% do dano absorvido será adicionado ao Static Discharge de Volt.',
+        },
+      },
+      // Augment do Conclave liberado pro PvE (U27.4). wiki: https://wiki.warframe.com/w/Recharge_Barrier
+      {
+        name: 'Recharge Barrier',
+        image: 'assets/augments/volt/rechargebarrier.png',
+        description: {
+          en: 'Electric Shield Augment: Allies that pass through have 35% Shields restored.',
+          'pt-BR': 'Augment de Electric Shield: aliados que atravessam o escudo têm 35% dos Escudos restaurados.',
         },
       },
     ],
@@ -2091,42 +2262,49 @@ function augmentCaption(au) {
 // normaliza o nome do augment do mesmo jeito que scripts/_augment_syndicates.py
 function normAugName(s) { return (s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
-// "Comprar em: <Sindicato A> · <Sindicato B>" — chips com a cor oficial do
-// sindicato (SYN_BASE), clicáveis pra abrir a seção Sindicatos do glossário.
+// "Comprar em: <Sindicato A> · <Sindicato B>": chips com a cor oficial do
+// sindicato (SYN_BASE, ou SYN_NEUTRAL pro Conclave), clicáveis pra abrir a seção
+// Sindicatos do glossário. "Nightwave" (Cred Offerings) abre a seção Nightwave.
+const AUGMENT_SOURCE_EXTRA = { Nightwave: { c: '#e040a8', section: 'nightwave' } };
 function augmentSyndsHtml(au) {
   const list = (typeof AUGMENT_SYNDICATES !== 'undefined') && AUGMENT_SYNDICATES[normAugName(au.name)];
   if (!list || !list.length) return '';
   const label = state.locale === 'pt-BR' ? 'Comprar em' : 'Buy from';
   const chips = list.map(n => {
-    const s = (typeof SYN_BASE !== 'undefined') ? SYN_BASE.find(x => x.n === n) : null;
+    const extra = AUGMENT_SOURCE_EXTRA[n];
+    const s = extra
+      || ((typeof SYN_BASE !== 'undefined') && SYN_BASE.find(x => x.n === n))
+      || ((typeof SYN_NEUTRAL !== 'undefined') && SYN_NEUTRAL.find(x => x.n === n))
+      || null;
     const col = (s && s.c) || '#7fd13b';
-    return `<button type="button" class="augment-syn-chip" style="--sc:${col}" onclick="goToGlossarySection('syndicates')">${n}</button>`;
+    const section = (extra && extra.section) || 'syndicates';
+    return `<button type="button" class="augment-syn-chip" style="--sc:${col}" onclick="goToGlossarySection('${section}')">${n}</button>`;
   }).join('');
   return `<div class="augment-syn"><span class="augment-syn-label">${label}</span>${chips}</div>`;
 }
 
 // ============== Term tooltips (jargon) ==============
 // Curated new-player jargon. applyTermTips() auto-wraps the FIRST occurrence of
-// each term (whole word, case-insensitive) inside a container — used on archetype
+// each term (whole word, case-insensitive) inside a container, used on archetype
 // and ability descriptions. NOT applied in the glossary (it has [[hl]]/search,
 // and "CC" there means Critical Chance, not crowd control).
 const TERM_TIPS = {
-  'glass cannon': { en: 'A build/frame with huge damage but very low survivability — hits hard, dies fast.', 'pt-BR': 'Um build/frame com dano enorme mas pouquíssima sobrevivência — bate forte, morre rápido.' },
-  'dps':          { en: 'Damage per second — sustained damage output; also a damage-focused role.', 'pt-BR': 'Dano por segundo — dano sustentado; também o papel focado em dano.' },
+  'glass cannon': { en: 'A build/frame with huge damage but very low survivability: hits hard, dies fast.', 'pt-BR': 'Um build/frame com dano enorme mas pouquíssima sobrevivência: bate forte, morre rápido.' },
+  'dps':          { en: 'Damage per second: sustained damage output; also a damage-focused role.', 'pt-BR': 'Dano por segundo: dano sustentado; também o papel focado em dano.' },
   'nuker':        { en: 'A frame that wipes whole rooms at once with a big area ability.', 'pt-BR': 'Um frame que limpa salas inteiras de uma vez com uma habilidade de área.' },
   'nuke':         { en: 'Wiping a whole room of enemies at once with one big ability.', 'pt-BR': 'Limpar uma sala inteira de inimigos de uma vez com uma habilidade grande.' },
   'tank':         { en: 'A frame that soaks up damage and stays alive to protect the team.', 'pt-BR': 'Um frame que aguenta dano e fica vivo pra proteger o time.' },
-  'bruiser':      { en: 'A frame that is both tough and hits hard — survivability plus damage.', 'pt-BR': 'Um frame durão e que bate forte ao mesmo tempo — sobrevivência com dano.' },
+  'bruiser':      { en: 'A frame that is both tough and hits hard: survivability plus damage.', 'pt-BR': 'Um frame durão e que bate forte ao mesmo tempo: sobrevivência com dano.' },
   'crowd control':{ en: 'Abilities that stun, freeze, hold or otherwise disable enemies (CC).', 'pt-BR': 'Habilidades que atordoam, congelam, prendem ou desabilitam inimigos (CC).' },
-  'aoe':          { en: 'Area of effect — hits everything in a zone, not a single target.', 'pt-BR': 'Área de efeito — atinge tudo numa zona, não um alvo só.' },
+  'aoe':          { en: 'Area of effect: hits everything in a zone, not a single target.', 'pt-BR': 'Área de efeito: atinge tudo numa zona, não um alvo só.' },
   'buff':         { en: 'A temporary boost to you or your allies (more damage, speed, etc.).', 'pt-BR': 'Um reforço temporário pra você ou aliados (mais dano, velocidade, etc.).' },
   'debuff':       { en: 'A temporary weakening applied to enemies (less armor, slowed, etc.).', 'pt-BR': 'Um enfraquecimento temporário aplicado a inimigos (menos armadura, lentidão, etc.).' },
   'shield gating':{ en: 'A brief invulnerability window when your shields break, used to survive big hits.', 'pt-BR': 'Uma janela breve de invulnerabilidade quando o escudo quebra, usada pra sobreviver a golpes fortes.' },
   'bleedout':     { en: 'The downed state where allies can revive you before you die.', 'pt-BR': 'O estado caído em que aliados podem te reviver antes de você morrer.' },
   'cheese':       { en: 'A tactic that trivializes content, making it very easy.', 'pt-BR': 'Uma tática que trivializa o conteúdo, deixando-o muito fácil.' },
-  // sinônimos PT (o texto pt-BR traduz vários jargões) — mesma definição
+  // sinônimos PT (o texto pt-BR traduz vários jargões): mesma definição
   'controle de grupo': { en: 'Abilities that stun, freeze, hold or otherwise disable enemies (CC).', 'pt-BR': 'Habilidades que atordoam, congelam, prendem ou desabilitam inimigos (CC).' },
-  'canhão de vidro':   { en: 'A build/frame with huge damage but very low survivability — hits hard, dies fast.', 'pt-BR': 'Um build/frame com dano enorme mas pouquíssima sobrevivência — bate forte, morre rápido.' },
+  'canhão de vidro':   { en: 'A build/frame with huge damage but very low survivability: hits hard, dies fast.', 'pt-BR': 'Um build/frame com dano enorme mas pouquíssima sobrevivência: bate forte, morre rápido.' },
   'tanque':            { en: 'A frame that soaks up damage and stays alive to protect the team.', 'pt-BR': 'Um frame que aguenta dano e fica vivo pra proteger o time.' },
   'tanques':           { en: 'A frame that soaks up damage and stays alive to protect the team.', 'pt-BR': 'Um frame que aguenta dano e fica vivo pra proteger o time.' },
 };
@@ -2213,5 +2391,11 @@ const FACTIONS = {
   anarchs:  { en: 'Anarchs',     'pt-BR': 'Anarcas' },
   scaldra:  { en: 'Scaldra',     'pt-BR': 'Scaldra' },
   techrot:  { en: 'Techrot',     'pt-BR': 'Techrot' },
+  // U45 Tau System factions (sub-factions with their own damage modifiers)
+  // wiki: https://wiki.warframe.com/w/Fornax_Drowners (U45, Sentient sub-faction, Fornax)
+  // (slugs match SC_FACTIONS in data/star-chart-config.js)
+  fornax_drowners: { en: 'Fornax Drowners', 'pt-BR': 'Fornax Drowners' },
+  // wiki: https://wiki.warframe.com/w/Sump_Dazannah (U45, Anarch sub-faction, Perita)
+  sump_dazannah:   { en: 'Sump Dazannah',   'pt-BR': 'Sump Dazannah' },
 };
 

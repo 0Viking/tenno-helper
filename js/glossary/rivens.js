@@ -8,8 +8,9 @@ function renderRivensSection() {
   const dots = n => '●'.repeat(n) + '○'.repeat(5 - n);
   const T = {
     how: { en: 'How it works', 'pt-BR': 'Como funciona' },
-    deep: { en: 'Disposition, rolling & sources', 'pt-BR': 'Disposition, reroll e fontes' },
-    disp: { en: 'Disposition (●1–5, 0.5–1.55) scales the strength of every Riven stat — the less popular the weapon, the more dots. DE re-tunes it about every 3 months:', 'pt-BR': 'A disposition (●1–5, 0,5–1,55) escala a força de todo stat do Riven — quanto menos usada a arma, mais pontos. A DE reajusta a cada ~3 meses:' },
+    deep: { en: 'Disposition, rolling, splicing & sources', 'pt-BR': 'Disposição, reroll, splicing e fontes' },
+    // wiki: https://wiki.warframe.com/w/Riven_Disposition (retired in 44.1.3)
+    disp: { en: 'Disposition used to scale each weapon’s Riven stats (1 to 5 dots, 0.5 to 1.55): the less popular the weapon, the bigger the stats. Hotfix 44.1.3 removed it on Oct 22, 2026. Every Riven now rolls as if it had 1.2, and existing Rivens were rescaled to match:', 'pt-BR': 'A disposição escalava os stats do Riven de cada arma (1 a 5 pontos, 0,5 a 1,55): quanto menos usada a arma, maiores os stats. O Hotfix 44.1.3 removeu isso em 22/10/2026. Todo Riven agora rola como se tivesse 1,2, e os Rivens que já existiam foram reajustados:' },
     chal: { en: 'Unveiling challenges', 'pt-BR': 'Desafios de revelação' },
     chalSub: { en: 'Tap a challenge for tips on completing it.', 'pt-BR': 'Toque num desafio pra ver dicas de como completá-lo.' },
     tips: { en: 'Good to know', 'pt-BR': 'Bom saber' },
@@ -39,7 +40,7 @@ function renderRivensSection() {
 
 // ── Arcanes glossary section ─────────────────────────────────────────────────
 
-// Arcanos em destaque — efeitos no rank 5 (conferidos na wiki). Ícones via imageinfo.
+// Arcanos em destaque: efeitos no rank 5 (conferidos na wiki). Ícones via imageinfo.
 const ARC_POPULAR = [
   { icon: 'ArcaneEnergize.png?cc86e', name: 'Arcane Energize',
     eff: { en: 'On energy-orb pickup (60%): +150 energy to you and nearby allies.', 'pt-BR': 'Ao pegar orb de energia (60%): +150 de energia pra você e aliados próximos.' } },
@@ -74,5 +75,13 @@ const ARC_SOURCES = [
   { src: { en: 'Cavia (Deimos)', 'pt-BR': 'Cavia (Deimos)' }, gives: { en: 'Melee, Theorem & Residual arcanes', 'pt-BR': 'arcanos de Melee, Theorem & Residual' } },
   { src: { en: 'Steel Path · Acolytes · Mirror Defense', 'pt-BR': 'Percurso de Aço · Acólitos · Defesa Espelhada' }, gives: { en: 'Primary & Secondary arcanes', 'pt-BR': 'arcanos de Primária & Secundária' } },
   { src: { en: 'Arbitrations', 'pt-BR': 'Arbitragens' }, gives: { en: 'companion arcanes', 'pt-BR': 'arcanos de companheiro' } },
+  // wiki: https://wiki.warframe.com/w/Arcane_Sculptor (+ Melee Assimilation, Primary Compression, Secondary Cryogenic) (U43)
+  { src: { en: 'Uranus Proxima (Railjack) · Hunhow', 'pt-BR': 'Uranus Proxima (Railjack) · Hunhow' }, gives: { en: 'Update 43: Arcane Sculptor, Melee Assimilation, Primary Compression, Secondary Cryogenic', 'pt-BR': 'Update 43: Arcane Sculptor, Melee Assimilation, Primary Compression, Secondary Cryogenic' } },
+  // wiki: https://wiki.warframe.com/w/Shotgun_Chipflip (+ Arcane Transposition, Melee Scourge, Secondary Dauntless) (U45)
+  { src: { en: 'Fornax (Tau): Helamek · Steel Path bounties', 'pt-BR': 'Fornax (Tau): Helamek · contratos do Percurso de Aço' }, gives: { en: 'new in Update 45: Shotgun Chipflip, Arcane Transposition, Melee Scourge, Secondary Dauntless', 'pt-BR': 'novos no Update 45: Shotgun Chipflip, Arcane Transposition, Melee Scourge, Secondary Dauntless' } },
+  // wiki: https://wiki.warframe.com/w/Arcane_Excision (+ Arcane Glacier, Arcane Rapport, Primary Darkshot) (U45)
+  { src: { en: 'Perita (Tau): missions · Catulast', 'pt-BR': 'Perita (Tau): missões · Catulast' }, gives: { en: 'new in Update 45: Arcane Excision, Glacier, Rapport, Primary Darkshot', 'pt-BR': 'novos no Update 45: Arcane Excision, Glacier, Rapport, Primary Darkshot' } },
+  // wiki: https://wiki.warframe.com/w/Hokra_Brothers (U45)
+  { src: { en: 'Hokra Brothers (Steel Path in Tau)', 'pt-BR': 'Irmãos Hokra (Percurso de Aço em Tau)' }, gives: { en: 'new in Update 45: Arcane Barricade, Investment, Thermodynamic, Magus Phase, Secondary Targe', 'pt-BR': 'novos no Update 45: Arcane Barricade, Investment, Thermodynamic, Magus Phase, Secondary Targe' } },
 ];
 

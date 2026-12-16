@@ -5,7 +5,16 @@
   .warframe-detail-body { flex-direction: column-reverse; }
   .warframe-portrait-wrapper { flex: 0 0 auto; width: 100%; max-width: 320px; align-self: center; }
 }
+/* Status Effects diagrams stack once two side by side would get too small */
+@media (max-width: 760px) {
+  .status-diagrams { grid-template-columns: 1fr; }
+  .status-diagram-box { max-width: 400px; }
+}
 @media (max-width: 600px) {
+  .status-diagram-panel { padding: 22px 12px 26px; }
+  .status-node { width: 15%; }
+  .status-node--combo { width: 11.5%; }
+  .status-diagrams + .status-bar-hint { font-size: 13px; }
   .status-pill { font-size: 10px; padding: 5px 12px; }
   .status-pill .status-icon { width: 14px; height: 14px; }
   .status-info-title { font-size: 24px; gap: 10px; }

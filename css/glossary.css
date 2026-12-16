@@ -3,7 +3,7 @@
 .tab-content.hidden { display: none; }
 
 /* Per-tab primary color. Cascades to every element inside the tab that reads
-   `var(--neon-color)` — .page-intro-title (neon glow), .hl (highlighted words
+   `var(--neon-color)`: .page-intro-title (neon glow), .hl (highlighted words
    inside descriptions), and any other themed element. Nav buttons still get
    their color set imperatively in app.js so the row of buttons keeps per-tab
    colors even when a different tab is active. */
@@ -78,7 +78,7 @@
   position: relative;
   margin: 16px 0 12px;
 }
-/* Hide the browser-native clear button on search inputs — we render our own
+/* Hide the browser-native clear button on search inputs: we render our own
    custom "×" (.glossary-search-clear / .star-chart-search-clear), so the native
    one is a redundant second X. */
 input[type="search"]::-webkit-search-cancel-button,
@@ -235,7 +235,7 @@ input[type="search"]::-webkit-search-decoration {
      então permanecem intactas. */
   --neon-color: #7fd13b;
 }
-/* não há `.hidden` global no site — regras por componente. A busca esconde
+/* não há `.hidden` global no site: regras por componente. A busca esconde
    seções/categorias sem resultado via estas regras. */
 .glossary-section.hidden,
 .glossary-category.hidden { display: none; }
@@ -248,7 +248,7 @@ input[type="search"]::-webkit-search-decoration {
   overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-/* faixa de acento à esquerda — aparece no hover e quando aberta */
+/* faixa de acento à esquerda: aparece no hover e quando aberta */
 .glossary-section::before {
   content: '';
   position: absolute;
@@ -310,7 +310,7 @@ input[type="search"]::-webkit-search-decoration {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* Seções "Em breve" (placeholders sem conteúdo ainda) — visual atenuado */
+/* Seções "Em breve" (placeholders sem conteúdo ainda): visual atenuado */
 .glossary-section-soon .glossary-section-title { color: #9a9aa2; }
 .glossary-section-soon:hover { border-color: #2c2c33; }
 .glossary-soon {
@@ -640,7 +640,7 @@ mark.glossary-hl {
 .mt-desc { color: #b8b8c0; font-size: 12px; line-height: 1.4; }
 .mt-note { color: #9a9aa2; font-size: 12px; margin: 8px 0 0; }
 
-/* Forma & Orokin — item cards with in-game icons */
+/* Forma & Orokin: item cards with in-game icons */
 .forma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 4px 0 6px; }
 .forma-card { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); }
 .forma-icon { width: 46px; height: 46px; flex: none; object-fit: contain; }
@@ -649,7 +649,7 @@ mark.glossary-hl {
 .forma-badge { font-size: 10px; font-weight: 700; color: #7fd13b; background: rgba(127,209,59,0.12); border: 1px solid rgba(127,209,59,0.3); border-radius: 999px; padding: 1px 7px; }
 .forma-card-desc { color: #b8b8c0; font-size: 12px; line-height: 1.4; }
 
-/* Forma & Orokin — polarity types (wiki icons are black → invert to white) */
+/* Forma & Orokin: polarity types (wiki icons are black → invert to white) */
 .pol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px 16px; margin: 4px 0 6px; }
 .pol-item { display: flex; gap: 10px; align-items: center; }
 .pol-icon { width: 26px; height: 26px; flex: none; object-fit: contain; filter: invert(1); opacity: 0.92; }
@@ -673,7 +673,7 @@ mark.glossary-hl {
 .gloss-callout-ico { font-size: 17px; line-height: 1.4; flex: none; }
 .gloss-callout-text { font-size: 13px; line-height: 1.45; color: #d6e8c8; }
 
-/* Rivens — lifecycle triptych (veiled → challenge → unveiled) */
+/* Rivens: lifecycle triptych (veiled → challenge → unveiled) */
 .riven-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 12px; }
 .riven-flow-fig { margin: 0; }
 .riven-flow-fig img { width: 100%; aspect-ratio: 563 / 842; object-fit: cover; object-position: center; display: block; border-radius: 8px; border: 1px solid #26262c; cursor: zoom-in; }
@@ -696,7 +696,7 @@ mark.glossary-hl {
 .gloss-rew.is-guaranteed { border-color: #3a5d44; background: linear-gradient(90deg, rgba(110,231,135,0.10), #15151b); }
 .gloss-rew.is-guaranteed .gloss-rew-pct { color: #6ee787; }
 
-/* Arcanos — grid de cards, slots em pills, ranks visuais, fontes em lista */
+/* Arcanos: grid de cards, slots em pills, ranks visuais, fontes em lista */
 .arc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 4px 0; }
 .arc-card { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px; background: #15151b; border: 1px solid #24242c; }
 .arc-card-ico { width: 42px; height: 42px; object-fit: contain; flex: none; }
@@ -717,7 +717,7 @@ mark.glossary-hl {
 .arc-src-gives { font-size: 11.5px; color: #9a9aa4; }
 @media (max-width: 560px) { .arc-grid { grid-template-columns: 1fr; } .arc-ranks { grid-template-columns: repeat(3, 1fr); } }
 
-/* Helminth — nota de preferências (setas) */
+/* Helminth: nota de preferências (setas) */
 .helm-pref { background: #15151b; border: 1px solid #24242c; border-radius: 9px; padding: 11px 13px; margin: 4px 0 10px; }
 .helm-pref-intro { margin: 0 0 8px; font-size: 12px; color: #c0c0c8; line-height: 1.4; }
 .helm-pref-rows { display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -728,7 +728,7 @@ mark.glossary-hl {
 .helm-arrow.neu { color: #9a9aa4; }
 .helm-pref-extra { margin: 8px 0 0; font-size: 11.5px; color: #9a9aa4; line-height: 1.4; }
 
-/* Helminth — 6 secreções como botões; modal com a lista completa de materiais */
+/* Helminth: 6 secreções como botões; modal com a lista completa de materiais */
 .helm-sec-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 0; }
 .helm-sec-btn { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 6px; border-radius: 9px; background: #15151b; border: 1px solid #24242c; color: #d8d8e0; font: inherit; cursor: pointer; }
 .helm-sec-btn img { width: 30px; height: 30px; object-fit: contain; }
@@ -753,7 +753,7 @@ mark.glossary-hl {
 .helm-mat.is-link { cursor: pointer; font: inherit; text-align: left; width: 100%; }
 .helm-mat.is-link:hover { border-color: var(--neon-color, #7fd13b); }
 
-/* Helminth — grid de cards de habilidades subsumíveis (frame · habilidade · materiais) */
+/* Helminth: grid de cards de habilidades subsumíveis (frame · habilidade · materiais) */
 .helm-sub { margin-top: 4px; }
 .helm-sub > summary { cursor: pointer; font-size: 13px; color: var(--neon-color, #7fd13b); font-weight: 600; padding: 6px 0; }
 .helm-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
@@ -779,7 +779,7 @@ mark.glossary-hl {
 @media (max-width: 640px) { .helm-cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 420px) { .helm-cards { grid-template-columns: 1fr; } }
 
-/* Arquétipos — marcador da habilidade subsumível na aba + nota no painel */
+/* Arquétipos: marcador da habilidade subsumível na aba + nota no painel */
 .ability-tab-helm { width: 14px; height: 14px; object-fit: contain; vertical-align: -2px; margin-right: 4px; }
 .ability-subsume-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: rgba(127, 209, 59, 0.08); border: 1px solid #2f4a22; }
 .ability-subsume-note img { width: 26px; height: 26px; object-fit: contain; flex: none; }
@@ -791,13 +791,13 @@ mark.glossary-hl {
 .riven-flow-d { font-size: 11.5px; color: #b8b8c0; line-height: 1.3; }
 @media (max-width: 560px) { .riven-flow { grid-template-columns: 1fr; } }
 
-/* Rivens — disposition dots */
+/* Rivens: disposition dots */
 .riven-disp { display: flex; flex-direction: column; gap: 3px; margin: 2px 0 10px; }
 .riven-disp-row { display: flex; gap: 11px; align-items: baseline; font-size: 12.5px; }
 .riven-disp-dots { font-family: monospace; letter-spacing: 2px; color: #b888ff; font-size: 13px; flex: none; }
 .riven-disp-t { color: #b8b8c0; }
 
-/* Rivens — unveiling challenges (expandable + chips) */
+/* Rivens: unveiling challenges (expandable + chips) */
 .riven-chal { margin: 2px 0 6px; }
 .riven-chal > summary { cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 600; color: #b888ff; }
 .riven-chal > summary::-webkit-details-marker { display: none; }
@@ -809,7 +809,7 @@ mark.glossary-hl {
 @media (max-width: 680px) { .riven-chal-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .riven-chal-grid { grid-template-columns: 1fr; } }
 
-/* Rivens — challenge modal */
+/* Rivens: challenge modal */
 .riven-chal-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .riven-chal-modal.hidden { display: none; }
 .riven-chal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.72); }
@@ -828,7 +828,7 @@ mark.glossary-hl {
 .riven-place { font: inherit; font-size: 12.5px; color: #7fb8d4; background: rgba(127,184,212,0.1); border: 1px solid rgba(127,184,212,0.3); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 .riven-place:hover { background: rgba(127,184,212,0.2); }
 
-/* Modding — annotated UI figure + color legend */
+/* Modding: annotated UI figure + color legend */
 .mod-ui-fig { margin: 4px 0 10px; }
 .mod-ui-fig img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #26262c; cursor: zoom-in; }
 .mod-ui-fig figcaption { margin-top: 5px; font-size: 11px; color: #8a8a92; text-align: center; }
@@ -837,7 +837,7 @@ mark.glossary-hl {
 .mod-legend-item b { color: #e8e8ee; font-weight: 600; }
 .mod-legend-dot { width: 11px; height: 11px; border-radius: 3px; margin-top: 4px; flex: none; box-shadow: 0 0 6px currentColor; }
 
-/* Modding — polarity demo (3 states of the same mod) */
+/* Modding: polarity demo (3 states of the same mod) */
 .mod-pol-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 10px; }
 .mod-pol-fig { margin: 0; }
 .mod-pol-fig img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #26262c; cursor: zoom-in; }
@@ -846,7 +846,7 @@ mark.glossary-hl {
 .mod-pol-fig figcaption.is-miss { color: #e0857c; }
 @media (max-width: 560px) { .mod-pol-demo { grid-template-columns: 1fr; } }
 
-/* Status Effects — elemental combination order */
+/* Status Effects: elemental combination order */
 .el-ord-demo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 12px; }
 .el-ord-fig { margin: 0; }
 .el-ord-fig img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #26262c; cursor: zoom-in; }
@@ -887,7 +887,7 @@ mark.glossary-hl {
 .syn-rel--opp   .syn-rel-k { color: #c9b063; }
 .syn-rel--enemy .syn-rel-k { color: #e07b8a; }
 
-/* "Warframes com augments aqui" — lista expansível no card do sindicato */
+/* "Warframes com augments aqui": lista expansível no card do sindicato */
 .syn-aug { margin-top: 10px; border-top: 1px solid color-mix(in srgb, var(--c, #7fd13b) 22%, transparent); padding-top: 8px; }
 .syn-aug > summary {
   cursor: pointer;
@@ -913,7 +913,7 @@ mark.glossary-hl {
 /* callout full-width (ex.: teste de Mastery) */
 .sc-jstep-full { margin-bottom: 4px; }
 
-/* MR — cards de "como você ganha" */
+/* MR: cards de "como você ganha" */
 .mr-earn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .mr-earn-card {
   display: flex;
@@ -1031,7 +1031,7 @@ mark.glossary-hl {
 
 .glossary-figure img { cursor: zoom-in; }
 
-/* ------- Quest section (inside Glossary — Progressão) ------- */
+/* ------- Quest section (inside Glossary: Progressão) ------- */
 
 .quest-arcs {
   display: flex;
@@ -1153,7 +1153,7 @@ mark.glossary-hl {
 
 .quest-modal-banner {
   width: 100%;
-  height: auto;          /* preenche a largura toda no aspecto natural — sem corte */
+  height: auto;          /* preenche a largura toda no aspecto natural, sem corte */
   max-height: 460px;
   object-fit: contain;   /* fallback p/ imagens muito altas (retrato) */
   display: block;
@@ -1305,7 +1305,7 @@ mark.glossary-hl {
   margin: 0;
 }
 /* célula de "desbloqueio" (recompensa genérica sem item/ícone, ex.: Access to Deepmines) */
-/* empilha o ✦ em cima e o nome embaixo, centralizados — nome longo não cobre o diamante */
+/* empilha o ✦ em cima e o nome embaixo, centralizados: nome longo não cobre o diamante */
 .quest-reward-cell.quest-reward-unlock {
   background-color: rgba(127, 209, 59, 0.05);
   border-style: dashed;
@@ -1516,6 +1516,187 @@ mark.glossary-hl {
 
 .status-pill.dimmed:not(.active):hover::before { opacity: 0.3; }
 
+/* Combination diagrams: elemental triangle + physical/Tau "Y".
+   SVG line layer underneath, <button> nodes on top, positioned in % inside an
+   aspect-ratio box (set from JS). Same neon recipe as .status-pill. */
+
+.status-diagrams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.status-diagram-panel {
+  background: #111;
+  border: 1px solid #1f1f1f;
+  border-radius: 6px;
+  padding: 26px 20px 30px;
+}
+
+.status-diagram-box {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  aspect-ratio: 100 / 96;
+  container-type: inline-size;
+}
+
+.status-diagram-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.status-line { transition: opacity 0.2s ease; }
+.status-line line { fill: none; stroke-linecap: round; }
+.status-line-glow { stroke-width: 2.8px; opacity: 0.5; transition: opacity 0.2s ease, stroke-width 0.2s ease; }
+.status-line-core { stroke-width: 1.1px; opacity: 0.95; transition: stroke-width 0.2s ease; }
+.status-line.lit .status-line-glow { opacity: 1; stroke-width: 3.8px; }
+.status-line.lit .status-line-core { stroke-width: 1.4px; }
+.status-line.dimmed { opacity: 0.14; }
+
+.status-node {
+  --neon-color: #888;
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  font-family: 'Fredoka', 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease;
+}
+
+.status-node--combo { width: 9.5%; }
+
+/* Halo behind the ring (the pill's ::before glow, kept outside the dark disc) */
+.status-node::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--neon-color);
+  filter: blur(8px);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+  transition: inset 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.status-node-ring {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--neon-color);
+  background: radial-gradient(circle at 50% 40%, #171717 0%, #060606 72%);
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--neon-color) 40%, transparent);
+  transition: border-width 0.2s ease, box-shadow 0.2s ease;
+}
+
+.status-node-icon {
+  width: 52%;
+  height: 52%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 2px var(--neon-color)) drop-shadow(0 0 5px color-mix(in srgb, var(--neon-color) 55%, transparent));
+}
+
+.status-node--combo .status-node-icon { width: 56%; height: 56%; }
+
+.status-node-label {
+  position: absolute;
+  z-index: 2;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 14px;
+  font-size: clamp(10px, 3.2cqw, 15px);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: 0.6px var(--neon-color);
+  text-shadow:
+    0 0 4px var(--neon-color),
+    0 0 8px color-mix(in srgb, var(--neon-color) 65%, transparent);
+  transition: text-shadow 0.2s ease;
+}
+
+.status-node--combo .status-node-label {
+  font-size: 12px;
+  font-size: clamp(9px, 2.6cqw, 12px);
+  letter-spacing: 0.8px;
+}
+
+.status-node-label--t { bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.status-node-label--b { top: calc(100% + 7px); left: 50%; transform: translateX(-50%); }
+.status-node-label--l { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.status-node-label--r { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+
+.status-node:hover { transform: translate(-50%, -50%) scale(1.06); }
+.status-node:hover::before { opacity: 0.6; filter: blur(10px); }
+
+.status-node:focus-visible { outline: none; }
+.status-node:focus-visible .status-node-ring { outline: 2px solid #fff; outline-offset: 3px; }
+
+.status-node.active .status-node-ring {
+  border-width: 3px;
+  box-shadow:
+    inset 0 0 12px color-mix(in srgb, var(--neon-color) 60%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--neon-color) 50%, transparent);
+}
+
+.status-node.active::before {
+  inset: -7px;
+  filter: blur(14px);
+  opacity: 0.9;
+}
+
+.status-node.active .status-node-label {
+  text-shadow:
+    0 0 4px var(--neon-color),
+    0 0 12px var(--neon-color),
+    0 0 24px color-mix(in srgb, var(--neon-color) 80%, transparent);
+}
+
+/* Parents of the selected combination, or combinations of the selected base */
+.status-node.lit::before { opacity: 0.65; filter: blur(10px); }
+
+/* Dim like .status-pill.dimmed, but keep the dark disc opaque so lit lines
+   don't show through a dimmed node. */
+.status-node.dimmed { filter: saturate(0.4); }
+.status-node.dimmed::before { opacity: 0; }
+
+.status-node.dimmed .status-node-ring {
+  border-color: color-mix(in srgb, var(--neon-color) 28%, #111);
+  box-shadow: none;
+}
+
+.status-node.dimmed .status-node-icon,
+.status-node.dimmed .status-node-label {
+  opacity: 0.22;
+  transition: opacity 0.2s ease;
+}
+
+.status-node.dimmed:hover { filter: saturate(0.9); }
+.status-node.dimmed:hover::before { opacity: 0.3; }
+.status-node.dimmed:hover .status-node-ring { border-color: color-mix(in srgb, var(--neon-color) 60%, #111); }
+.status-node.dimmed:hover .status-node-icon,
+.status-node.dimmed:hover .status-node-label { opacity: 0.6; }
+
+.status-diagrams + .status-bar-hint { margin-top: 10px; }
+
 /* Status info block (mirrors archetype-info) */
 
 .status-info {
@@ -1588,7 +1769,7 @@ mark.glossary-hl {
   color: #f0c97a;
   text-shadow: 0 0 6px rgba(240, 201, 122, 0.5);
 }
-/* Effects whose neon color is too pale for inline highlights — opt into neon white.
+/* Effects whose neon color is too pale for inline highlights: opt into neon white.
    Add more slugs here if needed (e.g. tau, true). */
 .status-info[data-slug="magnetic"] .hl {
   color: #fff;
@@ -1715,7 +1896,7 @@ mark.glossary-hl {
 .shard-el { font-weight: 600; white-space: nowrap; }
 .shard-el-ic { width: 13px; height: 13px; object-fit: contain; vertical-align: -2px; margin-right: 1px; }
 
-/* ===== Glossário — componentes genéricos (Economia / Inimigos) ===== */
+/* ===== Glossário: componentes genéricos (Economia / Inimigos) ===== */
 .gloss-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
 .gloss-chip { display: flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #2a2a31; border-radius: 8px; background: #16161a; }
 .gloss-chip-ic { width: 26px; height: 26px; object-fit: contain; flex: none; }

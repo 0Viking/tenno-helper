@@ -19,9 +19,10 @@ function renderNightwaveSection() {
   const tips = NW_TIPS.map(t => `<li>${esc(L(t))}</li>`).join('');
 
   const T = {
-    acts:  { en: 'Acts — earn Standing', 'pt-BR': 'Atos — ganhe Reputação' },
-    actsS: { en: 'Weekly and Elite acts refresh every week.', 'pt-BR': 'Atos Semanais e Elite renovam toda semana (sábado, 21h horário de Brasília).' },
-    callout: { en: 'No need to stress about missing Weekly or Elite acts — as long as you keep completing your active acts, the missed ones keep coming back as “Recovered” acts, until you’ve done them all.', 'pt-BR': 'Não precisa se preocupar em perder Atos Semanais ou Elite — enquanto você for completando os atos ativos, os que faltam continuam voltando como atos “Recovered”, até você fazer todos.' },
+    acts:  { en: 'Acts: earn Standing', 'pt-BR': 'Atos: ganhe Reputação' },
+    // wiki: https://wiki.warframe.com/w/Update_43:_Jade_Shadows:_Constellations (43.5 Nightwave changes)
+    actsS: { en: 'Weekly and Elite acts refresh every week. Since Update 43.5, weekly acts no longer repeat within a season (the permanent ones aside), and some acts unlock only after a quest or junction.', 'pt-BR': 'Atos Semanais e Elite renovam toda semana (sábado, 21h horário de Brasília). Desde o Update 43.5, os atos semanais não se repetem na mesma temporada (fora os permanentes), e alguns atos só liberam depois de uma jornada ou junção.' },
+    callout: { en: 'No need to stress about missing Weekly or Elite acts: as long as you keep completing your active acts, the missed ones keep coming back as “Recovered” acts until you’ve done them all, and recovering now favors acts you have unlocked.', 'pt-BR': 'Não precisa se preocupar em perder Atos Semanais ou Elite: enquanto você for completando os atos ativos, os que faltam continuam voltando como atos “Recovered” até você fazer todos, e a recuperação agora prioriza atos que você já desbloqueou.' },
     track: { en: 'The reward track', 'pt-BR': 'A trilha de recompensas' },
     tips:  { en: 'Good to know', 'pt-BR': 'Bom saber' },
   };
@@ -70,8 +71,8 @@ const SORTIE_REWARDS = [
 ];
 
 const SORTIE_TIPS = [
-  { en: 'One reward per day — finish all three missions, in order.', 'pt-BR': 'Uma recompensa por dia — complete as três missões, em ordem.' },
+  { en: 'One reward per day. Finish all three missions, in order.', 'pt-BR': 'Uma recompensa por dia. Complete as três missões, em ordem.' },
   { en: 'Match your loadout to the modifier (e.g. the weapon restriction) and bring a strong rank-30 frame.', 'pt-BR': 'Adapte o loadout ao modificador (ex.: a restrição de arma) e leve um Warframe forte no rank 30.' },
-  { en: 'Riven mods drop veiled — unveil them with a challenge. Anasa Sculptures convert to a big chunk of Endo.', 'pt-BR': 'Rivens caem ocultos — revele com um desafio. Anasa Sculptures convertem num bom tanto de Endo.' },
+  { en: 'Riven mods drop veiled. Unveil them with a challenge. Anasa Sculptures convert to a big chunk of Endo.', 'pt-BR': 'Rivens caem ocultos. Revele com um desafio. Anasa Sculptures convertem num bom tanto de Endo.' },
 ];
 

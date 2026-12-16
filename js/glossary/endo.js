@@ -1,6 +1,6 @@
-// Glossário — Endo. Recurso pra upar mods. Dados da wiki (Endo + Ayatan_Sculpture/Treasures).
+// Glossário: Endo. Recurso pra upar mods. Dados da wiki (Endo + Ayatan_Sculpture/Treasures).
 const ENDO_SOURCES = [
-  { t: { en: 'Ayatan Sculptures & Stars', 'pt-BR': 'Esculturas & Estrelas Ayatan' }, d: { en: 'the biggest source — socket Stars into Sculptures, then cash them in', 'pt-BR': 'a maior fonte — encaixe Estrelas nas Esculturas e troque por Endo' } },
+  { t: { en: 'Ayatan Sculptures & Stars', 'pt-BR': 'Esculturas & Estrelas Ayatan' }, d: { en: 'the biggest source: socket Stars into Sculptures, then cash them in', 'pt-BR': 'a maior fonte: encaixe Estrelas nas Esculturas e troque por Endo' } },
   { t: { en: 'Endo drops', 'pt-BR': 'Drops de Endo' }, d: { en: 'enemies and caches drop Endo orbs (15 / 50 / 80)', 'pt-BR': 'inimigos e caches dropam orbes de Endo (15 / 50 / 80)' } },
   { t: { en: '<span class="gloss-link" onclick="goToGlossarySection(\'arbitrations\')">Arbitrations</span> & <span class="gloss-link" onclick="goToGlossarySection(\'sorties\')">Sorties</span>', 'pt-BR': '<span class="gloss-link" onclick="goToGlossarySection(\'arbitrations\')">Arbitragens</span> & <span class="gloss-link" onclick="goToGlossarySection(\'sorties\')">Sorties</span>' }, d: { en: 'strong mid/late-game Endo rewards', 'pt-BR': 'boas recompensas de Endo no mid/late-game' } },
   { t: { en: 'Dissolving duplicate mods', 'pt-BR': 'Dissolver mods duplicados' }, d: { en: 'turn unwanted mods into Endo (one-way!)', 'pt-BR': 'transforma mods que não quer em Endo (sem volta!)' } },
@@ -38,17 +38,17 @@ function renderEndoSection() {
     intro: { en: 'Endo is the resource that upgrades (ranks up) your mods, making them stronger. Each rank also costs Credits. Endo can’t be traded or sold.', 'pt-BR': 'Endo é o recurso que melhora (upa) seus mods, deixando-os mais fortes. Cada rank também custa Créditos. Endo não pode ser trocado nem vendido.' },
     get: { en: 'How to get it', 'pt-BR': 'Como conseguir' },
     ayatan: { en: 'Ayatan Sculptures', 'pt-BR': 'Esculturas Ayatan' },
-    ayatanText: { en: 'Ornate Orokin artifacts with empty sockets. Slot Ayatan Stars into them, then give the filled sculpture to Maroo for Endo — or keep it as an animated Orbiter decoration. Stars don’t come out once socketed, and Vacuum won’t grab Stars or Sculptures (pick them up by hand).', 'pt-BR': 'Artefatos Orokin com encaixes vazios. Coloque Estrelas Ayatan neles e dê a escultura cheia pra Maroo por Endo — ou guarde como decoração animada do Orbiter. Estrelas não saem depois de encaixadas, e o Vacuum não pega Estrelas nem Esculturas (pegue na mão).' },
+    ayatanText: { en: 'Ornate Orokin artifacts with empty sockets. Slot Ayatan Stars into them, then give the filled sculpture to Maroo for Endo, or keep it as an animated Orbiter decoration. Stars don’t come out once socketed, and Vacuum won’t grab Stars or Sculptures (pick them up by hand).', 'pt-BR': 'Artefatos Orokin com encaixes vazios. Coloque Estrelas Ayatan neles e dê a escultura cheia pra Maroo por Endo, ou guarde como decoração animada do Orbiter. Estrelas não saem depois de encaixadas, e o Vacuum não pega Estrelas nem Esculturas (pegue na mão).' },
     howSocket: { en: 'How to socket Stars', 'pt-BR': 'Como encaixar as Estrelas' },
     socketPath: { en: 'Orbiter → Mods segment → Ayatan Sculptures → pick a sculpture → click its empty sockets to insert your Stars.', 'pt-BR': 'Orbiter → segmento de Mods → Esculturas Ayatan → escolha uma escultura → clique nos encaixes vazios pra inserir suas Estrelas.' },
     stars: { en: 'Star values', 'pt-BR': 'Valor das Estrelas' },
     cyan: { en: 'Cyan Star', 'pt-BR': 'Estrela Ciano' },
     amber: { en: 'Amber Star', 'pt-BR': 'Estrela Âmbar' },
     panel: { en: 'Every sculpture (base → fully socketed)', 'pt-BR': 'Todas as esculturas (base → toda encaixada)' },
-    formula: { en: 'A filled sculpture is worth (base + 50 per Cyan + 100 per Amber) × a per-sculpture multiplier (×1.5 to ×4) — so filling one is worth far more than the loose Stars.', 'pt-BR': 'Uma escultura cheia vale (base + 50 por Ciano + 100 por Âmbar) × um multiplicador da escultura (×1,5 a ×4) — então enchê-la vale muito mais que as Estrelas soltas.' },
+    formula: { en: 'A filled sculpture is worth (base + 50 per Cyan + 100 per Amber) × a per-sculpture multiplier (×1.5 to ×4), so filling one is worth far more than the loose Stars.', 'pt-BR': 'Uma escultura cheia vale (base + 50 por Ciano + 100 por Âmbar) × um multiplicador da escultura (×1,5 a ×4), então enchê-la vale muito mais que as Estrelas soltas.' },
     tips: { en: 'New-player tips', 'pt-BR': 'Dicas pra quem começa' },
-    tip1: { en: '<b>ALWAYS socket spare Stars</b> before turning a sculpture in — a full one is worth far more.', 'pt-BR': '<b>SEMPRE encaixe as Estrelas extras</b> antes de entregar a escultura — cheia vale muito mais.' },
-    tip2: { en: 'Don’t dissolve mods you might still want — it’s one-way.', 'pt-BR': 'Não dissolva mods que ainda pode querer — não tem volta.' },
+    tip1: { en: '<b>ALWAYS socket spare Stars</b> before turning a sculpture in: a full one is worth far more.', 'pt-BR': '<b>SEMPRE encaixe as Estrelas extras</b> antes de entregar a escultura: cheia vale muito mais.' },
+    tip2: { en: 'Don’t dissolve mods you might still want. It’s one-way.', 'pt-BR': 'Não dissolva mods que ainda pode querer. Não tem volta.' },
     tip3: { en: 'Arbitrations are a great Endo source once you unlock them.', 'pt-BR': 'Arbitragens são uma ótima fonte de Endo depois de desbloqueá-las.' },
   };
 

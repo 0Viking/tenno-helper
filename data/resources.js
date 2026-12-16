@@ -15,8 +15,8 @@ const RESOURCES = {
       'pt-BR': 'Muitas armas Grineer e warframes iniciais (Rhino, Frost, Excalibur).',
     },
     recommendedFarm: { planet: 'mars', node: 'kadesh',
-      noteEn: 'Long Survival runs — Salvage drops from every kill.',
-      notePt: 'Runs longas de Sobrevivência — Sucata cai de cada kill.' },
+      noteEn: 'Long Survival runs: Salvage drops from every kill.',
+      notePt: 'Runs longas de Sobrevivência: Sucata cai de cada kill.' },
   },
   polymer_bundle: {
     name: { en: 'Polymer Bundle', 'pt-BR': 'Conjunto de Polímero' },
@@ -45,8 +45,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['uncommon-drops'],
     image: 'https://wiki.warframe.com/images/Circuits.png',
     description: {
-      en: 'Uncommon crafting material. Drops on Venus, Ceres, and the Kuva Fortress. Ceres has a higher drop chance — Gabii (Dark Sector Survival) is the meta farm.',
-      'pt-BR': 'Material de craft incomum. Cai em Vênus, Ceres e na Fortaleza Kuva. Ceres tem maior chance de drop — Gabii (Sobrevivência Dark Sector) é o farm meta.',
+      en: 'Uncommon crafting material. Drops on Venus, Ceres, and the Kuva Fortress. Ceres has a higher drop chance: Gabii (Dark Sector Survival) is the meta farm.',
+      'pt-BR': 'Material de craft incomum. Cai em Vênus, Ceres e na Fortaleza Kuva. Ceres tem maior chance de drop: Gabii (Sobrevivência Dark Sector) é o farm meta.',
     },
     usedFor: {
       en: 'Sentinel parts, Corpus weapons, and many warframes.',
@@ -68,8 +68,8 @@ const RESOURCES = {
       'pt-BR': 'Material de craft comum. Cai em Vênus, Phobos, Ceres, Júpiter, Plutão e Sedna. Gabii (Ceres, Sobrevivência Dark Sector) dá ~1k a cada 15 min com Resource Booster.',
     },
     usedFor: {
-      en: 'Tons of weapons and warframes — one of the most reused materials.',
-      'pt-BR': 'Muitas armas e warframes — um dos materiais mais reutilizados.',
+      en: 'Tons of weapons and warframes. One of the most reused materials.',
+      'pt-BR': 'Muitas armas e warframes. Um dos materiais mais reutilizados.',
     },
     recommendedFarm: { planet: 'phobos', node: 'gulliver',
       noteEn: 'On Phobos, Gulliver Survival drops Alloy Plate alongside Rubedo. Gabii on Ceres is the global meta.',
@@ -91,8 +91,8 @@ const RESOURCES = {
       'pt-BR': 'Muitas armas de crit e warframes (Mag, Volt, Excalibur Prime).',
     },
     recommendedFarm: { planet: 'phobos', node: 'gulliver',
-      noteEn: 'Survival — sustained Rubedo drops. Zeugma (Dark Sector) is the meta on Phobos.',
-      notePt: 'Sobrevivência — drops sustentados de Rubedo. Zeugma (Dark Sector) é o meta em Phobos.' },
+      noteEn: 'Survival: sustained Rubedo drops. Zeugma (Dark Sector) is the meta on Phobos.',
+      notePt: 'Sobrevivência: drops sustentados de Rubedo. Zeugma (Dark Sector) é o meta em Phobos.' },
   },
   plastids: {
     name: { en: 'Plastids', 'pt-BR': 'Plastídeos' },
@@ -102,8 +102,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['uncommon-drops'],
     image: 'https://wiki.warframe.com/images/Plastids.png',
     description: {
-      en: 'Uncommon crafting material. Drops on Phobos, Saturn, Uranus, Pluto, and Eris — Saturn and Uranus have the highest rates. Ophelia (Uranus, Survival) is the meta farm.',
-      'pt-BR': 'Material de craft incomum. Cai em Phobos, Saturno, Urano, Plutão e Eris — Saturno e Urano têm as maiores taxas. Ophelia (Urano, Sobrevivência) é o farm meta.',
+      en: 'Uncommon crafting material. Drops on Phobos, Saturn, Uranus, Pluto, and Eris Mortem. Saturn and Uranus have the highest rates. Ophelia (Uranus, Survival) is the meta farm.',
+      'pt-BR': 'Material de craft incomum. Cai em Phobos, Saturno, Urano, Plutão e Eris Mortem. Saturno e Urano têm as maiores taxas. Ophelia (Urano, Sobrevivência) é o farm meta.',
     },
     usedFor: {
       en: 'Several weapons and warframes (Saryn, Nidus, Inaros). One of the hardest non-rare resources to farm.',
@@ -121,8 +121,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['rare-drops'],
     image: 'https://wiki.warframe.com/images/Morphics.png',
     description: {
-      en: 'Rare reactive metallic compound. Drops on Mercury, Mars, Phobos, Europa, and Pluto — Mars has the highest drop rate. Hellas (Mars, Exterminate) is the meta farm.',
-      'pt-BR': 'Composto metálico reativo raro. Cai em Mercúrio, Marte, Phobos, Europa e Plutão — Marte tem a maior taxa de drop. Hellas (Marte, Extermínio) é o farm meta.',
+      en: 'Rare reactive metallic compound. Drops on Mercury, Mars, Phobos, Europa, and Pluto. Mars has the highest drop rate. Hellas (Mars, Exterminate) is the meta farm.',
+      'pt-BR': 'Composto metálico reativo raro. Cai em Mercúrio, Marte, Phobos, Europa e Plutão. Marte tem a maior taxa de drop. Hellas (Marte, Extermínio) é o farm meta.',
     },
     usedFor: {
       en: 'Many warframe chassis (Rhino, Mag, Volt) and Forma blueprints.',
@@ -140,8 +140,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['rare-drops'],
     image: 'https://wiki.warframe.com/images/Gallium.png',
     description: {
-      en: 'Rare crafting material — long-term bottleneck for many builds. Drops on Mars and Uranus. Tyl Regor (Titania, Uranus) is a guaranteed boss-drop target.',
-      'pt-BR': 'Material de craft raro — gargalo de longo prazo de muitas builds. Cai em Marte e Urano. Tyl Regor (Titania, Urano) é alvo garantido de boss-drop.',
+      en: 'Rare crafting material, long-term bottleneck for many builds. Drops on Mars and Uranus. Tyl Regor (Titania, Uranus) is a guaranteed boss-drop target.',
+      'pt-BR': 'Material de craft raro, gargalo de longo prazo de muitas builds. Cai em Marte e Urano. Tyl Regor (Titania, Urano) é alvo garantido de boss-drop.',
     },
     usedFor: {
       en: 'Frost, Volt, and many high-tier weapons (Soma, Boltor, Galatine).',
@@ -159,16 +159,16 @@ const RESOURCES = {
     location: 'star-chart', sources: ['rare-drops'],
     image: 'https://wiki.warframe.com/images/ArgonCrystal.png',
     description: {
-      en: 'Void-exclusive radioactive crystal. Drops only inside the Void from Argon Pegmatite deposits, Corrupted Vor (50%), and Isolation Vaults. Decays every 24h at GMT 00:00 — collected crystals halve daily.',
-      'pt-BR': 'Cristal radioativo exclusivo do Void. Cai apenas dentro do Void de depósitos de Pegmatita de Argônio, Corrupted Vor (50%) e Cofres de Isolamento. Decai a cada 24h às 00:00 GMT — cristais coletados diminuem pela metade diariamente.',
+      en: 'Void-exclusive radioactive crystal. Drops only inside the Void from Argon Pegmatite deposits, Corrupted Vor (50%), and Isolation Vaults. Decays every 24h at GMT 00:00. Collected crystals halve daily.',
+      'pt-BR': 'Cristal radioativo exclusivo do Void. Cai apenas dentro do Void de depósitos de Pegmatita de Argônio, Corrupted Vor (50%) e Cofres de Isolamento. Decai a cada 24h às 00:00 GMT. Cristais coletados diminuem pela metade diariamente.',
     },
     usedFor: {
       en: 'Endgame weapons and warframes (Tigris Prime, Vauban Prime, Equinox Prime), arcanes, and Forma blueprints. Plan farms close to when you actually need them.',
       'pt-BR': 'Armas e warframes endgame (Tigris Prime, Vauban Prime, Equinox Prime), arcanes e diagramas de Forma. Planeje farms perto de quando você de fato precisar.',
     },
     recommendedFarm: { planet: 'void', node: 'hepit',
-      noteEn: 'Hepit (Capture) is the fastest farm — quick runs, low level, ~2 Argon deposits per map yielding 1–2 crystals each.',
-      notePt: 'Hepit (Captura) é o farm mais rápido — runs curtas, nível baixo, ~2 depósitos de Argônio por mapa dando 1–2 cristais cada.' },
+      noteEn: 'Hepit (Capture) is the fastest farm: quick runs, low level, ~2 Argon deposits per map yielding 1–2 crystals each.',
+      notePt: 'Hepit (Captura) é o farm mais rápido: runs curtas, nível baixo, ~2 depósitos de Argônio por mapa dando 1–2 cristais cada.' },
   },
   ferrite: {
     name: { en: 'Ferrite', 'pt-BR': 'Ferrita' },
@@ -182,8 +182,8 @@ const RESOURCES = {
       'pt-BR': 'Material de craft básico. Cai em Terra, Phobos, Saturno, Plutão, Void e Deimos. Um dos materiais mais comuns do mapa.',
     },
     usedFor: {
-      en: 'Tons of weapons and warframes — almost every early blueprint needs Ferrite.',
-      'pt-BR': 'Muitas armas e warframes — quase todo diagrama inicial pede Ferrita.',
+      en: 'Tons of weapons and warframes: almost every early blueprint needs Ferrite.',
+      'pt-BR': 'Muitas armas e warframes: quase todo diagrama inicial pede Ferrita.',
     },
     recommendedFarm: { planet: 'earth', node: 'cervantes',
       noteEn: 'Capture missions stack Ferrite fast; Cervantes is the classic farm.',
@@ -216,8 +216,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['common-drops'],
     image: 'https://wiki.warframe.com/images/NanoSpores.png',
     description: {
-      en: 'Common Infested-aligned material. Drops on Saturn, Eris, Deimos, Neptune, and Ceres. Comes in huge stacks.',
-      'pt-BR': 'Material Infestado comum. Cai em Saturno, Eris, Deimos, Netuno e Ceres. Cai em pilhas enormes.',
+      en: 'Common Infested-aligned material. Drops on Saturn, Eris Mortem, Deimos, Neptune, and Ceres. Comes in huge stacks.',
+      'pt-BR': 'Material Infestado comum. Cai em Saturno, Eris Mortem, Deimos, Netuno e Ceres. Cai em pilhas enormes.',
     },
     usedFor: {
       en: 'Many Infested-aligned weapons and warframes (Saryn, Nidus, Atlas).',
@@ -243,8 +243,8 @@ const RESOURCES = {
       'pt-BR': 'Rhino, Trinity, Mag, Nyx, Forma e muitas armas.',
     },
     recommendedFarm: { planet: 'saturn', node: 'helene',
-      noteEn: 'Helene (Defense) is the meta farm — 5 waves = 1 OC reward roll.',
-      notePt: 'Helene (Defesa) é o farm meta — 5 waves = 1 chance de OC na recompensa.' },
+      noteEn: 'Helene (Defense) is the meta farm: 5 waves = 1 OC reward roll.',
+      notePt: 'Helene (Defesa) é o farm meta: 5 waves = 1 chance de OC na recompensa.' },
   },
   neural_sensors: {
     name: { en: 'Neural Sensors', 'pt-BR': 'Sensores Neurais' },
@@ -273,8 +273,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['uncommon-drops'],
     image: 'https://wiki.warframe.com/images/Cryotic.png',
     description: {
-      en: 'Excavation-only resource. Each successful Excavator extracts 100 Cryotic. Not a passive drop — must run Excavation missions specifically.',
-      'pt-BR': 'Recurso exclusivo de Escavação. Cada Escavador completo extrai 100 Crióticos. Não cai passivamente — tem que rodar missões de Escavação.',
+      en: 'Excavation-only resource. Each successful Excavator extracts 100 Cryotic. Not a passive drop: must run Excavation missions specifically.',
+      'pt-BR': 'Recurso exclusivo de Escavação. Cada Escavador completo extrai 100 Crióticos. Não cai passivamente: tem que rodar missões de Escavação.',
     },
     usedFor: {
       en: 'Frost Prime, Ash, Hydroid, Atlas, and Cryotic-themed weapons.',
@@ -330,8 +330,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['rare-drops'],
     image: 'https://wiki.warframe.com/images/Neurodes.png',
     description: {
-      en: 'Rare bio-organic component. Drops on Earth, Lua, Eris, and Deimos. Iconic early-game bottleneck.',
-      'pt-BR': 'Componente bio-orgânico raro. Cai em Terra, Lua, Eris e Deimos. Gargalo icônico do early game.',
+      en: 'Rare bio-organic component. Drops on Earth, Lua, Eris Mortem, and Deimos. Iconic early-game bottleneck.',
+      'pt-BR': 'Componente bio-orgânico raro. Cai em Terra, Lua, Eris Mortem e Deimos. Gargalo icônico do early game.',
     },
     usedFor: {
       en: 'Mag, Loki, Nyx, sentinels, and many weapons. Pretty much every early build needs them.',
@@ -348,8 +348,8 @@ const RESOURCES = {
     location: 'star-chart', sources: ['research'],
     image: 'https://wiki.warframe.com/images/MutagenSample.png',
     description: {
-      en: 'Uncommon Infested material. Drops on Eris and from Deimos Infested. Core to many Infested-themed crafts.',
-      'pt-BR': 'Material Infestado incomum. Cai em Eris e de Infestados em Deimos. Essencial pra muitos crafts Infestados.',
+      en: 'Uncommon Infested material. Drops on Eris Mortem and from Deimos Infested. Core to many Infested-themed crafts.',
+      'pt-BR': 'Material Infestado incomum. Cai em Eris Mortem e de Infestados em Deimos. Essencial pra muitos crafts Infestados.',
     },
     usedFor: {
       en: 'Nidus, Saryn, Atlas, Hema (lots!), and Infested-themed weapons.',
@@ -367,8 +367,9 @@ const RESOURCES = {
     image: 'https://wiki.warframe.com/images/Kuva.png',
     spoilerLocked: true,
     description: {
-      en: 'Red Sentient-corrupted Orokin liquid. Drops from Kuva Siphons and Kuva Floods on Kuva-marked planets, plus various Kuva Fortress missions.',
-      'pt-BR': 'Líquido Orokin vermelho corrompido pelos Sentientes. Cai de Kuva Siphons e Kuva Floods em planetas marcados, além de missões na Fortaleza Kuva.',
+      // wiki: https://wiki.warframe.com/w/Kuva (Siphon/Flood amounts after U45, Icebind, Entropic Kuva exchange)
+      en: 'Red Sentient-corrupted Orokin liquid. Kuva Siphons give 1,100-1,400 and Kuva Floods 2,000-2,800 per mission (about double since Update 45). Also from Kuva Fortress missions, The Icebind chests and Cephalon Melica (10,500 Kuva for 150 Entropic Kuva, 4 times a week).',
+      'pt-BR': 'Líquido Orokin vermelho corrompido pelos Sentientes. Kuva Siphons dão 1.100-1.400 e Kuva Floods 2.000-2.800 por missão (cerca do dobro desde o Update 45). Também vem de missões na Fortaleza Kuva, dos baús de The Icebind e da Cephalon Melica (10.500 Kuva por 150 Entropic Kuva, 4 vezes por semana).',
     },
     usedFor: {
       en: 'Riven reroll currency, Kuva Lich creation/customization, weapon variant rolls.',
@@ -409,8 +410,8 @@ const RESOURCES = {
       'pt-BR': 'Moeda do sindicato Cavia, dos Laboratórios de Albrecht. Três tiers: Shrill (500), Bellow (1k), Echo (2k) de reputação cada. Cai de inimigos do Murmúrio.',
     },
     usedFor: {
-      en: 'Cavia syndicate standing — unlocks Melee Arcanes and Cavia-themed items.',
-      'pt-BR': 'Reputação do sindicato Cavia — desbloqueia Arcanes de melee e itens do tema Cavia.',
+      en: 'Cavia syndicate standing: unlocks Melee Arcanes and Cavia-themed items.',
+      'pt-BR': 'Reputação do sindicato Cavia: desbloqueia Arcanes de melee e itens do tema Cavia.',
     },
     recommendedFarm: { planet: 'deimos', node: 'persto',
       noteEn: 'Persto (Survival) sustains heavy Voca drops over long runs.',
@@ -427,8 +428,8 @@ const RESOURCES = {
       'pt-BR': 'Recompensa comum de bounties do Zariman. A mais abundante dos 5 tiers de Voidplume (Down, Vane, Crest, Pinion, Quill). Usada como moeda do sindicato Holdfasts.',
     },
     usedFor: {
-      en: 'Cephalon Quell / Holdfasts standing — unlocks Zariman arcanes and weapons.',
-      'pt-BR': 'Reputação do Cephalon Quell / Holdfasts — desbloqueia arcanes e armas do Zariman.',
+      en: 'Cephalon Quell / Holdfasts standing: unlocks Zariman arcanes and weapons.',
+      'pt-BR': 'Reputação do Cephalon Quell / Holdfasts: desbloqueia arcanes e armas do Zariman.',
     },
     recommendedFarm: { planet: 'zariman', node: 'tuvul-commons',
       noteEn: 'Tuvul Commons (Void Cascade) consistently rewards Voidplume Down per rotation.',
@@ -440,7 +441,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'mission-drops'],
     image: 'https://wiki.warframe.com/images/VoidplumeVane.png',
     description: { en: '2nd-tier Zariman bounty reward. Less common than Down, used for mid-tier Holdfasts offerings.', 'pt-BR': 'Voidplume de 2º tier de bounties do Zariman. Menos comum que Down, usada pra ofertas de tier médio dos Holdfasts.' },
-    usedFor: { en: 'Holdfasts standing — Zariman arcanes and Incarnon adapter prerequisites.', 'pt-BR': 'Reputação dos Holdfasts — arcanes do Zariman e pré-requisitos de adaptadores Incarnon.' },
+    usedFor: { en: 'Holdfasts standing: Zariman arcanes and Incarnon adapter prerequisites.', 'pt-BR': 'Reputação dos Holdfasts: arcanes do Zariman e pré-requisitos de adaptadores Incarnon.' },
   },
   voidplume_crest: {
     name: { en: 'Voidplume Crest', 'pt-BR': 'Crista Voidplume' },
@@ -456,7 +457,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'mission-drops'],
     image: 'https://wiki.warframe.com/images/VoidplumePinion.png',
     description: { en: 'Guaranteed drop from Dormant Void Angels (one per Zariman mission tier 3+). Highly sought-after.', 'pt-BR': 'Drop garantido de Void Angels Dormentes (1 por missão Zariman tier 3+). Muito disputado.' },
-    usedFor: { en: 'Top Holdfasts unlocks — Phenmor/Felarx/Laetum Incarnon and Innodem.', 'pt-BR': 'Desbloqueios top dos Holdfasts — Incarnon Phenmor/Felarx/Laetum e Innodem.' },
+    usedFor: { en: 'Top Holdfasts unlocks: Phenmor/Felarx/Laetum Incarnon and Innodem.', 'pt-BR': 'Desbloqueios top dos Holdfasts: Incarnon Phenmor/Felarx/Laetum e Innodem.' },
     recommendedFarm: { planet: 'zariman', node: 'oro-works',
       noteEn: 'Tier 3+ Zariman bounties always include a Dormant Void Angel encounter.',
       notePt: 'Bounties tier 3+ do Zariman sempre incluem um encontro com Void Angel Dormente.' },
@@ -466,7 +467,7 @@ const RESOURCES = {
     rarity: 'rare', category: 'syndicate', spoilerLocked: true,
     location: 'star-chart', sources: ['special', 'mission-drops'],
     image: 'https://wiki.warframe.com/images/VoidplumeQuill.png',
-    description: { en: 'Top-tier Voidplume. Ultra rare — drops from Melica caches and Zariman tier 5 endings.', 'pt-BR': 'Voidplume de top tier. Ultra raro — cai de caches da Melica e finais de tier 5 do Zariman.' },
+    description: { en: 'Top-tier Voidplume. Ultra rare: drops from Melica caches and Zariman tier 5 endings.', 'pt-BR': 'Voidplume de top tier. Ultra raro: cai de caches da Melica e finais de tier 5 do Zariman.' },
     usedFor: { en: 'Endgame Holdfasts purchases (Innodem, top arcanes).', 'pt-BR': 'Compras endgame dos Holdfasts (Innodem, top arcanes).' },
   },
   detonite_ampule: {
@@ -475,7 +476,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['research'],
     image: 'https://wiki.warframe.com/images/DetoniteAmpule.png',
     description: { en: 'Grineer Clan Dojo research material. Drops from Grineer enemies and lockers; rewarded in Invasions.', 'pt-BR': 'Material de pesquisa Grineer do Dojo do Clã. Cai de inimigos Grineer e armários; vem como recompensa de Invasões.' },
-    usedFor: { en: 'Crafting Detonite Injectors — required for Tenno Lab research (Acrid, Miter, Twin Vipers Wraith, etc.).', 'pt-BR': 'Craft de Injetores de Detonita — necessário pra pesquisa no Tenno Lab (Acrid, Miter, Twin Vipers Wraith, etc.).' },
+    usedFor: { en: 'Crafting Detonite Injectors, required for Tenno Lab research (Acrid, Miter, Twin Vipers Wraith, etc.).', 'pt-BR': 'Craft de Injetores de Detonita, necessário pra pesquisa no Tenno Lab (Acrid, Miter, Twin Vipers Wraith, etc.).' },
     recommendedFarm: { planet: 'ceres', node: 'gabii',
       noteEn: 'Gabii (Dark Sector Survival) consistently drops Detonite Ampules.',
       notePt: 'Gabii (Sobrevivência Dark Sector) dropa Ampolas de Detonita constantemente.' },
@@ -494,7 +495,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['research'],
     image: 'https://wiki.warframe.com/images/FieldronSample.png',
     description: { en: 'Corpus Clan Dojo research material. Drops from Corpus enemies/lockers; rewarded in Invasions.', 'pt-BR': 'Material de pesquisa Corpus do Dojo do Clã. Cai de inimigos/armários Corpus; vem como recompensa de Invasões.' },
-    usedFor: { en: 'Crafting Fieldron — required for Energy Lab research (Penta, Supra, etc.).', 'pt-BR': 'Craft de Fieldron — necessário pra pesquisa no Energy Lab (Penta, Supra, etc.).' },
+    usedFor: { en: 'Crafting Fieldron, required for Energy Lab research (Penta, Supra, etc.).', 'pt-BR': 'Craft de Fieldron, necessário pra pesquisa no Energy Lab (Penta, Supra, etc.).' },
     recommendedFarm: { planet: 'jupiter', node: 'cameria',
       noteEn: 'Cameria (Dark Sector Survival) yields steady Fieldron Samples.',
       notePt: 'Cameria (Sobrevivência Dark Sector) dá Amostras de Fieldron constantemente.' },
@@ -569,7 +570,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'misc'],
     image: 'https://wiki.warframe.com/images/VitusEssence.png',
     description: { en: 'Arbitrations C-rotation reward currency. Drops every 4th rotation reward (typically every 20 min).', 'pt-BR': 'Moeda de recompensa da rotação C das Arbitragens. Cai a cada 4ª rotação (geralmente cada 20 min).' },
-    usedFor: { en: 'Arbiters of Hexis shop — Forma Umbra blueprint, Arcanes (Aegis, Avenger, Velocity), augments.', 'pt-BR': 'Loja dos Arbiters of Hexis — diagrama de Forma Umbra, Arcanes (Aegis, Avenger, Velocity), augmentos.' },
+    usedFor: { en: 'Arbiters of Hexis shop: Forma Umbra blueprint, Arcanes (Aegis, Avenger, Velocity), augments.', 'pt-BR': 'Loja dos Arbiters of Hexis: diagrama de Forma Umbra, Arcanes (Aegis, Avenger, Velocity), augmentos.' },
   },
   riven_sliver: {
     name: { en: 'Riven Sliver', 'pt-BR': 'Fragmento de Riven' },
@@ -584,11 +585,12 @@ const RESOURCES = {
     rarity: 'special', category: 'currency', spoilerLocked: true,
     location: 'star-chart', sources: ['special', 'misc'],
     image: 'https://wiki.warframe.com/images/SteelEssence.png',
-    description: { en: 'Steel Path premium currency. Drops from Acolytes (random spawn on Steel Path nodes) and from completing Steel Path Incursions.', 'pt-BR': 'Moeda premium do Percurso de Aço. Cai de Acólitos (spawn aleatório em nodos do Percurso de Aço) e ao completar Incursões.' },
-    usedFor: { en: 'Teshin\'s Steel Path shop — Umbra Forma, Riven Slivers, Kuva, arcanes, cosmetics.', 'pt-BR': 'Loja do Teshin no Percurso de Aço — Forma Umbra, Fragmentos de Riven, Kuva, arcanes, cosméticos.' },
+    // wiki: https://wiki.warframe.com/w/Fornax (Hokra Brothers, U45); 43.0.6 notes (Steel Path Railjack)
+    description: { en: 'Steel Path premium currency. Drops from Acolytes (random spawn on Steel Path nodes) and from completing Steel Path Incursions. Also from the Hokra Brothers in Steel Path Tau missions (2 each) and from Steel Path Railjack missions (2 per mission).', 'pt-BR': 'Moeda premium do Percurso de Aço. Cai de Acólitos (spawn aleatório em nodos do Percurso de Aço) e ao completar Incursões. Também vem dos Hokra Brothers em missões Tau no Percurso de Aço (2 cada) e de missões de Railjack no Percurso de Aço (2 por missão).' },
+    usedFor: { en: 'Teshin\'s Steel Path shop: Umbra Forma, Riven Slivers, Kuva, arcanes, cosmetics.', 'pt-BR': 'Loja do Teshin no Percurso de Aço: Forma Umbra, Fragmentos de Riven, Kuva, arcanes, cosméticos.' },
     recommendedFarm: { planet: 'saturn', node: 'helene',
-      noteEn: 'Helene Defense on Steel Path — Acolytes spawn frequently in defense waves.',
-      notePt: 'Defesa de Helene no Steel Path — Acólitos spawnam com frequência nas waves.' },
+      noteEn: 'Helene Defense on Steel Path: Acolytes spawn frequently in defense waves.',
+      notePt: 'Defesa de Helene no Steel Path: Acólitos spawnam com frequência nas waves.' },
   },
   nitain_extract: {
     name: { en: 'Nitain Extract', 'pt-BR': 'Extrato de Nitaim' },
@@ -603,7 +605,7 @@ const RESOURCES = {
     rarity: 'special', category: 'currency',
     location: 'star-chart', sources: ['special', 'misc'],
     image: 'https://wiki.warframe.com/images/KavatGeneticCode.png',
-    description: { en: 'Scan feral kavats on Deimos (Cambion Drift) or in Infested Salvage on Eris. Use the Synthesis Scanner — Smeeta\'s Charm gives ~4x yield.', 'pt-BR': 'Escaneie kavats selvagens em Deimos (Cambion Drift) ou em Infested Salvage de Eris. Use o Synthesis Scanner — Charm da Smeeta dá ~4x rendimento.' },
+    description: { en: 'Scan feral kavats on Deimos (Cambion Drift) or in Infested Salvage on Eris Mortem. Use the Synthesis Scanner: Smeeta\'s Charm gives ~4x yield.', 'pt-BR': 'Escaneie kavats selvagens em Deimos (Cambion Drift) ou em Infested Salvage de Eris Mortem. Use o Synthesis Scanner: Charm da Smeeta dá ~4x rendimento.' },
     usedFor: { en: 'Incubating new kavats at the Helminth Charger. 10 codes per kavat egg incubation.', 'pt-BR': 'Incubar novos kavats no Helminth Charger. 10 códigos por incubação de ovo.' },
   },
   eidolon_shard: {
@@ -627,7 +629,7 @@ const RESOURCES = {
     rarity: 'rare', category: 'open-world', spoilerLocked: true,
     location: 'plains-of-eidolon', sources: ['sentient-drops'],
     image: 'https://wiki.warframe.com/images/RadiantEidolonShard.png',
-    description: { en: 'Drops from Hydrolyst (3 per kill). Top-tier Eidolon shard — biggest Focus yield available.', 'pt-BR': 'Cai de Hydrolyst (3 por kill). Fragmento Eidolon top tier — maior rendimento de Focus disponível.' },
+    description: { en: 'Drops from Hydrolyst (3 per kill). Top-tier Eidolon shard, biggest Focus yield available.', 'pt-BR': 'Cai de Hydrolyst (3 por kill). Fragmento Eidolon top tier, maior rendimento de Focus disponível.' },
     usedFor: { en: 'Bulk Focus conversion, Quills top-rank arcanes, MR-gated Operator unlocks.', 'pt-BR': 'Conversão de Focus em massa, arcanes top rank dos Plumas, desbloqueios MR-gated do Operador.' },
   },
   pathos_clamps: {
@@ -636,14 +638,14 @@ const RESOURCES = {
     location: 'duviri', sources: ['boss-drops'],
     image: 'https://wiki.warframe.com/images/PathosClamp.png',
     description: { en: 'Reward for defeating the Orowyrm at the end of a Duviri spiral. ~1 per spiral on Normal, 2 on Steel Path.', 'pt-BR': 'Recompensa por derrotar a Orowyrm no fim de um espiral de Duviri. ~1 por espiral no Normal, 2 no Percurso de Aço.' },
-    usedFor: { en: 'Acrithis shop in Dormizone — Incarnon Genesis adapters, intrinsics, Kullervo blueprint.', 'pt-BR': 'Loja da Acrithis na Dormizone — adaptadores Incarnon Genesis, intrinsics, diagrama do Kullervo.' },
+    usedFor: { en: 'Acrithis shop in Dormizone: Incarnon Genesis adapters, intrinsics, Kullervo blueprint.', 'pt-BR': 'Loja da Acrithis na Dormizone: adaptadores Incarnon Genesis, intrinsics, diagrama do Kullervo.' },
   },
   cetus_wisp: {
     name: { en: 'Cetus Wisp', 'pt-BR': 'Wisp de Cetus' },
     rarity: 'rare', category: 'open-world',
     location: 'plains-of-eidolon', sources: ['open-world-materials'],
     image: 'https://wiki.warframe.com/images/CetusWisp.png',
-    description: { en: 'Floating wisp found on water edges in Plains of Eidolon, mostly at night. Rare — bring a resource booster.', 'pt-BR': 'Wisp flutuante encontrada nas bordas de água nas Plains of Eidolon, principalmente à noite. Raro — leve um resource booster.' },
+    description: { en: 'Floating wisp found on water edges in Plains of Eidolon, mostly at night. Rare: bring a resource booster.', 'pt-BR': 'Wisp flutuante encontrada nas bordas de água nas Plains of Eidolon, principalmente à noite. Raro: leve um resource booster.' },
     usedFor: { en: 'Amps, Operator Arcanes (Magus/Virtuos), many quest crafts, and Mining drill upgrades.', 'pt-BR': 'Amps, Arcanes de Operador (Magus/Virtuos), muitos crafts de jornadas e upgrades de drill de mineração.' },
   },
   grokdrul: {
@@ -732,7 +734,7 @@ const RESOURCES = {
     location: 'plains-of-eidolon', sources: ['sentient-drops'],
     image: 'https://wiki.warframe.com/images/IntactSentientCore.png',
     description: { en: 'Drops from Vomvalysts and smaller Sentients on the Plains at night. The lowest of 3 Sentient Core tiers.', 'pt-BR': 'Cai de Vomvalysts e Sentients menores nas Plains à noite. O menor dos 3 tiers de Núcleo Sentiente.' },
-    usedFor: { en: 'Quills standing — entry-level offerings and unlocks.', 'pt-BR': 'Reputação dos Plumas — ofertas iniciais e desbloqueios.' },
+    usedFor: { en: 'Quills standing: entry-level offerings and unlocks.', 'pt-BR': 'Reputação dos Plumas: ofertas iniciais e desbloqueios.' },
   },
   exceptional_sentient_core: {
     name: { en: 'Exceptional Sentient Core', 'pt-BR': 'Núcleo Sentiente Excepcional' },
@@ -755,7 +757,7 @@ const RESOURCES = {
     rarity: 'common', category: 'open-world',
     location: 'orb-vallis', sources: ['open-world-materials'],
     image: 'https://wiki.warframe.com/images/ThermalSludge.png',
-    description: { en: 'Glowing yellow goo gathered from steam vents in Orb Vallis. Common find — gather while exploring.', 'pt-BR': 'Gosma amarela brilhante coletada de respiradouros de vapor no Orb Vallis. Achado comum — colete enquanto explora.' },
+    description: { en: 'Glowing yellow goo gathered from steam vents in Orb Vallis. Common find: gather while exploring.', 'pt-BR': 'Gosma amarela brilhante coletada de respiradouros de vapor no Orb Vallis. Achado comum: colete enquanto explora.' },
     usedFor: { en: 'Kitgun parts at Rude Zuud in Fortuna, Solaris syndicate offerings.', 'pt-BR': 'Partes de Kitgun com a Rude Zuud em Fortuna, ofertas do sindicato Solaris.' },
   },
   tepa_nodule: {
@@ -1051,7 +1053,7 @@ const RESOURCES = {
     rarity: 'uncommon', category: 'open-world',
     location: 'plains-of-eidolon', sources: ['mining', 'gems-blue'],
     image: 'https://wiki.warframe.com/images/Sentirum.png',
-    description: { en: 'Rare golden gem from the Plains. Among the rarest mining nodes — bring a booster.', 'pt-BR': 'Gema dourada rara das Plains. Entre os marcadores de mineração mais raros — leve um booster.' },
+    description: { en: 'Rare golden gem from the Plains. Among the rarest mining nodes: bring a booster.', 'pt-BR': 'Gema dourada rara das Plains. Entre os marcadores de mineração mais raros: leve um booster.' },
     usedFor: { en: 'Refined into Cut Sentirum. Used in top-tier crafts and Operator gear.', 'pt-BR': 'Refinada em Sentirum Lapidada. Usada em crafts top tier e equipamento de Operador.' },
   },
   marquise_thyst: {
@@ -1222,7 +1224,7 @@ const RESOURCES = {
     image: 'https://wiki.warframe.com/images/Carbides.png',
     description: { en: 'Uncommon Railjack metal. Drops from destroyed Crewships and large wreckage in Empyrean.', 'pt-BR': 'Metal incomum de Railjack. Cai de Crewships destruídas e destroços grandes no Empyrean.' },
     usedFor: { en: 'Railjack hull upgrades, Wreckage repair.', 'pt-BR': 'Upgrades de casco do Railjack, reparo de Wreckage.' },
-    recommendedFarm: { planet: 'earth-proxima', node: 'sover-strait', noteEn: 'Common drop on every Skirmish — clears under 5 min once you have a basic Railjack.', notePt: 'Drop comum em qualquer Skirmish — clears em menos de 5 min com um Railjack básico.' },
+    recommendedFarm: { planet: 'earth-proxima', node: 'sover-strait', noteEn: 'Common drop on every Skirmish. Clears under 5 min once you have a basic Railjack.', notePt: 'Drop comum em qualquer Skirmish. Clears em menos de 5 min com um Railjack básico.' },
   },
   cubic_diodes: {
     name: { en: 'Cubic Diodes', 'pt-BR': 'Diodos Cúbicos' },
@@ -1255,7 +1257,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'navigation-currency'],
     image: 'https://wiki.warframe.com/images/GranumCrown.png',
     description: { en: 'Drops from Treasurers (Granum Voids) in Corpus tilesets. Use at a Granum Crown statue to enter the Granum Void.', 'pt-BR': 'Cai de Tesoureiros (Granum Voids) em tilesets Corpus. Use em uma estátua de Coroa Granum pra entrar na Granum Void.' },
-    usedFor: { en: 'Granum Void entry — for Stropha, Protea parts, and Granum mods.', 'pt-BR': 'Entrada na Granum Void — pra Stropha, partes da Protea e mods Granum.' },
+    usedFor: { en: 'Granum Void entry: for Stropha, Protea parts, and Granum mods.', 'pt-BR': 'Entrada na Granum Void: pra Stropha, partes da Protea e mods Granum.' },
   },
   exemplar_granum_crown: {
     name: { en: 'Exemplar Granum Crown', 'pt-BR': 'Coroa Granum Exemplar' },
@@ -1263,7 +1265,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'navigation-currency'],
     image: 'https://wiki.warframe.com/images/ExemplarGranumCrown.png',
     description: { en: 'Drops from Tier 2 Treasurers (higher-level Corpus missions). Unlocks the Tier 2 Granum Void.', 'pt-BR': 'Cai de Tesoureiros Tier 2 (missões Corpus de nível mais alto). Desbloqueia a Granum Void Tier 2.' },
-    usedFor: { en: 'Tier 2 Granum Void — Protea Systems, harder Granum mods.', 'pt-BR': 'Granum Void Tier 2 — Sistemas da Protea, mods Granum mais difíceis.' },
+    usedFor: { en: 'Tier 2 Granum Void: Protea Systems, harder Granum mods.', 'pt-BR': 'Granum Void Tier 2: Sistemas da Protea, mods Granum mais difíceis.' },
   },
   zenith_granum_crown: {
     name: { en: 'Zenith Granum Crown', 'pt-BR': 'Coroa Granum Zenith' },
@@ -1271,7 +1273,7 @@ const RESOURCES = {
     location: 'star-chart', sources: ['special', 'navigation-currency'],
     image: 'https://wiki.warframe.com/images/ZenithGranumCrown.png',
     description: { en: 'Drops from Tier 3 Treasurers (Steel Path Corpus missions). Unlocks the Tier 3 Granum Void.', 'pt-BR': 'Cai de Tesoureiros Tier 3 (missões Corpus Percurso de Aço). Desbloqueia a Granum Void Tier 3.' },
-    usedFor: { en: 'Tier 3 Granum Void — Protea Prime parts, top-tier Granum rewards.', 'pt-BR': 'Granum Void Tier 3 — partes da Protea Prime, recompensas Granum top tier.' },
+    usedFor: { en: 'Tier 3 Granum Void: Protea Prime parts, top-tier Granum rewards.', 'pt-BR': 'Granum Void Tier 3: partes da Protea Prime, recompensas Granum top tier.' },
   },
   adramal_alloy: {
     name: { en: 'Adramal Alloy', 'pt-BR': 'Adramal Alloy' },
@@ -1328,14 +1330,14 @@ const RESOURCES = {
     image: 'https://wiki.warframe.com/images/AnomalyShard.png',
     description: { en: 'Sentient resource awarded for clearing a Murex in Veil Proxima after killing 20 Sentients onboard. Murex rotates between Grineer nodes every 30 minutes.', 'pt-BR': 'Recurso Sentient ganho ao limpar uma Murex no Veil Proxima apos matar 20 Sentients a bordo. A Murex muda de no Grineer a cada 30 minutos.' },
     usedFor: { en: 'Used to craft Caliban parts and the Venato scythe. Also spent at Little Duck for the Tenebrous Ephemera and Sentient Captura scenes.', 'pt-BR': 'Usado para construir partes da Caliban e a Venato. Tambem gasto com Little Duck pelo Tenebrous Ephemera e cenas de Captura Sentient.' },
-    recommendedFarm: { planet: 'veil-proxima', node: 'sabmir-cloud', noteEn: 'Drops only during a Sentient Anomaly (Murex) event — random on Veil Proxima. Sabmir Cloud is a common spawn area.', notePt: 'Cai só durante um evento Sentient Anomaly (Murex) — aleatório na Veil Proxima. Sabmir Cloud é uma área comum de spawn.' },
+    recommendedFarm: { planet: 'veil-proxima', node: 'sabmir-cloud', noteEn: 'Drops only during a Sentient Anomaly (Murex) event, random on Veil Proxima. Sabmir Cloud is a common spawn area.', notePt: 'Cai só durante um evento Sentient Anomaly (Murex), aleatório na Veil Proxima. Sabmir Cloud é uma área comum de spawn.' },
   },
   antiserum_injector_fragment: {
     name: { en: 'Antiserum Injector Fragment', 'pt-BR': 'Antiserum Injector Fragment' },
     rarity: 'rare', category: 'rare',
     location: 'star-chart', sources: ['research'],
     image: 'https://wiki.warframe.com/images/AntiserumInjectorFragment.png',
-    description: { en: 'Rare research drop from enemies in the Infested Salvage mission on Oestrus, Eris. Picks up in stacks of 5 to 15.', 'pt-BR': 'Drop raro de pesquisa em inimigos da missao Infested Salvage em Oestrus, Eris. Cai em pilhas de 5 a 15.' },
+    description: { en: 'Rare research drop from enemies in the Infested Salvage mission on Oestrus, Eris Mortem. Picks up in stacks of 5 to 15.', 'pt-BR': 'Drop raro de pesquisa em inimigos da missao Infested Salvage em Oestrus, Eris Mortem. Cai em pilhas de 5 a 15.' },
     usedFor: { en: 'Used to craft the Antiserum Injector gear item and contributes to clan research. Also feeds Helminth as Bile.', 'pt-BR': 'Usado para construir o gear Antiserum Injector e contribui em pesquisa de cla. Tambem alimenta o Helminth como Bile.' },
   },
   argon_burger_meal: {
@@ -1377,7 +1379,7 @@ const RESOURCES = {
     image: 'https://wiki.warframe.com/images/AucruxCapacitors.png',
     description: { en: 'Rare Railjack resource from Corpus Proxima missions in Venus, Neptune, and Pluto. Drops from Basilisks, Harpies, Crewships, and as mission bonus.', 'pt-BR': 'Recurso raro de Railjack das missoes Corpus Proxima em Venus, Neptune e Pluto. Cai de Basilisks, Harpies, Crewships e como bonus de missao.' },
     usedFor: { en: 'Used to craft and upgrade Lavan, Vidar, and Zetki Railjack components and most Railjack turrets at all Mk tiers.', 'pt-BR': 'Usado para construir e melhorar componentes Lavan, Vidar e Zetki do Railjack e a maioria das turrets em todos os tiers Mk.' },
-    recommendedFarm: { planet: 'veil-proxima', node: 'h-2-cloud', noteEn: 'Rare Veil Proxima drop. Bring an upgraded Railjack — Veil enemies hit hard.', notePt: 'Drop raro da Veil Proxima. Leve um Railjack upgradado — inimigos da Veil batem forte.' },
+    recommendedFarm: { planet: 'veil-proxima', node: 'h-2-cloud', noteEn: 'Rare Veil Proxima drop. Bring an upgraded Railjack: Veil enemies hit hard.', notePt: 'Drop raro da Veil Proxima. Leve um Railjack upgradado: inimigos da Veil batem forte.' },
   },
   bapholite: {
     name: { en: 'Bapholite', 'pt-BR': 'Bapholite' },
@@ -3106,6 +3108,130 @@ const RESOURCES = {
     description: { en: 'Rare Vallis blue-vein gem mined with the Advanced Nosam Cutter or Sunpoint Plasma Drill. Also drops from the Exploiter Orb in bulk.', 'pt-BR': 'Gema rara de veias azuis do Vallis minerada com o Advanced Nosam Cutter ou Sunpoint Plasma Drill. Também dropa em grande quantidade do Exploiter Orb.' },
     usedFor: { en: 'Refined into Radiant Zodian at Smokefinger for Amps, Warframes (Baruuk, Garuda, Gauss) and weapons. Raw Zodian also trades for Solaris United standing.', 'pt-BR': 'Refinada em Radiant Zodian com Smokefinger para Amps, Warframes (Baruuk, Garuda, Gauss) e armas. Zodian cru também pode ser trocado por reputação de Solaris United.' },
   },
+  // ── Update 44-45 additions (lane B, 2026-12-16) ──────────────────────────────
+  // Entropic Kuva (U44, Zariman) and the Tau System resources (U45). The wiki
+  // gives no rarity for the Fornax resources, so rarity follows how much the
+  // recipes ask for (Distilled Lashali uses WFCD's internal "Uncommon" tier).
+  // wiki: https://wiki.warframe.com/w/Entropic_Kuva (U44)
+  entropic_kuva: {
+    name: { en: 'Entropic Kuva', 'pt-BR': 'Entropic Kuva' },
+    rarity: 'special', category: 'currency', spoilerLocked: true,
+    location: 'star-chart', sources: ['special', 'mission-drops'],
+    image: 'https://wiki.warframe.com/images/EntropicKuva.png',
+    description: { en: 'Unstable Kuva added in Update 44. Only Entropic Eximus enemies in Zariman missions drop it, 3 to 5 each. Boosters, Blessings and Retriever mods do not apply, and it cannot be traded or sold.', 'pt-BR': 'Kuva instável adicionado no Update 44. Só inimigos Entropic Eximus em missões do Zariman dropam, de 3 a 5 cada. Boosters, Bênçãos e mods Retriever não afetam, e não dá para negociar nem vender.' },
+    usedFor: { en: "Cephalon Melica's shop (Yuvan Peak or the Chrysalith, after Angels of the Zariman and Whispers in the Walls): Narin blueprint 400, each Narin component 130, Nunchasa and Aksondol parts, cosmetics, and 10,500 Kuva for 150 (up to 4 times a week).", 'pt-BR': 'Loja da Cephalon Melica (Yuvan Peak ou o Chrysalith, após Angels of the Zariman e Whispers in the Walls): diagrama da Narin 400, cada componente da Narin 130, partes da Nunchasa e do Aksondol, cosméticos e 10.500 Kuva por 150 (até 4 vezes por semana).' },
+    recommendedFarm: { planet: 'zariman', node: 'halako-perimeter',
+      noteEn: 'Entropic Eximus can spawn in any Zariman mission, and each drops 3 to 5. Void Angel fights include a few guaranteed ones.',
+      notePt: 'Entropic Eximus podem aparecer em qualquer missão do Zariman, e cada um dropa de 3 a 5. Lutas contra Void Angels incluem alguns garantidos.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Sentient_Vitalizer (U45)
+  sentient_vitalizer: {
+    name: { en: 'Sentient Vitalizer', 'pt-BR': 'Sentient Vitalizer' },
+    rarity: 'common', category: 'common',
+    location: 'tau', sources: ['mission-drops', 'bounty-drops'],
+    image: 'https://wiki.warframe.com/images/SentientVitalizer.png',
+    description: { en: 'Sentient energy cell from Fornax. Break Sentient Vitalizer Urns during Fornax missions and bounties. Cannot be traded or sold.', 'pt-BR': 'Célula de energia Sentiente de Fornax. Quebre as Urnas de Sentient Vitalizer em missões e contratos de Fornax. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Brysko Neuroptics (1,010) and Systems (300), the Fornax weapons (Rain & Shine, Vondar, Dabormu) and the first Fornax Alliance rank-up (300).', 'pt-BR': 'Neuroptics (1.010) e Sistemas (300) do Brysko, as armas de Fornax (Rain & Shine, Vondar, Dabormu) e o primeiro rank da Fornax Alliance (300).' },
+    recommendedFarm: { planet: 'fornax', node: 'lastbloom-lounge-survival',
+      noteEn: 'Urns show up in every Fornax mission and bounty; a long Survival run lets you break many.',
+      notePt: 'As urnas aparecem em toda missão e contrato de Fornax; uma Sobrevivência longa permite quebrar várias.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Chimeric_Distillate (U45)
+  chimeric_distillate: {
+    name: { en: 'Chimeric Distillate', 'pt-BR': 'Chimeric Distillate' },
+    rarity: 'rare', category: 'rare',
+    location: 'tau', sources: ['bounty-drops', 'mission-drops'],
+    image: 'https://wiki.warframe.com/images/ChimericDistillate.png',
+    description: { en: 'Rare Sentient compound from Fornax. A final-stage reward of Fornax bounties (5 at level 70-75, 10 at level 80-85) and a drop in Fornax missions. Cannot be traded or sold.', 'pt-BR': 'Composto Sentiente raro de Fornax. Recompensa da última etapa dos contratos de Fornax (5 no nível 70-75, 10 no nível 80-85) e drop em missões de Fornax. Não dá para negociar nem vender.' },
+    usedFor: { en: "Brysko's main blueprint (10), Vondar, Dabormu, Rain & Shine, the Fornax Alliance Rank 5 rank-up (100) and Sump cosmetics.", 'pt-BR': 'Diagrama principal do Brysko (10), Vondar, Dabormu, Rain & Shine, a subida para o Rank 5 da Fornax Alliance (100) e cosméticos Sump.' },
+    recommendedFarm: { planet: 'fornax', node: 'manifold-90-bf-racket',
+      noteEn: 'The wiki lists Racket (Elder Rustgarden, Manifold 90-BF) and Mayhem (Lastbloom Lounge, Manifold 90-BF) as farm spots. Higher-level bounties give 10.',
+      notePt: 'A wiki indica Racket (Elder Rustgarden, Manifold 90-BF) e Mayhem (Lastbloom Lounge, Manifold 90-BF) para farmar. Contratos de nível mais alto dão 10.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Universal_Amniotika (U45)
+  universal_amniotika: {
+    name: { en: 'Universal Amniotika', 'pt-BR': 'Universal Amniotika' },
+    rarity: 'uncommon', category: 'uncommon',
+    location: 'tau', sources: ['mission-drops', 'bounty-drops'],
+    image: 'https://wiki.warframe.com/images/UniversalAmniotika.png',
+    description: { en: 'Fluid that feeds growing Sentients. Break Universal Amniotika crates during Fornax missions and bounties. Cannot be traded or sold.', 'pt-BR': 'Fluido que alimenta Sentientes em formação. Quebre caixas de Universal Amniotika em missões e contratos de Fornax. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Brysko Neuroptics (50) and Systems (120), Rain & Shine, Vondar, Dabormu and the Fornax Alliance Rank 4 rank-up (80).', 'pt-BR': 'Neuroptics (50) e Sistemas (120) do Brysko, Rain & Shine, Vondar, Dabormu e a subida para o Rank 4 da Fornax Alliance (80).' },
+    recommendedFarm: { planet: 'fornax', node: 'manifold-90-bf-bounties',
+      noteEn: 'Crates appear all over Fornax; the 45.0 patch notes name Manifold 90-BF bounties as a source.',
+      notePt: 'As caixas aparecem por toda Fornax; as notas do patch 45.0 citam os contratos do Manifold 90-BF como fonte.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Lastbloom_Signet (U45)
+  lastbloom_signet: {
+    name: { en: 'Lastbloom Signet', 'pt-BR': 'Lastbloom Signet' },
+    rarity: 'uncommon', category: 'uncommon',
+    location: 'tau', sources: ['bounty-drops', 'mission-drops'],
+    image: 'https://wiki.warframe.com/images/LastbloomSignet.png',
+    description: { en: 'Casino token issued by the Lastbloom Lounge. Comes from bounties and missions around the Lastbloom Lounge. Cannot be traded or sold.', 'pt-BR': 'Ficha de cassino emitida pelo Lastbloom Lounge. Vem de contratos e missões no Lastbloom Lounge. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Brysko Neuroptics (150) and Chassis (40), and the Fornax Alliance Rank 2 rank-up (40).', 'pt-BR': 'Neuroptics (150) e Chassis (40) do Brysko, e a subida para o Rank 2 da Fornax Alliance (40).' },
+    recommendedFarm: { planet: 'fornax', node: 'lastbloom-lounge-bounties',
+      noteEn: 'Lastbloom Lounge bounties also drop the Brysko Neuroptics blueprint.',
+      notePt: 'Os contratos do Lastbloom Lounge também dropam o diagrama de Neuroptics do Brysko.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Hydraulystic_Fluid (U45)
+  hydraulystic_fluid: {
+    name: { en: 'Hydraulystic Fluid', 'pt-BR': 'Hydraulystic Fluid' },
+    rarity: 'uncommon', category: 'uncommon',
+    location: 'tau', sources: ['mission-drops', 'bounty-drops'],
+    image: 'https://wiki.warframe.com/images/HydraulysticFluid.png',
+    description: { en: 'Vehiculyst fluid from Fornax. Break Hydraulystic Fluid caches during Fornax missions and bounties. Cannot be traded or sold.', 'pt-BR': 'Fluido de Vehiculyst de Fornax. Quebre os caches de Hydraulystic Fluid em missões e contratos de Fornax. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Brysko Chassis (80), Rain & Shine, Vondar, Dabormu and the Fornax Alliance Rank 3 rank-up (60).', 'pt-BR': 'Chassis do Brysko (80), Rain & Shine, Vondar, Dabormu e a subida para o Rank 3 da Fornax Alliance (60).' },
+    recommendedFarm: { planet: 'fornax', node: 'elder-rustgarden-bounties',
+      noteEn: 'Caches appear all over Fornax; the 45.0 patch notes name Elder Rustgarden bounties as a source.',
+      notePt: 'Os caches aparecem por toda Fornax; as notas do patch 45.0 citam os contratos do Elder Rustgarden como fonte.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Hive-Drowned_Core (U45)
+  hive_drowned_core: {
+    name: { en: 'Hive-Drowned Core', 'pt-BR': 'Hive-Drowned Core' },
+    rarity: 'uncommon', category: 'uncommon',
+    location: 'tau', sources: ['mission-drops'],
+    image: 'https://wiki.warframe.com/images/HiveDrownedCore.png',
+    description: { en: 'What is left of a Sentient lost to the black rain. Drops from Hive-Drowned enemies and Fornax Vulchies, which show up during Black Rain in Fornax missions and bounties. Resource Boosters apply. Cannot be traded or sold.', 'pt-BR': 'O que resta de um Sentiente perdido para a chuva negra. Cai de inimigos Hive-Drowned e Vulchies de Fornax, que aparecem durante a Black Rain em missões e contratos de Fornax. Boosters de Recurso funcionam. Não dá para negociar nem vender.' },
+    usedFor: { en: 'All three Brysko components (150 to 250 each), Rain & Shine, Vondar, Dabormu and the Fornax Alliance Rank 5 rank-up (1,000).', 'pt-BR': 'Os três componentes do Brysko (150 a 250 cada), Rain & Shine, Vondar, Dabormu e a subida para o Rank 5 da Fornax Alliance (1.000).' },
+    recommendedFarm: { planet: 'fornax', node: 'lastbloom-lounge-survival',
+      noteEn: 'The wiki lists Void Cascade, Survival and Racket as farm spots.',
+      notePt: 'A wiki indica Cascata do Void, Sobrevivência e Racket para farmar.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Distilled_Lashali, https://wiki.warframe.com/w/Ancient_Thumper (U45, 45.0.3)
+  distilled_lashali: {
+    name: { en: 'Distilled Lashali', 'pt-BR': 'Distilled Lashali' },
+    rarity: 'uncommon', category: 'uncommon',
+    location: 'tau', sources: ['mission-drops', 'boss-drops'],
+    image: 'https://wiki.warframe.com/images/DistilledLashali.png',
+    description: { en: 'Perita sediment dissolved into a concentrated solution. Break Lashali Essence deposits around Perita; the Ancient Thumper (Garnet) always drops 5, or 10 on Steel Path. Cannot be traded or sold.', 'pt-BR': 'Sedimento de Perita dissolvido numa solução concentrada. Quebre os depósitos de Lashali Essence em Perita; o Ancient Thumper (Garnet) sempre dropa 5, ou 10 no Percurso de Aço. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Brysko Chassis and Systems (80 each), and weekly Aya offers (up to 30 Aya for 450 a week).', 'pt-BR': 'Chassis e Sistemas do Brysko (80 cada) e ofertas semanais de Aya (até 30 Aya por 450 por semana).' },
+    recommendedFarm: { planet: 'perita', node: 'garnet',
+      noteEn: 'Ancient Thumper gives a guaranteed 5 (10 on Steel Path). Garnet is the last Perita node to unlock; until then, every Perita mission has Lashali Essence deposits.',
+      notePt: 'O Ancient Thumper dá 5 garantidos (10 no Percurso de Aço). Garnet é o último nodo de Perita a abrir; até lá, toda missão de Perita tem depósitos de Lashali Essence.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Chips (U45)
+  chips: {
+    name: { en: 'Chips', 'pt-BR': 'Chips' },
+    rarity: 'special', category: 'currency',
+    location: 'tau', sources: ['mission-drops', 'bounty-drops'],
+    image: 'https://wiki.warframe.com/images/Chips.png',
+    description: { en: 'The everyday currency of Fornax. Every Fornax mission type has Chips in its rewards (1,000 to 10,000 per roll), and bounties and the Three-Eyed Jesters pay them too. Boosters do not apply. Cannot be traded or sold.', 'pt-BR': 'A moeda do dia a dia em Fornax. Todo tipo de missão de Fornax tem Chips nas recompensas (1.000 a 10.000 por sorteio), e os contratos e os Three-Eyed Jesters também pagam. Boosters não afetam. Não dá para negociar nem vender.' },
+    usedFor: { en: 'Portau cards from Garvon (5,000 each), decorations and Captura scenes from Helamek, Portau wagers, and Fornax Alliance rank-ups (10,000 to 50,000).', 'pt-BR': 'Cartas Portau com Garvon (5.000 cada), decorações e cenas de Captura com Helamek, apostas no Portau e subidas de rank da Fornax Alliance (10.000 a 50.000).' },
+    recommendedFarm: { planet: 'fornax', node: 'lastbloom-lounge-mayhem',
+      noteEn: 'Any Fornax mission works: every mission type has Chips in its rewards.',
+      notePt: 'Qualquer missão de Fornax serve: todo tipo de missão tem Chips nas recompensas.' },
+  },
+  // wiki: https://wiki.warframe.com/w/Fornax_Alliance (U45)
+  fornax_portau_cards: {
+    name: { en: 'Fornax Alliance Portau Cards', 'pt-BR': 'Cartas Portau da Fornax Alliance' },
+    rarity: 'special', category: 'syndicate',
+    location: 'tau', sources: ['mission-drops', 'bounty-drops'],
+    image: 'https://wiki.warframe.com/images/FornaxAlliancePortauAce.png',
+    description: { en: 'Fornax Alliance syndicate cards in five tiers: Joker, Jack, Queen, King and Ace. Found in missions, bounties and Nightwalks, or bought from Garvon for Chips or Fornax and Perita resources.', 'pt-BR': 'Cartas do sindicato Fornax Alliance em cinco tiers: Joker, Jack, Queen, King e Ace. Encontradas em missões, contratos e Nightwalks, ou compradas com Garvon por Chips ou recursos de Fornax e Perita.' },
+    usedFor: { en: "Turn them in to Garvon for Fornax Alliance Standing. Each rank-up also costs one card (Joker for Rank 1 up to Ace for Rank 5). Standing buys Brysko's blueprints from Takkatamma and the Fornax weapons from Vyathan.", 'pt-BR': 'Entregue para Garvon em troca de Reputação da Fornax Alliance. Cada subida de rank também custa uma carta (Joker no Rank 1 até Ace no Rank 5). A Reputação compra os diagramas do Brysko com Takkatamma e as armas de Fornax com Vyathan.' },
+    recommendedFarm: { planet: 'fornax', node: 'lastbloom-lounge-bounties',
+      noteEn: 'Bounties and Nightwalks give cards; Garvon (Lastbloom Lounge) takes them for Standing.',
+      notePt: 'Contratos e Nightwalks dão cartas; Garvon (Lastbloom Lounge) as troca por Reputação.' },
+  },
 
 
 };
@@ -3113,7 +3239,7 @@ const RESOURCES = {
 // v1 mockup: 3 planets with the classic early boss-warframe drops + resources.
 // Each assassination node carries `boss` + `warframeDrop` (slug from WARFRAMES_DATA).
 // `resources` array lists slugs of resources that drop on the planet.
-// Real scrape will follow — this is just enough to validate the UI flow.
+// Real scrape will follow. This is just enough to validate the UI flow.
 // Planets that host an open-world / sub-region. The planet's "resources" list
 // is auto-merged with every resource whose `location` matches one of these
 // regions, so we don't have to hand-maintain ~70 Vallis slugs on Venus, etc.
@@ -3130,7 +3256,7 @@ const PLANET_HOSTS_LOCATIONS = {
 
 // Maps an open-world location + a resource's `sources` tag to the activity node
 // it should drill into (the nodes added to Earth/Venus/Deimos). Drives the
-// auto-derived "recommended farm" link for the ~180 open-world resources — no
+// auto-derived "recommended farm" link for the ~180 open-world resources: no
 // per-resource data needed, it follows the tags. Anything not in `bySource`
 // (mining, fishing, open-world materials, raknoid/event drops…) falls to the
 // free-roam node, since those are gathered while roaming the map.
@@ -3147,7 +3273,7 @@ const LOCATION_FARM_NODES = {
     planet: 'deimos', freeRoam: 'cambion-free-roam',
     bySource: { 'bounty-drops': 'entrati-bounties', 'isolation-vault': 'isolation-vault', 'necramech-drops': 'isolation-vault' },
   },
-  // Special tab regions. Miscellaneous ('misc') is intentionally absent — its
+  // Special tab regions. Miscellaneous ('misc') is intentionally absent: its
   // resources (quests/plants/events) have no farmable node.
   'duviri': {
     planet: 'duviri', freeRoam: 'duviri-experience',

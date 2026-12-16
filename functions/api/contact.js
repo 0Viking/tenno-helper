@@ -1,15 +1,15 @@
-// Cloudflare Pages Function — recebe o form de contato e envia um email pro dono.
+// Cloudflare Pages Function: recebe o form de contato e envia um email pro dono.
 // O site é estático; esta função roda no edge e guarda a key num secret, nunca
-// exposta ao cliente. Provedor: Resend (https://resend.com) — troca-se aqui se preciso.
+// exposta ao cliente. Provedor: Resend (https://resend.com), troca-se aqui se preciso.
 //
 // Endpoint: POST /api/contact
 //   body: { type, name, email, subject, message, locale }
 //   resposta: { ok: true }  (ou { error } com status != 200)
 //
 // Secrets necessários no Cloudflare Pages (Settings → Environment variables):
-//   RESEND_API_KEY    — key da API do Resend
-//   CONTACT_TO_EMAIL  — email de destino (pra onde as mensagens chegam)
-//   CONTACT_FROM_EMAIL (opcional) — remetente verificado no Resend
+//   RESEND_API_KEY    - key da API do Resend
+//   CONTACT_TO_EMAIL  - email de destino (pra onde as mensagens chegam)
+//   CONTACT_FROM_EMAIL (opcional) - remetente verificado no Resend
 //                        (default: onboarding@resend.dev, só pra teste)
 
 function json(obj, status = 200) {
@@ -50,11 +50,11 @@ export async function onRequestPost({ request, env }) {
 
   const typeLabel = { feedback: 'Feedback', bug: 'Bug report', idea: 'Idea / suggestion' }[type] || type;
   const html =
-    `<h2>Tenno Helper — ${esc(typeLabel)}</h2>`
+    `<h2>Tenno Helper: ${esc(typeLabel)}</h2>`
     + `<p><b>Name:</b> ${esc(name)}<br>`
     + `<b>Email:</b> ${esc(email)}<br>`
     + `<b>Type:</b> ${esc(typeLabel)}<br>`
-    + `<b>Locale:</b> ${esc(locale || '—')}</p>`
+    + `<b>Locale:</b> ${esc(locale || '-')}</p>`
     + `<p><b>Subject:</b> ${esc(subject)}</p>`
     + `<p style="white-space:pre-wrap">${esc(message)}</p>`;
 

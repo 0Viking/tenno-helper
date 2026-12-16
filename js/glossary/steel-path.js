@@ -19,10 +19,11 @@ function renderSteelPathSection() {
 
   const T = {
     diff:  { en: 'How much harder', 'pt-BR': 'Quão mais difícil' },
-    diffS: { en: 'Armor is NOT increased (changed in Update 36) — the challenge comes from levels + HP/shields.', 'pt-BR': 'A armadura NÃO aumenta (mudou no Update 36) — o desafio vem de nível + HP/escudos.' },
+    diffS: { en: 'Armor is NOT increased (changed in Update 36). The challenge comes from levels + HP/shields.', 'pt-BR': 'A armadura NÃO aumenta (mudou no Update 36). O desafio vem de nível + HP/escudos.' },
     bonus: { en: 'Bonus: +100% resource drop chance and +100% mod drop chance (not on Railjack missions).', 'pt-BR': 'Bônus: +100% de chance de drop de recursos e +100% de chance de drop de mods (não conta para missões de Railjack).' },
     aco:   { en: 'Acolytes', 'pt-BR': 'Acólitos' },
-    acoD:  { en: 'Minibosses that hunt you down every few minutes. Each guarantees 2 Steel Essence + a random Steel Path Arcane. If one downs you, it escapes and you get nothing.', 'pt-BR': 'Mini-bosses que te caçam a cada poucos minutos. Cada um garante 2 Essência de Aço + um Arcano do Percurso de Aço. Se um te derruba, ele foge e você não ganha nada.' },
+    // wiki: https://wiki.warframe.com/w/Hokra_Brothers (U45)
+    acoD:  { en: 'Minibosses that hunt you down every few minutes. Each guarantees 2 Steel Essence + a random Steel Path Arcane. If one downs you, it escapes and you get nothing. New in Update 45: in the Tau system the Hokra Brothers take their place (one every 3–8 minutes), each dropping 2 Steel Essence + one of 5 new Tau arcanes.', 'pt-BR': 'Mini-bosses que te caçam a cada poucos minutos. Cada um garante 2 Essência de Aço + um Arcano do Percurso de Aço. Se um te derruba, ele foge e você não ganha nada. Novo no Update 45: no Sistema Tau, os Irmãos Hokra tomam o lugar deles (um a cada 3–8 minutos), e cada um dropa 2 Essência de Aço + um de 5 arcanos novos de Tau.' },
     ess:   { en: 'Steel Essence & shop', 'pt-BR': 'Essência de Aço & loja' },
     tips:  { en: 'Good to know', 'pt-BR': 'Bom saber' },
   };
@@ -44,8 +45,8 @@ function renderSteelPathSection() {
 
 const CIRCUIT_VERSIONS = [
   { t: { en: 'Normal', 'pt-BR': 'Normal' },
-    d: { en: 'Pick 1 of 3 Warframes offered each week — you earn their blueprints across the tiers.',
-         'pt-BR': 'Escolha 1 de 3 Warframes oferecidos por semana — você ganha os diagramas deles ao longo dos tiers.' } },
+    d: { en: 'Pick 1 of 3 Warframes offered each week. You earn their blueprints across the tiers.',
+         'pt-BR': 'Escolha 1 de 3 Warframes oferecidos por semana. Você ganha os diagramas deles ao longo dos tiers.' } },
   { t: { en: 'Steel Path', 'pt-BR': 'Percurso de Aço' },
     d: { en: 'Pick 2 of 5 Incarnon Genesis adapters each week (Tier 5 & 10). Enemies start around level 130.',
          'pt-BR': 'Escolha 2 de 5 adaptadores de Incarnon Genesis por semana (Tier 5 e 10). Inimigos começam por volta do nível 130.' } },
@@ -53,11 +54,11 @@ const CIRCUIT_VERSIONS = [
 
 const CIRCUIT_HOW = [
   { t: { en: 'Mission types', 'pt-BR': 'Tipos de missão' },
-    d: { en: 'Stages rotate through Survival, Exterminate, Defense, Excavation, Alchemy, Void Flood — and a Corrupted Jackal boss from stage 5 on.', 'pt-BR': 'Os estágios alternam entre Sobrevivência, Extermínio, Defesa, Escavação, Alquimia, Inundação do Void — e um boss Corrupted Jackal a partir do estágio 5.' } },
+    d: { en: 'Stages rotate through Survival, Exterminate, Defense, Excavation, Alchemy, Void Flood, and a Corrupted Jackal boss from stage 5 on.', 'pt-BR': 'Os estágios alternam entre Sobrevivência, Extermínio, Defesa, Escavação, Alquimia, Inundação do Void, e um boss Corrupted Jackal a partir do estágio 5.' } },
   { t: { en: 'Random loadout', 'pt-BR': 'Loadout aleatório' },
-    d: { en: 'You start with a random set of Warframes & weapons (Duviri rules) — your own gear and companions are disabled.', 'pt-BR': 'Você começa com um conjunto aleatório de Warframes e armas (regras de Duviri) — seu equipamento e companions ficam desativados.' } },
+    d: { en: 'You start with a random set of Warframes & weapons (Duviri rules): your own gear and companions are disabled.', 'pt-BR': 'Você começa com um conjunto aleatório de Warframes e armas (regras de Duviri): seu equipamento e companions ficam desativados.' } },
   { t: { en: 'Decrees', 'pt-BR': 'Decretos' },
-    d: { en: 'Collect 3 Decree Fragments per stage to earn a Decree — a strong buff that lasts the run.', 'pt-BR': 'Junte 3 Fragmentos de Decreto por estágio pra ganhar um Decreto — um buff forte que dura a partida.' } },
+    d: { en: 'Collect 3 Decree Fragments per stage to earn a Decree, a strong buff that lasts the run.', 'pt-BR': 'Junte 3 Fragmentos de Decreto por estágio pra ganhar um Decreto, um buff forte que dura a partida.' } },
   { t: { en: 'Progress & reset', 'pt-BR': 'Progresso & reset' },
     d: { en: 'Clear stages to fill Circuit Progress toward tiers; rewards are claimable once a week, resetting Monday 00:00 UTC.', 'pt-BR': 'Complete estágios pra encher o Progresso do Circuito rumo aos tiers; recompensas resgatáveis uma vez por semana, reiniciando domingo às 21h (horário de Brasília).' } },
   { t: { en: 'Steel Path extras', 'pt-BR': 'Extras do Percurso de Aço' },
@@ -65,7 +66,7 @@ const CIRCUIT_HOW = [
 ];
 
 const CIRCUIT_TIPS = [
-  { en: 'The Circuit is the main way to farm Warframes and Incarnons — check each week’s rotation.', 'pt-BR': 'O Circuito é a principal forma de farmar Warframes e Incarnons — confira a rotação de cada semana.' },
-  { en: 'Bring nothing — the loadout is random. Lean into Decrees to power up your run.', 'pt-BR': 'Não precisa levar nada — o loadout é aleatório. Aposte nos Decretos pra fortalecer a partida.' },
+  { en: 'The Circuit is the main way to farm Warframes and Incarnons. Check each week’s rotation.', 'pt-BR': 'O Circuito é a principal forma de farmar Warframes e Incarnons. Confira a rotação de cada semana.' },
+  { en: 'Bring nothing: the loadout is random. Lean into Decrees to power up your run.', 'pt-BR': 'Não precisa levar nada: o loadout é aleatório. Aposte nos Decretos pra fortalecer a partida.' },
 ];
 

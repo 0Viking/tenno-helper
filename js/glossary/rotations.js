@@ -43,7 +43,7 @@ function renderRotationsSection() {
 
   const T = {
     cycle:    { en: 'The AABC cycle', 'pt-BR': 'O ciclo AABC' },
-    cycleCap: { en: 'C holds the rarest loot — Prime parts and rare mods.', 'pt-BR': 'A C tem o loot mais raro — peças Prime e mods raros.' },
+    cycleCap: { en: 'C holds the rarest loot: Prime parts and rare mods.', 'pt-BR': 'A C tem o loot mais raro: peças Prime e mods raros.' },
     when:     { en: 'When each rotation lands', 'pt-BR': 'Quando cada rotação cai' },
     special:  { en: 'Special cases', 'pt-BR': 'Casos especiais' },
     visual:   { en: 'Visual cheat-sheet', 'pt-BR': 'Resumo visual' },
@@ -73,11 +73,11 @@ const MT_GROUPS = [
   { label: { en: 'Basics (single objective)', 'pt-BR': 'Básicas (objetivo único)' }, items: [
     { key: 'exterminate',    d: { en: 'Kill enemies until you hit the quota, then head to extraction.', 'pt-BR': 'Elimine inimigos até bater a cota e siga pra extração.' } },
     { key: 'capture',        d: { en: 'Track the target, take it down and capture it before it escapes.', 'pt-BR': 'Rastreie o alvo, derrube-o e capture antes que fuja.' } },
-    { key: 'rescue',         d: { en: 'Break into the prison and escort the hostage out — alarms send guards to execute them.', 'pt-BR': 'Invada a prisão e escolte o refém até a saída — alarmes mandam guardas executá-lo.' } },
+    { key: 'rescue',         d: { en: 'Break into the prison and escort the hostage out. Alarms send guards to execute them.', 'pt-BR': 'Invada a prisão e escolte o refém até a saída. Alarmes mandam guardas executá-lo.' } },
     { key: 'spy',            d: { en: 'Hack data vaults without tripping the alarm; stealth is rewarded.', 'pt-BR': 'Invada cofres de dados sem disparar o alarme; furtividade é recompensada.' } },
     { key: 'sabotage',       d: { en: 'Destroy or compromise an objective (reactor, cache); the method varies by tileset.', 'pt-BR': 'Destrua ou comprometa um objetivo (reator, cache); o método muda conforme o local.' } },
     { key: 'mobile_defense', d: { en: 'Plant the datamass at terminals and defend each for a timed countdown.', 'pt-BR': 'Plante o datamass nos terminais e defenda cada um por um tempo cronometrado.' } },
-    { key: 'assassination',  d: { en: 'Fight the planet boss — usually drops Warframe parts.', 'pt-BR': 'Enfrente o chefe daquele planeta — costuma dropar peças de Warframe.' } },
+    { key: 'assassination',  d: { en: 'Fight the planet boss. Usually drops Warframe parts.', 'pt-BR': 'Enfrente o chefe daquele planeta. Costuma dropar peças de Warframe.' } },
   ] },
   { label: { en: 'Endless (A/B/C rotations)', 'pt-BR': 'Infinitas (rotações A/B/C)' }, items: [
     { key: 'survival',       d: { en: 'Stay alive by keeping life support up; the longer you last, the better the rewards.', 'pt-BR': 'Sobreviva mantendo o suporte de vida ativo; quanto mais tempo, melhores as recompensas.' } },
@@ -128,13 +128,25 @@ const MT_GROUPS = [
     { key: 'descendia',        d: { en: 'Weekly run via the Dark Refractory: descend a 21-floor tower of Hell, clearing each floor before facing the boss Roathe.', 'pt-BR': 'Partida semanal pelo Dark Refractory: desça uma torre do Inferno de 21 andares, vencendo cada andar antes de encarar o chefe Roathe.' } },
     { key: 'perita_rebellion', d: { en: 'Weekly run in the Dark Refractory: clear as many Orders as you can in 12 minutes, stacking buffs, then fight a chosen boss.', 'pt-BR': 'Partida semanal no Dark Refractory: complete o máximo de Orders em 12 minutos, acumulando bônus, e enfrente um chefe escolhido.' } },
   ] },
-  { label: { en: 'Weekly endgame (Archimedea)', 'pt-BR': 'Endgame semanal (Archimedea)' }, spoiler: true, items: [
+  { label: { en: 'Weekly endgame (Archimedea, The Icebind)', 'pt-BR': 'Endgame semanal (Archimedea, The Icebind)' }, spoiler: true, items: [
     { key: 'temporal_archimedea', d: { en: 'Höllvania weekly endgame: three back-to-back high-difficulty missions vs Scaldra and Techrot for Research Points and Archon Shards.', 'pt-BR': 'Endgame semanal de Höllvania: três missões seguidas de alta dificuldade contra Scaldra e Techrot por Pontos de Pesquisa e Archon Shards.' } },
     { key: 'deep_archimedea',     d: { en: 'Sanctum Anatomica weekly endgame (Deimos): three high-difficulty missions vs The Murmur, with optional loadout restrictions and modifiers for better rewards.', 'pt-BR': 'Endgame semanal do Sanctum Anatomica (Deimos): três missões de alta dificuldade contra The Murmur, com restrições de loadout e modificadores opcionais por recompensas melhores.' } },
+    // wiki: https://wiki.warframe.com/w/The_Icebind (44.1)
+    { key: 'icebind', name: { en: 'The Icebind', 'pt-BR': 'The Icebind' }, d: { en: 'New in Update 44.1: a 6-player, level 999+ mode started from Cephalon Melica on Yuvan Peak (Earth). 3 Cryobells a week; the squad votes on a random mission with extra rules (Binds).', 'pt-BR': 'Novo no Update 44.1: modo de 6 jogadores, nível 999+, iniciado com a Cephalon Melica em Yuvan Peak (Terra). 3 Cryobells por semana; o squad vota numa missão aleatória com regras extras (Binds).' } },
+  ] },
+  // wiki: https://wiki.warframe.com/w/Racket , /w/Mayhem , /w/Convoy , /w/Harvest , /w/Engineer_Defense , /w/Survival#Sandstorm_Survival , /w/Nightwalk (U45)
+  { label: { en: 'Tau system (Update 45)', 'pt-BR': 'Sistema Tau (Update 45)' }, spoiler: true, items: [
+    { key: 'racket',             name: { en: 'Racket', 'pt-BR': 'Racket' }, d: { en: 'Fornax, endless: take Stolen Chips from Drowners and hand them to groups of Kin; extract after 2 groups.', 'pt-BR': 'Fornax, infinita: tome Stolen Chips dos Drowners e entregue a grupos de Kin; extraia depois de 2 grupos.' } },
+    { key: 'mayhem',             name: { en: 'Mayhem', 'pt-BR': 'Mayhem' }, d: { en: 'Fornax, endless: wreck the Hunra’s goods while Eximus hit squads chase you; extraction opens at 100,000 Bits of damage.', 'pt-BR': 'Fornax, infinita: destrua os bens do Hunra enquanto esquadrões Eximus te caçam; a extração abre com 100.000 Bits de estrago.' } },
+    { key: 'sandstorm_survival', name: { en: 'Sandstorm Survival', 'pt-BR': 'Sobrevivência na Tempestade de Areia' }, d: { en: 'Perita: Survival in one big tile where Abrasion Shielding replaces Life Support and a moving sandstorm hurts you.', 'pt-BR': 'Perita: Sobrevivência num mapa grande, com Abrasion Shielding no lugar do Suporte de Vida e uma tempestade de areia que te machuca.' } },
+    { key: 'harvest',            name: { en: 'Harvest', 'pt-BR': 'Colheita' }, d: { en: 'Perita, endless: guard Blooming Flora while it makes pollen, then carry it to the Veritas Bloom; extract after 3 pollinations.', 'pt-BR': 'Perita, infinita: proteja as Blooming Flora enquanto produzem pólen e leve-o até a Veritas Bloom; extraia depois de 3 polinizações.' } },
+    { key: 'engineer_defense',   name: { en: 'Engineer Defense', 'pt-BR': 'Defesa do Engenheiro' }, d: { en: 'Perita: escort Engineer Reeneek to 3 relays and defend him for 60 s at each while he hacks.', 'pt-BR': 'Perita: escolte o Engenheiro Reeneek até 3 relés e defenda-o por 60 s em cada enquanto ele hackeia.' } },
+    { key: 'convoy',             name: { en: 'Convoy', 'pt-BR': 'Comboio' }, d: { en: 'Perita, endless: protect the Glaive Hauler along its route; throw Energy Cells to repair it.', 'pt-BR': 'Perita, infinita: proteja o Glaive Hauler ao longo da rota; jogue Energy Cells pra consertá-lo.' } },
+    { key: 'nightwalk',          name: { en: 'Nightwalk', 'pt-BR': 'Nightwalk' }, d: { en: 'Fornax: a first-person walk between hubs with no combat; loot containers and grab Portau cards on the way.', 'pt-BR': 'Fornax: uma caminhada em primeira pessoa entre hubs, sem combate; saqueie containers e pegue cartas de Portau no caminho.' } },
   ] },
 ];
 
-const MT_NOTE = { en: 'These are the mission types tracked by the Star Chart filters — Digital Extremes adds new ones with each region and update.', 'pt-BR': 'Estes são os tipos de missão acompanhados pelos filtros do Mapa Estelar — a Digital Extremes adiciona novos a cada região e atualização.' };
+const MT_NOTE = { en: 'These are the mission types tracked by the Star Chart filters. Digital Extremes adds new ones with each region and update.', 'pt-BR': 'Estes são os tipos de missão acompanhados pelos filtros do Mapa Estelar. A Digital Extremes adiciona novos a cada região e atualização.' };
 
 let _mtGlossBound = false;
 

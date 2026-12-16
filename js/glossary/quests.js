@@ -87,7 +87,7 @@ function openQuestModal(slug) {
   }
 
   // Recompensas: grade de ícones (estilo tela de fim de missão). Aceita array de
-  // { name:{pt,en}, icon? } — sem icon vira célula de "desbloqueio" só com texto —
+  // { name:{pt,en}, icon? } (sem icon vira célula de "desbloqueio" só com texto)
   // ou, legado, um objeto de texto { pt, en }.
   const rewardsWrap = document.getElementById('quest-modal-rewards-wrap');
   const rewardsGrid = document.getElementById('quest-modal-rewards');

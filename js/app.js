@@ -105,11 +105,9 @@ const state = {
   variant: 'base',
   form: 'normal', // 'normal' | <variant-key> (e.g. 'broken', 'day')
   locale: detectInitialLocale(),
-  tab: null, // 'archetypes' | 'glossary' | 'star-chart' | 'rivens' | 'tutorials' | 'relics' — set by initial selectTab('archetypes') call
+  tab: null, // 'archetypes' | 'glossary' | 'star-chart' | 'rivens' | 'tutorials' | 'relics' - set by initial selectTab('archetypes') call
   relics: { search: '', era: 'all', noForma: false, unvaulted: false, selected: null }, // Void Relics tab
-  statusPhysical: null, // 'impact' | 'puncture' | 'slash' | null
-  statusElementals: new Set(), // subset of {'heat','cold','electricity','toxin'}, max 2
-  statusSpecial: null, // 'void' | 'tau' | 'true' | null
+  statusSelected: null, // Status Effects: slug shown in #status-info (any STATUS_EFFECTS key) | null
   riven: {
     category: 'primary',
     incarnonMode: false,
@@ -125,7 +123,7 @@ const state = {
   },
   starChart: {
     expandedPlanet: null, // slug of in-place expanded planet card, or null = all collapsed
-    tab: 'origin-system', // §20.5 — top-level Star Chart tab: 'origin-system' | 'empyrean' | 'special'
+    tab: 'origin-system', // §20.5 - top-level Star Chart tab: 'origin-system' | 'empyrean' | 'special'
     filters: new Set(),   // mission type slugs; empty Set = show all (multi-select, §20.1)
     search: '',
     resourceSearch: '',   // search query in the global all-resources section
@@ -133,7 +131,7 @@ const state = {
     resourceRarity: 'all',   // active rarity filter (common/uncommon/rare/special/all)
     resourceLocation: 'all', // active location filter (star-chart/plains-of-eidolon/.../all)
     resourceSource: 'all',   // active source filter (mining/fishing/heist-drops/.../all)
-    // Spoiler protection — hides quest-locked planets (Lua/Kuva Fortress/Zariman),
+    // Spoiler protection: hides quest-locked planets (Lua/Kuva Fortress/Zariman),
     // the Albrecht's Laboratories section within Deimos, and their exclusive
     // resources. Persisted in localStorage so the choice survives reloads.
     showSpoilers: (() => {
@@ -146,9 +144,20 @@ const state = {
 // ============== Client-side router ==============
 let _routerPaused = false;
 
-// Maps internal star-chart tab keys → URL slugs (and back).
-const STAR_CHART_TAB_SLUGS = { origin: 'origin-system', empyrean: 'railjack', special: 'special' };
-const STAR_CHART_SLUG_TABS = { 'origin-system': 'origin', 'railjack': 'empyrean', 'special': 'special' };
+// Maps internal star-chart tab keys (STAR_CHART_TABS[].key in js/app.js) to URL slugs and back.
+// The Origin tab's internal key is 'origin-system' (the old 'origin' key left no tab highlighted).
+const STAR_CHART_TAB_SLUGS = { 'origin-system': 'origin-system', origin: 'origin-system', tau: 'tau', empyrean: 'railjack', special: 'special' };
+const STAR_CHART_SLUG_TABS = { 'origin-system': 'origin-system', 'tau': 'tau', 'railjack': 'empyrean', 'special': 'special' };
+// Spoiler checks reuse the site's helpers (data/star-chart.js) when present.
+const _routeTabIsSpoiler = (k) => (typeof isSpoilerTab === 'function') ? isSpoilerTab(k) : (k === 'empyrean' || k === 'special');
+const _routePlanetIsSpoiler = (p) => (typeof starChartTargetIsSpoiler === 'function') ? starChartTargetIsSpoiler(p) : _routeTabIsSpoiler(findPlanetTab(p));
+// Tutorials (js/tutorials.js) are routable only while their nav button is visible:
+// shipped (no .preview-only) or unlocked by the preview flag. Otherwise /tutorials* -> /archetypes.
+function _tutorialsRoutable() {
+  const btn = document.getElementById('tutorials-btn');
+  if (!btn || typeof openTutorial !== 'function') return false;
+  return !btn.classList.contains('preview-only') || document.documentElement.classList.contains('preview-enabled');
+}
 
 function pathFromState() {
   const { tab, warframe, starChart } = state;
@@ -156,6 +165,10 @@ function pathFromState() {
     if (starChart.expandedPlanet) return `/star-chart/${starChart.expandedPlanet}`;
     const tabSlug = STAR_CHART_TAB_SLUGS[starChart.tab] || 'origin-system';
     return `/star-chart/${tabSlug}`;
+  }
+  if (tab === 'tutorials' && _tutorialsRoutable()) {
+    const slug = (typeof currentTutorialSlug === 'function') ? currentTutorialSlug() : null;
+    return slug ? `/tutorials/${slug}` : '/tutorials';
   }
   if (tab === 'glossary') return '/glossary';
   if (tab === 'rivens') return '/rivens';
@@ -171,14 +184,20 @@ function pushPath() {
 function applyPath(path) {
   _routerPaused = true;
   try {
-    const parts = path.replace(/^\//, '').split('/').filter(Boolean);
+    // decode so slugs with spaces (e.g. /archetypes/sirius%20%26%20orion) resolve
+    let parts = path.replace(/^\//, '').split('/').filter(Boolean).map(p => { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    if (parts[0] === 'tutorials' && !_tutorialsRoutable()) {
+      // Hidden tab (preview off, not shipped): never land on it, fall back to Archetypes.
+      parts = ['archetypes'];
+      try { history.replaceState(null, '', '/archetypes'); } catch (e) {}
+    }
     const section = parts[0];
     if (section === 'star-chart') {
       const seg = parts[1] || null;
       const tabKey = seg ? STAR_CHART_SLUG_TABS[seg] : null;
       if (tabKey) {
-        // seg is a tab slug (origin-system / railjack / special)
-        if ((tabKey === 'empyrean' || tabKey === 'special') && !state.starChart.showSpoilers) {
+        // seg is a tab slug (origin-system / tau / railjack / special)
+        if (_routeTabIsSpoiler(tabKey) && !state.starChart.showSpoilers) {
           state.starChart.showSpoilers = true;
           try { localStorage.setItem('starChart.showSpoilers', 'true'); } catch (e) {}
         }
@@ -187,7 +206,7 @@ function applyPath(path) {
       } else if (seg) {
         // seg is a planet slug — infer tab from the planet
         const tab = findPlanetTab(seg);
-        if ((tab === 'empyrean' || tab === 'special') && !state.starChart.showSpoilers) {
+        if (_routePlanetIsSpoiler(seg) && !state.starChart.showSpoilers) {
           state.starChart.showSpoilers = true;
           try { localStorage.setItem('starChart.showSpoilers', 'true'); } catch (e) {}
         }
@@ -198,6 +217,11 @@ function applyPath(path) {
       }
       if (state.tab === 'star-chart') renderStarChart();
       else selectTab('star-chart');
+    } else if (section === 'tutorials') {
+      // /tutorials -> landing; /tutorials/<slug>[/<section>] -> that tutorial (unknown slug -> landing)
+      selectTab('tutorials');
+      if (parts[1]) openTutorial(parts[1], parts[2] || null);
+      else if (typeof showTutorialIndex === 'function') showTutorialIndex();
     } else if (section === 'glossary') {
       selectTab('glossary');
     } else if (section === 'rivens') {
@@ -258,8 +282,8 @@ function getWarframeDetails(slug) {
       };
     }),
     acquisition: en.acquisition || pt.acquisition,
-    craftCost: pt.craftCost,         // numeric — locale-agnostic, lives on the PT base
-    requiresParts: pt.requiresParts, // structural — frame slugs are also locale-agnostic
+    craftCost: pt.craftCost,         // numeric: locale-agnostic, lives on the PT base
+    requiresParts: pt.requiresParts, // structural: frame slugs are also locale-agnostic
     subFrames: pt.subFrames,         // localized via `label[locale]` at render time
     railjackFarms: pt.railjackFarms, // localized via `note[locale]` at render time
   };
@@ -282,7 +306,7 @@ function setLocale(loc) {
     }
   });
 
-  // data-i18n-attr="<attr>:<key>" — sets the attribute (e.g. placeholder, aria-label)
+  // data-i18n-attr="<attr>:<key>": sets the attribute (e.g. placeholder, aria-label)
   document.querySelectorAll('[data-i18n-attr]').forEach(el => {
     const spec = el.dataset.i18nAttr || '';
     spec.split(';').forEach(pair => {
@@ -344,6 +368,8 @@ function setLocale(loc) {
   renderElementOrder();
   renderGlossaryToc();
   applyTermTipsToGlossary();
+  // Tutorials tab (js/tutorials.js): first render at boot, re-render of the open view on a language switch.
+  if (typeof renderTutorials === 'function') renderTutorials();
 }
 
 function selectArchetype(slug) {
@@ -358,7 +384,7 @@ function selectArchetype(slug) {
   }
   state.archetype = slug;
   const archetype = ARCHETYPES.find(a => a.slug === slug);
-  // Selecionar um arquétipo desliga o filtro de stats — modo "exclusivo".
+  // Selecionar um arquétipo desliga o filtro de stats: modo "exclusivo".
   state.activeStats = new Set();
   state.warframe = archetype && archetype.warframes.length > 0
     ? archetype.warframes[0].toLowerCase()
@@ -381,7 +407,7 @@ function selectStat(key) {
     state.activeStats.add(key);
   }
   // Once the user is manually filtering, the auto-archetype/warframe selection
-  // should release — the list of matching archetypes will glow as candidates.
+  // should release: the list of matching archetypes will glow as candidates.
   if (state.activeStats.size > 0) {
     state.archetype = null;
     state.warframe = null;
@@ -430,7 +456,7 @@ function selectForm(f) {
 
 // ── Void Relics: render ───────────────────────────────────────────────────
 // Fontes de drop sem nodo no Star Chart (bounties linkam pro planeta; ESO/lich
-// /sister são só texto — decidido 2026-06-19, ver PLAN §22.6).
+// /sister são só texto, decidido 2026-06-19, ver PLAN §22.6).
 const RELIC_SOURCES = {
   'cetus-bounty':     { name: { en: 'Cetus Bounties (Plains of Eidolon)',     'pt-BR': 'Contratos de Cetus (Planícies de Eidolon)' }, planet: 'earth' },
   'fortuna-bounty':   { name: { en: 'Fortuna Bounties (Orb Vallis)',          'pt-BR': 'Contratos de Fortuna (Orb Vallis)' },          planet: 'venus' },
@@ -442,6 +468,13 @@ const RELIC_SOURCES = {
   'lich-murmur':      { name: { en: 'Kuva Lich (murmurs)',                    'pt-BR': 'Kuva Lich (murmúrios)' } },
   'sister-murmur':    { name: { en: 'Sisters of Parvos (murmurs)',            'pt-BR': 'Sisters of Parvos (murmúrios)' } },
   'railjack':         { name: { en: 'Railjack',                               'pt-BR': 'Railjack' } },
+  // U45 refresh (scripts/_relics_refresh.py). wiki: https://wiki.warframe.com/w/Prime_Legends,
+  // https://wiki.warframe.com/w/Void_Relic#Requiem_Relics (U45)
+  'sanctuary-onslaught': { name: { en: 'Sanctuary Onslaught',                'pt-BR': 'Sanctuary Onslaught' } },
+  'void-storm':       { name: { en: 'Void Storms (Railjack)',                 'pt-BR': 'Missões Void Storm (Railjack)' } },
+  'kuva-siphon':      { name: { en: 'Kuva Siphon missions',                   'pt-BR': 'Missões Kuva Siphon' } },
+  'kuva-flood':       { name: { en: 'Kuva Flood missions',                    'pt-BR': 'Missões Kuva Flood' } },
+  'catulast':         { name: { en: 'Catulast (World-Seeder Oasis), for Cleaving Glaive Standing', 'pt-BR': 'Catulast (World-Seeder Oasis), por Reputação da Cleaving Glaive' }, planet: 'perita' },
 };
 const RELIC_REFINE = ['intact', 'exceptional', 'flawless', 'radiant'];
 let _relicsBound = false;
@@ -586,7 +619,7 @@ function renderRelicList() {
     view.appendChild(empty);
     return;
   }
-  const CAP = 200;  // mostra todas dentro de uma era (≤196); trunca só a visão "Todas"
+  const CAP = 250;  // mostra todas dentro de uma era (≤213 em U45); trunca só a visão "Todas"
   const grid = document.createElement('div');
   grid.className = 'relics-grid';
   list.slice(0, CAP).forEach(([slug, r]) => grid.appendChild(buildRelicCard(slug, r, q)));
@@ -647,7 +680,7 @@ function openRelicModal(slug) {
 
   if (r.vaulted) {
     if (r.era === 'requiem') {
-      // Requiem não é "vaulted" no sentido Prime — obtém-se com a Palladino.
+      // Requiem não é "vaulted" no sentido Prime: obtém-se com a Palladino.
       html += `<div class="relic-warning">⚠️ ${relicEsc(t('relic_requiem_palladino'))}</div>`;
     } else {
       let w = t('relic_vaulted_warning');
@@ -656,6 +689,9 @@ function openRelicModal(slug) {
       html += `<div class="relic-warning">⚠️ ${relicEsc(w)}</div>`;
     }
   }
+  // Nota por tipo de relíquia (Prime Legends, Vanguard, Baro), definida em data/relics.js.
+  const note = r.note && typeof RELIC_NOTES !== 'undefined' ? RELIC_NOTES[r.note] : null;
+  if (note) html += `<div class="relic-note">${relicEsc(relicLoc(note))}</div>`;
   if (r.era === 'requiem') {
     html += `<div class="relic-note">${relicEsc(t('relic_requiem_note'))}</div>`;
   }
@@ -674,7 +710,7 @@ function openRelicModal(slug) {
   }
   html += `<div class="relic-drops-grid" id="relic-drops-grid"></div>`;
 
-  // Locais de drop — filtros por tipo de missão (multi-select) + lista por planeta.
+  // Locais de drop: filtros por tipo de missão (multi-select) + lista por planeta.
   const loc = r.dropLocations || { nodes: [], sources: [] };
   if (loc.nodes.length || loc.sources.length) {
     html += `<h3 class="relic-section-label">${t('relic_locations')}</h3>`;
@@ -843,7 +879,7 @@ function updateRelicBars(r) {
     const f = sq.querySelector('.relic-sq-fill');
     if (f) f.style.width = fill + '%';
     const p = sq.querySelector('.relic-sq-pct');
-    if (p) p.textContent = ch != null ? ch + '%' : '—';
+    if (p) p.textContent = ch != null ? ch + '%' : '-';
   });
 }
 
@@ -872,7 +908,7 @@ function selectTab(tab) {
   const tutBtn = document.getElementById('tutorials-btn');
   if (archBtn) {
     archBtn.classList.toggle('active', tab === 'archetypes');
-    // Archetypes is the main page — neutral white so it doesn't clash with
+    // Archetypes is the main page: neutral white so it doesn't clash with
     // the per-archetype neon colors that light up when a stat/frame is picked.
     archBtn.style.setProperty('--neon-color', '#e8e8ea');
   }
@@ -894,7 +930,7 @@ function selectTab(tab) {
   }
   if (tutBtn) {
     tutBtn.classList.toggle('active', tab === 'tutorials');
-    // Coral/pink — unique in the palette (distinct from gold Void Relics and
+    // Coral/pink: unique in the palette (distinct from gold Void Relics and
     // orange-ish colors we had before).
     tutBtn.style.setProperty('--neon-color', '#ff6b8a');
   }
@@ -908,7 +944,7 @@ function selectTab(tab) {
 // Redirect into the Star Chart, drilled into `planetSlug` with a mission-type
 // filter pre-applied. Shared by resource-modal farm links, warframe acquisition
 // links and Railjack farm links. Crucially re-renders even when already on the
-// star-chart tab — selectTab() early-returns on an unchanged tab, which would
+// star-chart tab: selectTab() early-returns on an unchanged tab, which would
 // otherwise leave the new expansion/filter state on screen unrendered (the bug
 // when clicking a resource's farm link from within the Star Chart itself).
 function goToArchetype(warframeSlug) {
@@ -923,12 +959,13 @@ function goToArchetype(warframeSlug) {
   });
 }
 
-function goToStarChart(planetSlug, filterTypes) {
+function goToStarChart(planetSlug, filterTypes, nodeSlug) {
   const tab = findPlanetTab(planetSlug);
-  // Navigating to a Railjack/Special target (e.g. a warframe's Railjack farm
-  // link) while spoilers are OFF: enable spoilers so the destination tab is
-  // actually visible — the user explicitly chose to go there.
-  if ((tab === 'empyrean' || tab === 'special') && !state.starChart.showSpoilers) {
+  // Navigating to a hidden target (Railjack/Special/Tau tab, a quest-locked
+  // planet like Zariman, or a node in a locked section when nodeSlug is given)
+  // while spoilers are OFF: enable spoilers so the destination is actually
+  // visible, since the user explicitly chose to go there.
+  if (starChartTargetIsSpoiler(planetSlug, nodeSlug) && !state.starChart.showSpoilers) {
     state.starChart.showSpoilers = true;
     try { localStorage.setItem('starChart.showSpoilers', 'true'); } catch (e) {}
   }
@@ -944,42 +981,23 @@ function goToStarChart(planetSlug, filterTypes) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function selectStatusPhysical(slug) {
-  if (state.statusPhysical === slug) {
-    state.statusPhysical = null;
-  } else {
-    state.statusPhysical = slug;
-    state.statusElementals.clear();
-    state.statusSpecial = null;
-  }
+// Status Effects: one node (or Special pill) at a time. Clicking the active one
+// again hides the info panel.
+function selectStatus(slug) {
+  state.statusSelected = state.statusSelected === slug ? null : slug;
   renderStatusEffects();
+  if (state.statusSelected) revealStatusInfo();
 }
 
-function selectStatusElemental(slug) {
-  if (state.statusElementals.has(slug)) {
-    state.statusElementals.delete(slug);
-  } else {
-    if (state.statusPhysical) state.statusPhysical = null;
-    if (state.statusSpecial) state.statusSpecial = null;
-    if (state.statusElementals.size >= 2) {
-      // Evict the oldest (first inserted) to keep at most 2.
-      const first = state.statusElementals.values().next().value;
-      state.statusElementals.delete(first);
-    }
-    state.statusElementals.add(slug);
+// The panel sits under both diagrams, so on phones it can open below the fold.
+// Scroll only when its top is off-screen, so desktop clicks don't jump around.
+function revealStatusInfo() {
+  const info = document.getElementById('status-info');
+  if (!info || info.classList.contains('hidden')) return;
+  const top = info.getBoundingClientRect().top;
+  if (top > window.innerHeight - 60) {
+    window.scrollBy({ top: top - window.innerHeight * 0.3, behavior: 'smooth' });
   }
-  renderStatusEffects();
-}
-
-function selectStatusSpecial(slug) {
-  if (state.statusSpecial === slug) {
-    state.statusSpecial = null;
-  } else {
-    state.statusSpecial = slug;
-    state.statusPhysical = null;
-    state.statusElementals.clear();
-  }
-  renderStatusEffects();
 }
 
 function render() {
@@ -1106,7 +1124,7 @@ function renderWarframeDetail(slug) {
     btn.className = 'ability-tab';
     if (ab.type === 'passive') btn.classList.add('passive');
     if (i === state.activeAbility) btn.classList.add('active');
-    btn.textContent = ab.type === 'passive' ? `${t('passive_prefix')} — ${ab.name}` : ab.name;
+    btn.textContent = ab.type === 'passive' ? `${t('passive_prefix')}: ${ab.name}` : ab.name;
     if (i === subsIdx) {
       btn.classList.add('is-subsumable');
       btn.insertAdjacentHTML('afterbegin', `<img class="ability-tab-helm" src="https://wiki.warframe.com/images/${HELM_ICON}" alt="" title="Helminth">`);
@@ -1121,7 +1139,7 @@ function renderWarframeDetail(slug) {
   renderPortrait();
 }
 
-// §16.6 — Sum per-part resource costs into a single { slug: total } map.
+// §16.6: Sum per-part resource costs into a single { slug: total } map.
 // Input shape: { neuroptics: { ferrite: 1000, ... }, chassis: { ... }, ... }
 // Output: { ferrite: 4500, rubedo: 800, ... } sorted at render time.
 function aggregateCraftCost(craftCost) {
@@ -1139,7 +1157,7 @@ function aggregateCraftCost(craftCost) {
 // Merge a `details` object's craftCost AND every subFrame's craftCost AND every
 // donor-part's craftCost into a single aggregated total. Used for both Equinox
 // (subFrames) and Chroma (requiresParts) so the pill grid at the top of the
-// section reflects the FULL shopping list — including resources you need to
+// section reflects the FULL shopping list, including resources you need to
 // build the cross-frame ingredients.
 function aggregateFullCraftCost(details) {
   const total = aggregateCraftCost(details.craftCost);
@@ -1204,12 +1222,12 @@ function buildCraftCostSection(details) {
   });
   section.appendChild(grid);
 
-  // Cross-frame ingredients (Chroma case) — clickable to jump to donor frame.
+  // Cross-frame ingredients (Chroma case): clickable to jump to donor frame.
   if (Array.isArray(details.requiresParts) && details.requiresParts.length > 0) {
     section.appendChild(buildRequiresPartsBlock(details.requiresParts));
   }
 
-  // Sub-frames (Equinox case) — collapsible breakdown per aspect.
+  // Sub-frames (Equinox case): collapsible breakdown per aspect.
   if (Array.isArray(details.subFrames) && details.subFrames.length > 0) {
     section.appendChild(buildSubFramesBlock(details.subFrames));
   }
@@ -1261,7 +1279,7 @@ function buildDonorPartRow(req) {
   const row = document.createElement('div');
   row.className = 'acquisition-donor-part';
 
-  // Title bar — clickable, jumps to the donor warframe.
+  // Title bar: clickable, jumps to the donor warframe.
   const titleBar = document.createElement('button');
   titleBar.type = 'button';
   titleBar.className = 'acquisition-donor-part-title';
@@ -1320,7 +1338,7 @@ function buildDonorPartRow(req) {
     });
     row.appendChild(grid);
   } else {
-    // Donor frame doesn't have craftCost populated yet — show a hint.
+    // Donor frame doesn't have craftCost populated yet: show a hint.
     const stub = document.createElement('div');
     stub.className = 'acquisition-donor-part-stub';
     stub.textContent = t('craft_donor_data_pending');
@@ -1472,7 +1490,7 @@ function renderAcquisitionBox(details) {
     box.appendChild(rec);
   }
 
-  // §16.6 Craft Cost — aggregated shopping list of all resources to build the
+  // §16.6 Craft Cost: aggregated shopping list of all resources to build the
   // full frame. Each pill is clickable and opens the resource modal (which has
   // the recommended farm node). Also handles cross-frame requirements (Chroma)
   // and multi-aspect frames (Equinox).
@@ -1480,7 +1498,7 @@ function renderAcquisitionBox(details) {
     box.appendChild(buildCraftCostSection(details));
   }
 
-  // Star Chart link — if this warframe drops from a node we have mapped, show
+  // Star Chart link: if this warframe drops from a node we have mapped, show
   // a clickable link that switches to Star Chart and drills into that planet.
   const dropLocation = findWarframeDropNode(state.warframe);
   if (dropLocation) {
@@ -1503,12 +1521,12 @@ function renderAcquisitionBox(details) {
     link.addEventListener('click', () => {
       // §20.2/§20.5: drill into the right planet (and top-level tab) with a
       // filter matching the node's mission type so only the relevant node shows.
-      goToStarChart(dropLocation.planet.slug, [dropLocation.node.type]);
+      goToStarChart(dropLocation.planet.slug, [dropLocation.node.type], dropLocation.node.slug);
     });
     box.appendChild(link);
   }
 
-  // "Also in The Circuit" link — frames whose acquisition lists the Duviri
+  // "Also in The Circuit" link: frames whose acquisition lists the Duviri
   // Circuit rotation get a shortcut to that node. Detected from the (localized)
   // `alternative` text, which says "Circuit" in both EN and PT-BR.
   const altText = details.acquisition && details.acquisition.alternative;
@@ -1534,7 +1552,7 @@ function renderAcquisitionBox(details) {
     box.appendChild(link);
   }
 
-  // §20.5 — Railjack alt-farm links (Oberon, Ash, Sevagoth, ...). Each link
+  // §20.5: Railjack alt-farm links (Oberon, Ash, Sevagoth, ...). Each link
   // jumps to the Empyrean tab with the listed Proxima expanded and the
   // recommended mission types pre-applied as filters.
   if (Array.isArray(details.railjackFarms) && details.railjackFarms.length > 0) {
@@ -1851,7 +1869,8 @@ function buildStatsBar() {
 
 function buildArchetypeBar() {
   const bar = document.getElementById('archetype-bar');
-  ARCHETYPES.forEach(a => {
+  // Arquétipos sem membros (ex.: Rework desde o U44) não viram pill: clicar levaria a um card vazio.
+  ARCHETYPES.filter(a => a.warframes.length > 0).forEach(a => {
     const pill = document.createElement('button');
     pill.className = 'archetype-pill';
     pill.dataset.archetype = a.slug;
@@ -1872,27 +1891,140 @@ function buildArchetypeBar() {
   });
 }
 
+// Status Effects diagrams. Coordinates are in each diagram's viewBox units
+// (100 wide, STATUS_DIAGRAM_H tall). Base nodes have fixed spots; every
+// combination node sits at the midpoint of the line between its two parents
+// (its `components`). lbl = label side: t(op), b(ottom), l(eft), r(ight).
+const STATUS_DIAGRAM_H = 96;
+const STATUS_DIAGRAMS = {
+  // Elemental triangle: Electricity top, Heat bottom left, Cold bottom right, Toxin centre.
+  elemental: {
+    base: { electricity: [50, 14, 't'], heat: [13, 80, 'b'], cold: [87, 80, 'b'], toxin: [50, 58, 'b'] },
+    combos: { radiation: 'l', magnetic: 'r', blast: 'b', gas: 't', corrosive: 'b', viral: 't' },
+  },
+  // Physical "Y": Tau centre, Slash top left, Puncture top right, Impact bottom.
+  physical: {
+    base: { slash: [14, 16, 't'], puncture: [86, 16, 't'], tau: [50, 44, 't'], impact: [50, 84, 'b'] },
+    combos: { rend: 'b', marrow: 'b', bind: 'b' },
+  },
+};
+const STATUS_SVG_NS = 'http://www.w3.org/2000/svg';
+
+function statusSvgEl(tag, attrs) {
+  const node = document.createElementNS(STATUS_SVG_NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return node;
+}
+
 function buildStatusBars() {
-  const phyBar = document.getElementById('status-bar-physical');
-  const eleBar = document.getElementById('status-bar-elemental');
+  buildStatusDiagram('elemental');
+  buildStatusDiagram('physical');
+
   const spcBar = document.getElementById('status-bar-special');
-  if (!phyBar || !eleBar) return;
-
-  phyBar.innerHTML = '';
-  eleBar.innerHTML = '';
-  if (spcBar) spcBar.innerHTML = '';
-
-  STATUS_PHYSICAL_KEYS.forEach(slug => {
-    phyBar.appendChild(buildStatusPill(slug, () => selectStatusPhysical(slug)));
+  if (!spcBar) return;
+  spcBar.innerHTML = '';
+  STATUS_SPECIAL_ROW_KEYS.forEach(slug => {
+    spcBar.appendChild(buildStatusPill(slug, () => selectStatus(slug)));
   });
-  STATUS_ELEMENTAL_KEYS.forEach(slug => {
-    eleBar.appendChild(buildStatusPill(slug, () => selectStatusElemental(slug)));
+}
+
+// One diagram: an SVG layer for the glowing lines (one line per combination,
+// gradient parent -> combination -> parent) and real <button> nodes on top,
+// positioned in % so the whole thing scales with its aspect-ratio box.
+function buildStatusDiagram(key) {
+  const box = document.getElementById(`status-diagram-${key}`);
+  if (!box) return;
+  const layout = STATUS_DIAGRAMS[key];
+  const H = STATUS_DIAGRAM_H;
+
+  const pos = {};
+  Object.entries(layout.base).forEach(([slug, [x, y, lbl]]) => { pos[slug] = { x, y, lbl, base: true }; });
+  Object.entries(layout.combos).forEach(([slug, lbl]) => {
+    const [a, b] = STATUS_EFFECTS[slug].components;
+    pos[slug] = { x: (pos[a].x + pos[b].x) / 2, y: (pos[a].y + pos[b].y) / 2, lbl, base: false };
   });
-  if (spcBar) {
-    STATUS_SPECIAL_KEYS.forEach(slug => {
-      spcBar.appendChild(buildStatusPill(slug, () => selectStatusSpecial(slug)));
+
+  box.innerHTML = '';
+  box.style.aspectRatio = `100 / ${H}`;
+
+  const svg = statusSvgEl('svg', { class: 'status-diagram-lines', viewBox: `0 0 100 ${H}`, 'aria-hidden': 'true', focusable: 'false' });
+  const defs = statusSvgEl('defs', {});
+  // userSpaceOnUse: horizontal/vertical lines have a zero-height/width bbox,
+  // which would clip an objectBoundingBox filter or gradient to nothing.
+  const glow = statusSvgEl('filter', { id: `status-glow-${key}`, filterUnits: 'userSpaceOnUse', x: -10, y: -10, width: 120, height: H + 20 });
+  glow.appendChild(statusSvgEl('feGaussianBlur', { stdDeviation: 1.4 }));
+  defs.appendChild(glow);
+  svg.appendChild(defs);
+
+  // Each parent-to-parent line is drawn as two half segments meeting under the
+  // combination node (parent colour -> combination colour), so selecting a base
+  // type can light just its own half.
+  Object.keys(layout.combos).forEach(slug => {
+    STATUS_EFFECTS[slug].components.forEach(from => {
+      const ends = { x1: pos[from].x, y1: pos[from].y, x2: pos[slug].x, y2: pos[slug].y };
+      const gradId = `status-grad-${slug}-${from}`;
+      const grad = statusSvgEl('linearGradient', { id: gradId, gradientUnits: 'userSpaceOnUse', ...ends });
+      grad.appendChild(statusSvgEl('stop', { offset: 0, 'stop-color': STATUS_EFFECTS[from].color }));
+      grad.appendChild(statusSvgEl('stop', { offset: 1, 'stop-color': STATUS_EFFECTS[slug].color }));
+      defs.appendChild(grad);
+
+      const g = statusSvgEl('g', { class: 'status-line', 'data-seg': `${slug}:${from}` });
+      g.appendChild(statusSvgEl('line', { ...ends, class: 'status-line-glow', stroke: `url(#${gradId})`, filter: `url(#status-glow-${key})` }));
+      g.appendChild(statusSvgEl('line', { ...ends, class: 'status-line-core', stroke: `url(#${gradId})` }));
+      svg.appendChild(g);
+    });
+  });
+  box.appendChild(svg);
+
+  // Base nodes first, then combinations (keyboard tab order).
+  Object.entries(pos).forEach(([slug, p]) => box.appendChild(buildStatusNode(slug, p, H)));
+}
+
+function buildStatusNode(slug, p, H) {
+  const eff = STATUS_EFFECTS[slug];
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = `status-node ${p.base ? 'status-node--base' : 'status-node--combo'}`;
+  btn.dataset.status = slug;
+  btn.style.left = `${p.x}%`;
+  btn.style.top = `${(p.y / H) * 100}%`;
+  btn.style.setProperty('--neon-color', eff.color);
+  btn.setAttribute('aria-pressed', 'false');
+
+  const ring = document.createElement('span');
+  ring.className = 'status-node-ring';
+  const img = document.createElement('img');
+  img.className = 'status-node-icon';
+  img.src = `assets/icons/status/${slug}.png`;
+  img.alt = '';
+  ring.appendChild(img);
+  btn.appendChild(ring);
+
+  const label = document.createElement('span');
+  label.className = `status-node-label status-node-label--${p.lbl}`;
+  label.textContent = statusName(slug);
+  btn.appendChild(label);
+
+  btn.addEventListener('click', () => selectStatus(slug));
+  return btn;
+}
+
+// What lights up with the selected node: a combination lights its two parents
+// and both halves of its line; a base type lights the combinations it makes and
+// the half segments leading to them. Segment keys are "combo:parent".
+function statusRelations(slug) {
+  const nodes = new Set();
+  const lines = new Set();
+  const eff = slug && STATUS_EFFECTS[slug];
+  if (!eff) return { nodes, lines };
+  if (eff.components) {
+    eff.components.forEach(c => { nodes.add(c); lines.add(`${slug}:${c}`); });
+  } else {
+    Object.entries(STATUS_EFFECTS).forEach(([c, e]) => {
+      if (e.components && e.components.includes(slug)) { nodes.add(c); lines.add(`${c}:${slug}`); }
     });
   }
+  return { nodes, lines };
 }
 
 function buildStatusPill(slug, onClick) {
@@ -1916,43 +2048,25 @@ function buildStatusPill(slug, onClick) {
 }
 
 function renderStatusEffects() {
-  // Determine which slug (if any) is currently displayed in the info block.
-  let activeSlug = null;
-  if (state.statusSpecial) {
-    activeSlug = state.statusSpecial;
-  } else if (state.statusPhysical) {
-    activeSlug = state.statusPhysical;
-  } else if (state.statusElementals.size === 1) {
-    activeSlug = [...state.statusElementals][0];
-  } else if (state.statusElementals.size === 2) {
-    activeSlug = combinationSlug(state.statusElementals);
-  }
+  // The slug (if any) currently displayed in the info block.
+  const activeSlug = state.statusSelected && STATUS_EFFECTS[state.statusSelected] ? state.statusSelected : null;
+  const rel = statusRelations(activeSlug);
 
-  // Update physical pills
-  const hasPhysical = !!state.statusPhysical;
-  const hasElem = state.statusElementals.size > 0;
-  const hasSpecial = !!state.statusSpecial;
-  document.querySelectorAll('#status-bar-physical .status-pill').forEach(p => {
-    const slug = p.dataset.status;
-    const isActive = slug === state.statusPhysical;
-    p.classList.toggle('active', isActive);
-    p.classList.toggle('dimmed', hasElem || hasSpecial || (hasPhysical && !isActive));
+  // Diagram nodes and Special pills share the rules: the selected one glows,
+  // related ones stay lit, everything else dims.
+  document.querySelectorAll('.status-diagram-box .status-node, #status-bar-special .status-pill').forEach(n => {
+    const slug = n.dataset.status;
+    const isActive = slug === activeSlug;
+    const isLit = !isActive && rel.nodes.has(slug);
+    n.classList.toggle('active', isActive);
+    n.classList.toggle('lit', isLit);
+    n.classList.toggle('dimmed', !!activeSlug && !isActive && !isLit);
+    n.setAttribute('aria-pressed', isActive ? 'true' : 'false');
   });
-
-  // Update elemental pills
-  document.querySelectorAll('#status-bar-elemental .status-pill').forEach(p => {
-    const slug = p.dataset.status;
-    const isActive = state.statusElementals.has(slug);
-    p.classList.toggle('active', isActive);
-    p.classList.toggle('dimmed', hasPhysical || hasSpecial || (hasElem && !isActive));
-  });
-
-  // Update special pills
-  document.querySelectorAll('#status-bar-special .status-pill').forEach(p => {
-    const slug = p.dataset.status;
-    const isActive = slug === state.statusSpecial;
-    p.classList.toggle('active', isActive);
-    p.classList.toggle('dimmed', hasPhysical || hasElem || (hasSpecial && !isActive));
+  document.querySelectorAll('.status-diagram-box .status-line').forEach(l => {
+    const isLit = rel.lines.has(l.dataset.seg);
+    l.classList.toggle('lit', isLit);
+    l.classList.toggle('dimmed', !!activeSlug && !isLit);
   });
 
   // Info block
@@ -2058,7 +2172,7 @@ function buildGrid() {
 // Filters shown as chips in the toolbar. 'all' shows everything; 'assassination'
 // is the killer feature for beginners (find boss → warframe drops). The rest
 // are the most common mission types.
-const STAR_CHART_FILTERS = ['all', 'assassination', 'survival', 'defense', 'mobile_defense', 'mirror_defense', 'shrine_defense', 'stage_defense', 'spy', 'capture', 'exterminate', 'rescue', 'sabotage', 'excavation', 'interception', 'disruption', 'defection', 'hijack', 'arena', 'pursuit', 'assault', 'alchemy', 'ascension', 'abyssal_zone', 'infested_salvage', 'archwing', 'free_flight', 'skirmish', 'volatile', 'orphix', 'free_roam', 'bounty', 'faceoff', 'hell_scrub', 'legacyte_harvest', 'follies_hunt', 'temporal_archimedea', 'deep_archimedea', 'descendia', 'perita_rebellion', 'void_cascade', 'void_flood', 'void_armageddon'];
+const STAR_CHART_FILTERS = ['all', 'assassination', 'survival', 'defense', 'mobile_defense', 'mirror_defense', 'shrine_defense', 'stage_defense', 'spy', 'capture', 'exterminate', 'rescue', 'sabotage', 'excavation', 'interception', 'disruption', 'defection', 'hijack', 'arena', 'pursuit', 'assault', 'alchemy', 'ascension', 'abyssal_zone', 'infested_salvage', 'archwing', 'free_flight', 'skirmish', 'volatile', 'orphix', 'free_roam', 'bounty', 'faceoff', 'hell_scrub', 'legacyte_harvest', 'follies_hunt', 'temporal_archimedea', 'deep_archimedea', 'icebind', 'descendia', 'perita_rebellion', 'void_cascade', 'void_flood', 'void_armageddon', 'mayhem', 'racket', 'sandstorm_survival', 'harvest', 'engineer_defense', 'convoy'];
 
 function planetMatchesFilter(planet, filters, search) {
   if (!planet) return false;
@@ -2137,9 +2251,9 @@ function toggleStarChartSpoilers() {
   state.starChart.showSpoilers = next;
   try { localStorage.setItem('starChart.showSpoilers', next ? 'true' : 'false'); } catch (e) {}
   if (!next) {
-    // Turning spoilers OFF: the Railjack/Special tabs are now hidden, so snap
+    // Turning spoilers OFF: the Railjack/Special/Tau tabs are now hidden, so snap
     // back to Origin System and drop any expansion that lives in a hidden tab.
-    if (state.starChart.tab === 'empyrean' || state.starChart.tab === 'special') {
+    if (isSpoilerTab(state.starChart.tab)) {
       state.starChart.tab = 'origin-system';
       state.starChart.expandedPlanet = null;
     }
@@ -2154,7 +2268,7 @@ function toggleStarChartSpoilers() {
 }
 
 function renderStarChart() {
-  // The legacy #star-chart-filters container is no longer used — chips are now
+  // The legacy #star-chart-filters container is no longer used: chips are now
   // rendered per-tab inside the grid (see buildStarChartMissionFilters). Empty
   // it on every render so any stale chips from earlier loads disappear.
   const legacy = document.getElementById('star-chart-filters');
@@ -2163,12 +2277,12 @@ function renderStarChart() {
   const view = document.getElementById('star-chart-view');
   if (!view) return;
   view.innerHTML = '';
-  // Always render the grid — detail content is rendered inline inside the
+  // Always render the grid: detail content is rendered inline inside the
   // expanded card (no separate drill-down view).
   renderStarChartGrid(view);
 }
 
-// §20.5 — Mission filter chips, rendered INSIDE the current tab's section
+// §20.5: Mission filter chips, rendered INSIDE the current tab's section
 // (between the tab buttons and the planet grid). Each tab shows only the
 // mission types that actually appear on its planet set, so Railjack doesn't
 // surface Mobile Defense / Excavation, and Origin doesn't surface Skirmish.
@@ -2178,9 +2292,12 @@ function buildStarChartMissionFilters() {
 
   // Collect every mission type used on this tab's planets so we can show only
   // those chips. Origin System has all of them; Railjack is a smaller subset.
+  // Spoiler-aware: with spoilers OFF, types that only exist on hidden planets or
+  // sections (Zariman's Void types, The Icebind, Deep Archimedea) get no chip.
   const usedTypes = new Set();
   currentTabPlanets().forEach(p => {
-    (p.nodes || []).forEach(n => {
+    if (!state.starChart.showSpoilers && p.spoilerLocked) return;
+    planetNodesFiltered(p, new Set(), '').forEach(n => {
       if (n.type) usedTypes.add(n.type);
     });
   });
@@ -2240,13 +2357,15 @@ function buildSpoilerToggleRow() {
   return row;
 }
 
-// §20.5 — Top-level Star Chart tab selector. Three rectangular buttons,
+// §20.5: Top-level Star Chart tab selector. Three rectangular buttons,
 // centered, side by side. Each one has a placeholder image with a left→right
 // gradient fade and the tab label on the right side. Layout-only for now:
 // click updates state and visually re-paints the row, but doesn't yet filter
 // the planet grid (that wiring will land in a follow-up commit).
 const STAR_CHART_TABS = [
   { key: 'origin-system', labelKey: 'star_chart_tab_origin',   theme: 'origin',   image: 'assets/backgrounds/OriginSystem.jpg' },
+  // Update 45: the Tau System star chart (Fornax, Perita). Hidden while spoilers are OFF.
+  { key: 'tau',           labelKey: 'star_chart_tab_tau',      theme: 'tau',      image: 'assets/backgrounds/Tau.jpg'          },
   { key: 'empyrean',      labelKey: 'star_chart_tab_empyrean', theme: 'empyrean', image: 'assets/backgrounds/Railjack.jpg'     },
   { key: 'special',       labelKey: 'star_chart_tab_special',  theme: 'special',  image: 'assets/backgrounds/Special.png'      },
 ];
@@ -2273,7 +2392,7 @@ function buildStarChartTopTabs() {
     btn.dataset.theme = spec.theme;
     if (state.starChart.tab === spec.key) btn.classList.add('active');
 
-    // Image layer — real background from assets/backgrounds/, falling back to
+    // Image layer: real background from assets/backgrounds/, falling back to
     // the theme-specific CSS gradient when no image is set.
     const img = document.createElement('span');
     img.className = 'star-chart-top-tab-image';
@@ -2297,12 +2416,12 @@ function buildStarChartTopTabs() {
 
     btn.addEventListener('click', () => {
       if (state.starChart.tab === spec.key) return;
-      if ((spec.key === 'empyrean' || spec.key === 'special') && !state.starChart.showSpoilers) {
+      if (isSpoilerTab(spec.key) && !state.starChart.showSpoilers) {
         state.starChart.showSpoilers = true;
         try { localStorage.setItem('starChart.showSpoilers', 'true'); } catch (e) {}
       }
       state.starChart.tab = spec.key;
-      // Collapse any expanded planet from the previous tab — it doesn't exist
+      // Collapse any expanded planet from the previous tab: it doesn't exist
       // in the new tab's planet set, so leaving it expanded would render
       // nothing and look broken.
       state.starChart.expandedPlanet = null;
@@ -2320,7 +2439,7 @@ function renderStarChartGrid(view) {
   // Spoiler toggle in its own centered row above the planet grid.
   view.appendChild(buildSpoilerToggleRow());
 
-  // §20.5 — top-level Star Chart tabs (Origin System / Railjack / Special).
+  // §20.5: top-level Star Chart tabs (Origin System / Railjack / Special).
   // Hidden entirely with spoilers OFF (only Origin System is base game), so the
   // builder returns null when a single tab would remain.
   const topTabs = buildStarChartTopTabs();
@@ -2351,7 +2470,7 @@ function renderStarChartGrid(view) {
     const empty = document.createElement('div');
     empty.className = 'star-chart-empty';
     // Friendlier message when the tab itself has no content yet
-    // (Special is the canonical case — its data lands in a follow-up).
+    // (Special is the canonical case: its data lands in a follow-up).
     if (state.starChart.tab === 'special' && currentTabPlanets().length === 0) {
       empty.textContent = t('star_chart_tab_coming_soon');
     } else {
@@ -2362,7 +2481,7 @@ function renderStarChartGrid(view) {
     view.appendChild(grid);
   }
 
-  // All-resources section — global list below the planet grid with its own
+  // All-resources section: global list below the planet grid with its own
   // search bar. When a planet is expanded, the list filters to that planet's
   // resources only. Click on a resource opens the same modal.
   view.appendChild(buildAllResourcesSection(state.starChart.expandedPlanet));
@@ -2407,7 +2526,7 @@ function buildAllResourcesSection(filterPlanetSlug) {
   header.appendChild(searchWrap);
   section.appendChild(header);
 
-  // Filter chips — only on the global list, not on planet-specific.
+  // Filter chips: only on the global list, not on planet-specific.
   // Three independent dimensions, AND-combined: Rarity, Location, Source.
   let rarityChips = null, locationChips = null, sourceChips = null;
   if (!filterPlanet) {
@@ -2448,7 +2567,7 @@ function buildAllResourcesSection(filterPlanetSlug) {
     return true;
   }).slice().sort((a, b) => resourceName(a).localeCompare(resourceName(b)));
 
-  // Compute which source keys actually appear in our data — skip empty chips.
+  // Compute which source keys actually appear in our data: skip empty chips.
   const usedSourceSet = new Set();
   sortedSlugs.forEach(s => {
     const arr = RESOURCES[s]?.sources;
@@ -2589,7 +2708,7 @@ function buildPlanetCard(planet, filters, search) {
   // (but never hide the currently-expanded card)
   if (!isExpanded && matchingNodes.length === 0 && !planetNameMatchesSearch) {
     if (filters.size === 0 && !search) {
-      // fall through — show all
+      // fall through: show all
     } else {
       return null;
     }
@@ -2601,7 +2720,7 @@ function buildPlanetCard(planet, filters, search) {
   name.className = 'star-chart-planet-card-name';
   name.textContent = planetName(planet);
   header.appendChild(name);
-  // Regions (Special tab) have no level range — omit the pill rather than
+  // Regions (Special tab) have no level range: omit the pill rather than
   // render "Lv undefined".
   if (planet.levelRange) {
     const level = document.createElement('span');
@@ -2610,7 +2729,7 @@ function buildPlanetCard(planet, filters, search) {
     header.appendChild(level);
   }
 
-  // Regions have no faction — skip the faction tag entirely (built/appended
+  // Regions have no faction: skip the faction tag entirely (built/appended
   // only when present).
   const factionTag = planet.faction ? document.createElement('div') : null;
   if (factionTag) {
@@ -2626,7 +2745,7 @@ function buildPlanetCard(planet, filters, search) {
   // Show "matching/total-visible" when a mission filter is active OR when a
   // search actually matched nodes (so "war" on Mars shows e.g. 1/18). When the
   // search only matched the planet *name* (no node matches), show the plain
-  // total — all nodes are relevant there.
+  // total: all nodes are relevant there.
   const visibleTotal = planetNodesFiltered(planet, new Set(), '').length;
   if (filters.size > 0 || (search && matchingNodes.length > 0)) {
     count.textContent = `${matchingNodes.length}/${visibleTotal} ${t('star_chart_nodes')}`;
@@ -2636,21 +2755,27 @@ function buildPlanetCard(planet, filters, search) {
   meta.appendChild(count);
 
   // Warframe drops shown as corner badges (icon + name in red) for the compact
-  // card — see CSS .star-chart-planet-card-wf-badge. Skip when expanded. Any
+  // card - see CSS .star-chart-planet-card-wf-badge. Skip when expanded. Any
   // node that drops a warframe qualifies (boss assassinations + special-system
-  // drops like Höllvania/Descendia).
-  const assassinations = planet.nodes.filter(n => n.warframeDrop);
+  // drops like Höllvania/Descendia). Spoiler-aware (nodes in locked sections,
+  // e.g. Albrecht's Laboratories, don't leak badges while spoilers are OFF).
+  const assassinations = planetNodesFiltered(planet, new Set(), '').filter(n => n.warframeDrop);
 
   card.appendChild(header);
   if (factionTag) card.appendChild(factionTag);
-  // Compact meta only when not expanded — expanded card shows full node list instead.
+  // Compact meta only when not expanded: expanded card shows full node list instead.
   if (!isExpanded) {
     card.appendChild(meta);
     if (assassinations.length > 0) {
       const wfWrap = document.createElement('div');
       wfWrap.className = 'star-chart-planet-card-wf-wrap';
+      // One badge per frame, even when several nodes drop its parts (Narin on
+      // every Zariman node, Brysko on the three Fornax bounties).
+      const seenWf = new Set();
       assassinations.forEach(n => {
         warframeDropSlugs(n.warframeDrop).forEach(slug => {
+          if (seenWf.has(slug)) return;
+          seenWf.add(slug);
           const wfName = ALL_WARFRAMES.find(w => w.toLowerCase() === slug) || (slug.charAt(0).toUpperCase() + slug.slice(1));
           const badge = document.createElement('div');
           badge.className = 'star-chart-planet-card-wf-badge';
@@ -2687,6 +2812,19 @@ function buildPlanetCard(planet, filters, search) {
     // Detail content wrapper sits above the bg image
     const detail = document.createElement('div');
     detail.className = 'star-chart-card-detail';
+    // Planet-level note (Eris Mortem rename, Zariman, Tau planets), shown above
+    // the node list with the section-header look, tinted by the faction color.
+    if (planet.note) {
+      const pNote = document.createElement('div');
+      pNote.className = 'star-chart-node-section-header star-chart-planet-note';
+      const pf = getFaction(planet.faction);
+      if (pf) pNote.style.setProperty('--section-color', pf.color);
+      const pNoteText = document.createElement('div');
+      pNoteText.className = 'star-chart-node-section-note';
+      pNoteText.textContent = planet.note[state.locale] || planet.note[DEFAULT_LOCALE] || '';
+      pNote.appendChild(pNoteText);
+      detail.appendChild(pNote);
+    }
     const nodes = planetNodesFiltered(planet, filters, search);
     if (nodes.length === 0) {
       const empty = document.createElement('div');
@@ -2718,7 +2856,7 @@ function buildPlanetCard(planet, filters, search) {
   return card;
 }
 
-// renderStarChartPlanetDetail was removed — detail now renders inline inside
+// renderStarChartPlanetDetail was removed: detail now renders inline inside
 // the expanded planet card via buildPlanetCard's `isExpanded` branch.
 
 function buildResourcesSection(planet) {
@@ -2866,7 +3004,7 @@ function buildNodeRow(node) {
   const typeLabel = document.createElement('span');
   typeLabel.textContent = missionTypeName(node.type);
   typeWrap.appendChild(typeLabel);
-  // Archwing indicator — white glyph in a neon ring tinted by the node's
+  // Archwing indicator: white glyph in a neon ring tinted by the node's
   // mission-type color, sitting just right of the mission-type tag.
   if (node.archwing) {
     const aw = document.createElement('span');
@@ -2884,12 +3022,12 @@ function buildNodeRow(node) {
 
   const lvl = document.createElement('span');
   lvl.className = 'star-chart-node-level';
-  // Hubs (e.g. Höllvania Central Mall) have no level — leave the pill empty to
+  // Hubs (e.g. Höllvania Central Mall) have no level: leave the pill empty to
   // keep the row grid aligned rather than showing "Lv undefined".
   lvl.textContent = node.levelRange ? `Lv ${node.levelRange}` : '';
   row.appendChild(lvl);
 
-  // Drop column — any node that drops a warframe gets a boss pill (if it has a
+  // Drop column: any node that drops a warframe gets a boss pill (if it has a
   // boss) + the warframe icon/name beside it. Other boss nodes just get the
   // pill. Covers assassinations and special-system drops (Höllvania Stage
   // Defense → Temple, Central Mall → Cyte-09, Descendia → Uriel, etc.).
@@ -3001,7 +3139,7 @@ function openResourceModal(slug) {
     body.appendChild(usedSec);
   }
 
-  // Recommended farm — explicit `recommendedFarm` wins; otherwise derive a link
+  // Recommended farm: explicit `recommendedFarm` wins; otherwise derive a link
   // to the matching open-world node straight from the resource's source tags.
   const farm = r.recommendedFarm || deriveOpenWorldFarm(r);
   if (farm) {
@@ -3023,7 +3161,7 @@ function openResourceModal(slug) {
       linkBtn.textContent = `${planetName(targetPlanet)} / ${nodeName(targetNode)} (${missionTypeName(targetNode.type)})`;
       linkBtn.addEventListener('click', () => {
         closeResourceModal();
-        goToStarChart(farm.planet, [targetNode.type]);
+        goToStarChart(farm.planet, [targetNode.type], targetNode.slug);
       });
       farmBox.appendChild(linkBtn);
     }
@@ -3100,7 +3238,7 @@ window.addEventListener('popstate', () => applyPath(window.location.pathname));
 function setupTabNav() {
   // Mobile hamburger: toggles the nav drawer (.header-nav). Closes when a nav
   // item is tapped or when clicking outside. CSS-gated to mobile, so on desktop
-  // the toggle is hidden and the drawer is always an inline row — inert here.
+  // the toggle is hidden and the drawer is always an inline row, inert here.
   const navToggle = document.getElementById('nav-toggle');
   const headerNav = document.getElementById('header-nav');
   const closeNav = () => {
@@ -3277,7 +3415,7 @@ function setupGlossarySearch() {
     const raw = input.value.trim();
     const q = normalizeForMatch(raw);
     clearBtn?.classList.toggle('hidden', raw.length === 0);
-    // o índice só faz sentido na visão completa — esconde durante a busca
+    // o índice só faz sentido na visão completa: esconde durante a busca
     toc?.classList.toggle('hidden', q.length > 0);
 
     if (!q) {
@@ -3304,7 +3442,7 @@ function setupGlossarySearch() {
       if (match) {
         highlightGlossaryMatches(titleEl, raw);
         // destaca em todo o corpo (inclui o conteúdo rico renderizado: dt/dd/li/spans),
-        // não só nos <p> — assim termos como "Incursões" no Steel Path são marcados.
+        // não só nos <p>: assim termos como "Incursões" no Steel Path são marcados.
         if (bodyEl) {
           highlightGlossaryMatches(bodyEl, raw);
           // abre <details> aninhados (ex.: "Warframes com augments aqui" nos
@@ -3460,7 +3598,7 @@ function isStatNegative(slot) {
   if (!isFinite(v)) return false;
   const def = slot.slug ? RIVEN_STATS[slot.slug] : null;
   if (def && def.multiplier) return v < 1.0;
-  // Stats inversos (recoil): "lower is better" — um valor POSITIVO (+recoil = mais
+  // Stats inversos (recoil): "lower is better" - um valor POSITIVO (+recoil = mais
   // recuo) é o efeito NEGATIVO/curse; um valor negativo (−recoil) é o efeito positivo.
   const neg = v < 0;
   return (def && def.inverse) ? !neg : neg;
@@ -3470,7 +3608,7 @@ function rivenStatSign(slot) {
   return isStatNegative(slot) ? 'neg' : 'pos';
 }
 
-// Display unit for a stat — default %, overridden by `unit` field on the
+// Display unit for a stat: default %, overridden by `unit` field on the
 // stat definition (m for range/punch_through, s for combo duration, x for
 // initial combo).
 function rivenStatUnit(slug) {
@@ -3494,12 +3632,23 @@ function buildRivenStatRow(rollIdx, index) {
   placeholder.value = '';
   placeholder.textContent = t('riven_stat_placeholder');
   sel.appendChild(placeholder);
-  rivenStatsForCategory(state.riven.category).forEach(slug => {
-    const opt = document.createElement('option');
-    opt.value = slug;
-    opt.textContent = rivenStatName(slug);
-    if (slug === slot.slug) opt.selected = true;
-    sel.appendChild(opt);
+  // Regular traits first, then spliced traits (Riven Splicer, U44.1) in their own group.
+  const statSlugs = rivenStatsForCategory(state.riven.category);
+  [
+    [t('riven_stats_group_regular'), statSlugs.filter(s => !RIVEN_STATS[s].spliced)],
+    [t('riven_stats_group_spliced'), statSlugs.filter(s => RIVEN_STATS[s].spliced)],
+  ].forEach(([label, slugs]) => {
+    if (!slugs.length) return;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    slugs.forEach(slug => {
+      const opt = document.createElement('option');
+      opt.value = slug;
+      opt.textContent = rivenStatName(slug);
+      if (slug === slot.slug) opt.selected = true;
+      group.appendChild(opt);
+    });
+    sel.appendChild(group);
   });
   sel.addEventListener('change', () => {
     state.riven.rolls[rollIdx].stats[index].slug = sel.value || null;
@@ -3562,7 +3711,7 @@ function renderRivenResultFor(rollIdx) {
 
   if (warning) {
     panel.classList.remove('hidden');
-    document.getElementById(`riven-score-number-${rollIdx}`).textContent = '—';
+    document.getElementById(`riven-score-number-${rollIdx}`).textContent = '-';
     const verdictEl = document.getElementById(`riven-score-verdict-${rollIdx}`);
     verdictEl.textContent = warning === 'duplicate' ? t('riven_warn_duplicate') : t('riven_warn_pick_stat');
     verdictEl.style.color = '#d14545';
@@ -3581,12 +3730,13 @@ function renderRivenResultFor(rollIdx) {
   const list = document.getElementById(`riven-breakdown-${rollIdx}`);
   list.innerHTML = '';
 
-  // Linha de meta: disposition (●1–5) + força do roll (MagnitudeFactor) + Incarnon.
-  if (result.disposition || result.rollStrength != null || result.incarnonMode) {
+  // Meta line: fixed disposition (Hotfix 44.1.3: 1.2 for every Riven) + roll
+  // strength (MagnitudeFactor) + Incarnon. Always shown, so the fixed value is
+  // explained wherever a score appears.
+  {
     const meta = document.createElement('div');
     meta.className = 'riven-result-meta';
-    const parts = [];
-    if (result.disposition) parts.push(`${t('riven_disposition')}: ${dispositionLabel(result.disposition)} (${result.disposition.toFixed(2)})`);
+    const parts = [`${t('riven_disposition')}: ${RIVEN_DISPOSITION_DOTS} ${RIVEN_DISPOSITION.toFixed(1)} (${t('riven_disposition_fixed')})`];
     if (result.rollStrength != null) parts.push(`${t('riven_roll_strength')}: ${Math.round(result.rollStrength * 100)}%`);
     if (result.incarnonMode) parts.push('⚡ Incarnon');
     meta.textContent = parts.join('  ·  ');
@@ -3628,7 +3778,7 @@ function renderRivenResultFor(rollIdx) {
       val.className = 'riven-breakdown-value';
       const unit = rivenStatUnit(b.slug);
       const def = RIVEN_STATS[b.slug];
-      // Multiplier stats (faction damage) display as `0.75x` / `1.23x` — no
+      // Multiplier stats (faction damage) display as `0.75x` / `1.23x`, no
       // sign prefix because the multiplier itself carries the sign.
       // Other stats prefix '+' on positives so the sign is always explicit.
       let signed;
@@ -3668,6 +3818,38 @@ function renderRivenResultFor(rollIdx) {
   shape.className = 'riven-shape-note';
   shape.textContent = t('riven_shape_' + result.shapeKey);
   list.appendChild(shape);
+
+  // ---- Splicing options (Riven Splicer, U44.1): recipes this roll can make ----
+  if (result.splices && result.splices.length) {
+    const box = document.createElement('div');
+    box.className = 'riven-splice';
+    const title = document.createElement('div');
+    title.className = 'riven-splice-title';
+    title.textContent = t('riven_splice_title');
+    box.appendChild(title);
+    result.splices.forEach(sp => {
+      const row = document.createElement('div');
+      row.className = 'riven-splice-row ' + (sp.lost.length ? 'costly' : (sp.weak ? 'weak' : 'ok'));
+      const recipe = document.createElement('span');
+      recipe.className = 'riven-splice-recipe';
+      recipe.textContent = `${rivenStatName(sp.a)} + ${rivenStatName(sp.b)} → ${rivenStatName(sp.out)} (${t('riven_tier_' + sp.tier)})`;
+      const verdict = document.createElement('span');
+      verdict.className = 'riven-splice-verdict';
+      let txt = sp.lost.length
+        ? t('riven_splice_costly').replace('{stats}', sp.lost.map(rivenStatName).join(', '))
+        : t(sp.weak ? 'riven_splice_weak' : 'riven_splice_ok');
+      if (sp.usesCurse) txt += ' · ' + t('riven_splice_new_curse');
+      verdict.textContent = txt;
+      row.appendChild(recipe);
+      row.appendChild(verdict);
+      box.appendChild(row);
+    });
+    const note = document.createElement('div');
+    note.className = 'riven-splice-note';
+    note.textContent = t('riven_splice_note');
+    box.appendChild(note);
+    list.appendChild(box);
+  }
 
   // ---- Recommended panel ----
   renderRivenRecommended(weaponObj, rollIdx);
@@ -3728,7 +3910,7 @@ function renderRivenRecommended(weapon, rollIdx) {
     }
   } else {
     // Universal generic recommendations.
-    // Filter avoidNegative to exclude stats already listed as ideal positives — otherwise
+    // Filter avoidNegative to exclude stats already listed as ideal positives, otherwise
     // the same stat (CC, CD, MS, Damage) appears twice which is confusing.
     const positiveSet = new Set(UNIVERSAL_RECS.positive);
     const avoidOnly = UNIVERSAL_RECS.avoidNegative.filter(s => !positiveSet.has(s));
@@ -3741,7 +3923,7 @@ function renderRivenRecommended(weapon, rollIdx) {
     }))));
     if (avoidOnly.length > 0) {
       grid.appendChild(buildRecSection(t('riven_rec_avoid_neg'), avoidOnly.map(slug => ({
-        slug, tier: 'harmful', side: 'neg', avoid: true,
+        slug, tier: RIVEN_STATS[slug]?.negTier || 'harmful', side: 'neg', avoid: true,
       }))));
     }
   }
@@ -3852,4 +4034,9 @@ function evaluateRiven(rollIdx) {
   roll.result = scoreRiven({ stats: active, weaponSlug: roll.weapon });
   renderRivenResult();
 }
-selectArchetype(state.archetype);
+// Initial render: start with nothing selected, unless the prod router already picked a
+// frame from the URL. (This used to call selectArchetype(state.archetype), which toggled
+// off the archetype the router had just set, so links like /archetypes/excalibur opened
+// with nothing selected, and it pushed an extra history entry.)
+if (!state.warframe) { state.archetype = null; state.activeStats = new Set(); }
+render();

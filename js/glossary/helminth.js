@@ -1,6 +1,6 @@
 const HELM_STEPS = [
   { t: { en: '1 · Subsume the frame', 'pt-BR': '1 · Subsuma o frame' },
-    d: { en: 'Feed a built non-Prime, non-Umbra Warframe to the Helminth. After 23h you learn its one predetermined ability — the frame is consumed and its slot freed.', 'pt-BR': 'Alimente um Warframe construído, não-Prime e não-Umbra, ao Helminth. Após 23h você aprende a habilidade pré-definida dele — o frame é consumido e o slot liberado.' } },
+    d: { en: 'Feed a built non-Prime, non-Umbra Warframe to the Helminth. After 23h you learn its one predetermined ability. The frame is consumed and its slot freed.', 'pt-BR': 'Alimente um Warframe construído, não-Prime e não-Umbra, ao Helminth. Após 23h você aprende a habilidade pré-definida dele. O frame é consumido e o slot liberado.' } },
   { t: { en: '2 · Infuse the ability', 'pt-BR': '2 · Infunda a habilidade' },
     d: { en: 'Inject that ability onto any other frame, replacing one of its four (Prime/Umbra included). It costs Secretions; reversible, but spent Secretions aren’t refunded.', 'pt-BR': 'Injete essa habilidade em qualquer outro frame, no lugar de uma das quatro (inclui Prime/Umbra). Custa Secreções; reversível, mas as Secreções gastas não voltam.' } },
 ];
@@ -36,7 +36,7 @@ const HELM_SECRETIONS = [
     ['Polymer Bundle', 12500], ['Repeller Systems', 3], ['Saggen Pearl', 200] ] },
 ];
 const HELM_TIPS = [
-  { en: 'Each frame has ONE fixed subsumable ability — some ults (like Mesa’s) aren’t available.', 'pt-BR': 'Cada frame tem UMA habilidade subsumível fixa — alguns ults (como o da Mesa) não dá.' },
+  { en: 'Each frame has ONE fixed subsumable ability. Some ults (like Mesa’s) aren’t available.', 'pt-BR': 'Cada frame tem UMA habilidade subsumível fixa. Alguns ults (como o da Mesa) não dá.' },
   { en: 'Popular subsumes: Roar (Rhino), Eclipse (Mirage), Nourish (Grendel), Gloom (Sevagoth), Pull (Mag).', 'pt-BR': 'Subsumes populares: Roar (Rhino), Eclipse (Mirage), Nourish (Grendel), Gloom (Sevagoth), Pull (Mag).' },
   { en: 'Using the Helminth ranks it up, unlocking more subsume slots and its own abilities (like Empower).', 'pt-BR': 'Usar o Helminth aumenta o rank dele, liberando mais slots de subsume e habilidades próprias (como Empower).' },
 ];
@@ -51,6 +51,9 @@ const HELMINTH_SUBSUME = {
   'atlas': { a: 'Petrify', s: [['Oxides', 75], ['Synthetics', 57], ['Bile', 80]], j: [['Calx', 19], ['Biotics', 19], ['Pheromones', 60]] },
   'banshee': { a: 'Silence', s: [['Biotics', 80], ['Pheromones', 54], ['Bile', 80]], j: [['Oxides', 52], ['Calx', 22], ['Synthetics', 23]] },
   'baruuk': { a: 'Lull', s: [['Oxides', 51], ['Synthetics', 79], ['Pheromones', 80]], j: [['Calx', 33], ['Biotics', 58], ['Bile', 10]] },
+  // Brysko (U45): a tabela do Helminth na wiki ainda não tem a linha dele (2026-12-16), então
+  // os custos de secreção ficam vazios até a wiki publicar. wiki: https://wiki.warframe.com/w/Deadman%27s_Hand
+  'brysko': { a: "Deadman's Hand", s: [], j: [] },
   'caliban': { a: 'Sentient Wrath', s: [['Calx', 71], ['Synthetics', 71], ['Pheromones', 72]], j: [['Oxides', 47], ['Biotics', 14], ['Bile', 37]] },
   'chroma': { a: 'Elemental Ward', s: [['Calx', 80], ['Synthetics', 48], ['Pheromones', 80]], j: [['Oxides', 32], ['Biotics', 34], ['Bile', 31]] },
   'citrine': { a: 'Fractured Blast', s: [['Oxides', 75], ['Synthetics', 57], ['Bile', 80]], j: [['Calx', 19], ['Biotics', 19], ['Pheromones', 60]] },
@@ -82,6 +85,8 @@ const HELMINTH_SUBSUME = {
   'mag': { a: 'Pull', s: [['Oxides', 72], ['Calx', 71], ['Synthetics', 68]], j: [['Biotics', 21], ['Pheromones', 23], ['Bile', 61]] },
   'mesa': { a: 'Shooting Gallery', s: [['Oxides', 80], ['Calx', 80], ['Biotics', 48]], j: [['Synthetics', 35], ['Pheromones', 51], ['Bile', 15]] },
   'mirage': { a: 'Eclipse', s: [['Oxides', 67], ['Calx', 72], ['Bile', 68]], j: [['Biotics', 50], ['Synthetics', 34], ['Pheromones', 16]] },
+  // Narin (U44). wiki: https://wiki.warframe.com/w/Helminth (tabela de habilidades subsumíveis)
+  'narin': { a: 'Neote', s: [['Calx', 60], ['Synthetics', 55], ['Pheromones', 75]], j: [['Biotics', 36], ['Pheromones', 25], ['Bile', 32]] },
   'nekros': { a: 'Terrify', s: [['Oxides', 80], ['Biotics', 80], ['Pheromones', 52]], j: [['Calx', 15], ['Synthetics', 12], ['Bile', 71]] },
   'nezha': { a: 'Fire Walker', s: [['Oxides', 68], ['Calx', 68], ['Synthetics', 68]], j: [['Biotics', 34], ['Pheromones', 34], ['Bile', 33]] },
   'nidus': { a: 'Larva', s: [['Biotics', 80], ['Pheromones', 80], ['Bile', 80]], j: [['Oxides', 80], ['Calx', 31], ['Synthetics', 10]] },
@@ -168,20 +173,21 @@ function renderHelminthSection() {
   const T = {
     unlock: { en: 'Unlock: Mastery Rank 8 + Rank 3 (Associate) with the Entrati. The Helminth Segment blueprint comes from Son in the Necralisk (15,000 standing).', 'pt-BR': 'Desbloqueio: Nível de Maestria 8 + Rank 3 (Associate) com os Entrati. O diagrama do Helminth Segment vem do Son, no Necralisk (15.000 de reputação).' },
     how: { en: 'How it works', 'pt-BR': 'Como funciona' },
-    sec: { en: 'Secretions — what feeds the Helminth', 'pt-BR': 'Secreções — o que alimenta o Helminth' },
+    sec: { en: 'Secretions: what feeds the Helminth', 'pt-BR': 'Secreções: o que alimenta o Helminth' },
     secNote: { en: 'Feeding resources fills each gauge; infusing an ability spends Secretions. Tap a secretion for every material it eats and how much.', 'pt-BR': 'Alimentar recursos enche cada medidor; infundir uma habilidade gasta Secreções. Toque numa secreção pra ver todos os materiais que ela consome e quanto.' },
-    prefIntro: { en: 'The Helminth rotates its tastes — an arrow on a resource in-game shows how much Secretion it currently gives:', 'pt-BR': 'O Helminth muda os gostos — uma seta num recurso (no jogo) mostra quanta Secreção ele dá no momento:' },
-    prefUp: { en: 'Preferred — up to 30%', 'pt-BR': 'Preferido — até 30%' },
-    prefNeu: { en: 'Neutral — 15% (median)', 'pt-BR': 'Neutro — 15% (mediana)' },
-    prefDown: { en: 'Disliked — as low as 3%', 'pt-BR': 'Desgostado — só 3%' },
-    prefSentient: { en: 'Disliked a resource? Feed a Sentient Appetite resource to restore its gauge by 50% — repeat until it’s neutral again.', 'pt-BR': 'Recurso desgostado? Alimente um recurso de Sentient Appetite pra restaurar 50% do medidor — repita até voltar ao neutro.' },
-    prefDouble: { en: 'Lucent Teroglobe (→ Calx), Pustulite and Ganglion (→ Biotics) always give double Secretion — up to 60% when preferred.', 'pt-BR': 'Lucent Teroglobe (→ Calx), Pustulite e Ganglion (→ Biotics) sempre rendem o dobro de Secreção — até 60% quando preferidos.' },
+    prefIntro: { en: 'The Helminth rotates its tastes. An arrow on a resource in-game shows how much Secretion it currently gives:', 'pt-BR': 'O Helminth muda os gostos. Uma seta num recurso (no jogo) mostra quanta Secreção ele dá no momento:' },
+    prefUp: { en: 'Preferred: up to 30%', 'pt-BR': 'Preferido: até 30%' },
+    prefNeu: { en: 'Neutral: 15% (median)', 'pt-BR': 'Neutro: 15% (mediana)' },
+    prefDown: { en: 'Disliked: as low as 3%', 'pt-BR': 'Desgostado: só 3%' },
+    prefSentient: { en: 'Disliked a resource? Feed a Sentient Appetite resource to restore its gauge by 50%. Repeat until it’s neutral again.', 'pt-BR': 'Recurso desgostado? Alimente um recurso de Sentient Appetite pra restaurar 50% do medidor. Repita até voltar ao neutro.' },
+    prefDouble: { en: 'Lucent Teroglobe (→ Calx), Pustulite and Ganglion (→ Biotics) always give double Secretion, up to 60% when preferred.', 'pt-BR': 'Lucent Teroglobe (→ Calx), Pustulite e Ganglion (→ Biotics) sempre rendem o dobro de Secreção, até 60% quando preferidos.' },
     tips: { en: 'Good to know', 'pt-BR': 'Bom saber' },
     subTitle: { en: 'Subsumable abilities', 'pt-BR': 'Habilidades subsumíveis' },
     subOpen: { en: 'Every frame and its subsumable ability', 'pt-BR': 'Cada frame e sua habilidade subsumível' },
     subLbl: { en: 'Subsume', 'pt-BR': 'Subsumir' },
     injLbl: { en: 'Infuse', 'pt-BR': 'Infundir' },
     altered: { en: 'ALTERED', 'pt-BR': 'ALTERADO' },
+    noCost: { en: 'Secretion costs are not on the wiki yet.', 'pt-BR': 'Os custos de secreção ainda não estão na wiki.' },
   };
 
   const Wm = 'https://wiki.warframe.com/images/';
@@ -213,7 +219,8 @@ function renderHelminthSection() {
       + `<img class="helm-card-frame" src="${warframeIconUrl(slug)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`
       + `<span class="helm-card-name">${esc(nm)}${altHtml}</span>`
       + abHtml
-      + `<div class="helm-card-mats">${costRow(L(T.subLbl), e.s)}${costRow(L(T.injLbl), e.j)}</div></div>`;
+      + `<div class="helm-card-mats">${(costRow(L(T.subLbl), e.s) + costRow(L(T.injLbl), e.j))
+        || `<span class="helm-cost-lbl">${esc(L(T.noCost))}</span>`}</div></div>`;
   }).join('');
   const subTable = subSlugs.length
     ? `<h4 class="sc-h">${esc(L(T.subTitle))}</h4>`
@@ -224,7 +231,7 @@ function renderHelminthSection() {
   const pref = `<div class="helm-pref"><p class="helm-pref-intro">${esc(L(T.prefIntro))}</p>`
     + `<div class="helm-pref-rows">`
     + `<span class="helm-pref-row"><span class="helm-arrow up">▲</span>${esc(L(T.prefUp))}</span>`
-    + `<span class="helm-pref-row"><span class="helm-arrow neu">—</span>${esc(L(T.prefNeu))}</span>`
+    + `<span class="helm-pref-row"><span class="helm-arrow neu">-</span>${esc(L(T.prefNeu))}</span>`
     + `<span class="helm-pref-row"><span class="helm-arrow down">▼</span>${esc(L(T.prefDown))}</span></div>`
     + `<p class="helm-pref-extra">${esc(L(T.prefSentient))}</p>`
     + `<p class="helm-pref-extra">${esc(L(T.prefDouble))}</p></div>`;

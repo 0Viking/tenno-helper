@@ -6,10 +6,12 @@
    Elementos marcados como `.preview-only` são shipados pra prod mas ficam
    escondidos por padrão. Digite `enableTutorialsPreview()` no console do
    navegador (ou adicione `?preview=1` na URL) pra revelar. Persiste em
-   localStorage — útil pra demonstrar features WIP pra alguém sem shipar
+   localStorage, útil pra demonstrar features WIP pra alguém sem shipar
    pra todo mundo. Ver script inline em <head> do index.html. */
-.preview-only { display: none !important; }
-html.preview-enabled .preview-only { display: revert !important; }
+/* Hide unless the flag is on. Scoped with :not() instead of a `display: revert` reveal
+   rule (2026-12-16): revert beat `.tab-content.hidden`, so the Tutorials tab showed under
+   every other tab, and it turned the inline-flex nav button into inline-block. */
+html:not(.preview-enabled) .preview-only { display: none !important; }
 
 body {
   margin: 0;
@@ -53,7 +55,7 @@ body {
   gap: 10px;
 }
 
-/* Hamburger — hidden on desktop, shown in the mobile media query. */
+/* Hamburger: hidden on desktop, shown in the mobile media query. */
 .nav-toggle {
   display: none;
   flex-direction: column;
@@ -228,7 +230,7 @@ body {
   box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
 }
 
-/* Hide the language name in the header button — keep just the flag so the
+/* Hide the language name in the header button: keep just the flag so the
  * nav row stays compact. The names still appear in the dropdown's lang-items. */
 .lang-name {
   display: none;

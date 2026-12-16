@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/star-chart.css">
   <link rel="stylesheet" href="css/tutorials.css">
   <script>
-    // Preview mode — reveals `.preview-only` elements (currently: Tutorials tab).
+    // Preview mode: reveals `.preview-only` elements (currently: Tutorials tab).
     // Console: enableTutorialsPreview() / disableTutorialsPreview()
     // URL: ?preview=1 to enable, ?preview=0 to disable. Persists via localStorage.
     (function () {
@@ -76,7 +76,8 @@
             <img class="nav-icon" src="assets/icons/nav/relics.png" alt="">
             <span data-i18n="void_relics">Void Relics</span>
           </button>
-          <button class="nav-button preview-only" id="tutorials-btn" type="button">
+          <button class="nav-button" id="tutorials-btn" type="button">
+            <img class="nav-icon" src="assets/icons/nav/tutorials.svg" alt="">
             <span data-i18n="tutorials">Tutorials</span>
           </button>
         </nav>
@@ -130,8 +131,8 @@
       <section class="archetype-bar" id="archetype-bar"></section>
 
       <section class="archetype-info" id="archetype-info">
-        <h2 class="archetype-info-title" id="archetype-name">—</h2>
-        <p class="archetype-info-description" id="archetype-description">—</p>
+        <h2 class="archetype-info-title" id="archetype-name">-</h2>
+        <p class="archetype-info-description" id="archetype-description">-</p>
       </section>
 
       <div class="grid-wrapper">
@@ -175,7 +176,7 @@
         <div class="warframe-detail-body">
           <div class="warframe-detail-main">
             <header class="warframe-detail-header">
-              <h3 class="warframe-detail-name" id="warframe-detail-name">—</h3>
+              <h3 class="warframe-detail-name" id="warframe-detail-name">-</h3>
               <p class="warframe-detail-subtitle" id="warframe-detail-subtitle"></p>
             </header>
             <hr class="warframe-detail-sep">
@@ -534,16 +535,22 @@
           <div class="glossary-section-body">
             <p class="glossary-section-intro" id="status-intro-text" data-i18n="status_effects_intro" data-i18n-html></p>
 
-            <section class="status-group">
-              <h3 class="status-group-label" data-i18n="status_physical">Physical</h3>
-              <div class="status-bar status-bar-physical" id="status-bar-physical"></div>
-            </section>
-
-            <section class="status-group">
-              <h3 class="status-group-label" data-i18n="status_elemental">Elemental</h3>
-              <div class="status-bar status-bar-elemental" id="status-bar-elemental"></div>
-              <p class="status-bar-hint" id="status-elemental-hint" data-i18n="status_elemental_hint"></p>
-            </section>
+            <!-- Two combination diagrams: SVG line layer + <button> nodes, built by buildStatusBars() -->
+            <div class="status-diagrams">
+              <section class="status-group status-diagram">
+                <h3 class="status-group-label" id="status-diagram-elemental-label" data-i18n="status_elemental">Elemental</h3>
+                <div class="status-diagram-panel">
+                  <div class="status-diagram-box" id="status-diagram-elemental" role="group" aria-labelledby="status-diagram-elemental-label"></div>
+                </div>
+              </section>
+              <section class="status-group status-diagram">
+                <h3 class="status-group-label" id="status-diagram-physical-label" data-i18n="status_physical_tau">Physical + Tau</h3>
+                <div class="status-diagram-panel">
+                  <div class="status-diagram-box" id="status-diagram-physical" role="group" aria-labelledby="status-diagram-physical-label"></div>
+                </div>
+              </section>
+            </div>
+            <p class="status-bar-hint" id="status-diagram-hint" data-i18n="status_diagram_hint"></p>
 
             <section class="status-group">
               <h3 class="status-group-label" data-i18n="status_special">Special</h3>
@@ -551,7 +558,7 @@
             </section>
 
             <section class="status-info hidden" id="status-info">
-              <h2 class="status-info-title" id="status-info-title">—</h2>
+              <h2 class="status-info-title" id="status-info-title">-</h2>
               <p class="status-info-description" id="status-info-description"></p>
               <div class="status-info-proc" id="status-info-proc"></div>
               <div class="status-faction-grid" id="status-faction-grid"></div>
@@ -714,13 +721,13 @@
             </div>
             <div class="riven-ocr-status hidden" id="riven-ocr-status-0">
               <div class="riven-ocr-spinner"></div>
-              <div class="riven-ocr-status-text" id="riven-ocr-status-text-0">—</div>
+              <div class="riven-ocr-status-text" id="riven-ocr-status-text-0">-</div>
               <div class="riven-ocr-progress-bar"><div class="riven-ocr-progress-fill" id="riven-ocr-progress-fill-0"></div></div>
             </div>
             <div class="riven-ocr-banner hidden" id="riven-ocr-banner-0"></div>
             <div class="riven-ocr-disclaimer">
               <span class="riven-ocr-disclaimer-icon" aria-hidden="true">⚠️</span>
-              <span data-i18n="riven_ocr_disclaimer">Image reading may contain mistakes — always review the detected values before evaluating.</span>
+              <span data-i18n="riven_ocr_disclaimer">Image reading may contain mistakes. Always review the detected values before evaluating.</span>
             </div>
           </section>
           <section class="riven-section riven-weapon-per-col" id="riven-weapon-section-0">
@@ -735,7 +742,7 @@
                 <span class="riven-incarnon-text" data-i18n="riven_incarnon_mode">Incarnon Mode</span>
                 <span class="riven-incarnon-hint" data-i18n="riven_incarnon_hint">Uses Incarnon form stats (higher CC/CD)</span>
               </label>
-              <p class="riven-incarnon-auto hidden" id="riven-incarnon-auto-0" data-i18n="riven_incarnon_auto">Auto-enabled — this weapon is built around its Incarnon form. Turn off to grade the base form.</p>
+              <p class="riven-incarnon-auto hidden" id="riven-incarnon-auto-0" data-i18n="riven_incarnon_auto">Auto-enabled: this weapon is built around its Incarnon form. Turn off to grade the base form.</p>
             </div>
           </section>
           <section class="riven-section" id="riven-stats-section-0">
@@ -751,9 +758,9 @@
           </div>
           <section class="riven-result hidden" id="riven-result-0">
             <div class="riven-score-block">
-              <div class="riven-score-number" id="riven-score-number-0">—</div>
+              <div class="riven-score-number" id="riven-score-number-0">-</div>
               <div class="riven-score-meta">
-                <div class="riven-score-verdict" id="riven-score-verdict-0">—</div>
+                <div class="riven-score-verdict" id="riven-score-verdict-0">-</div>
                 <div class="riven-score-outof">/ 10</div>
               </div>
             </div>
@@ -787,13 +794,13 @@
             </div>
             <div class="riven-ocr-status hidden" id="riven-ocr-status-1">
               <div class="riven-ocr-spinner"></div>
-              <div class="riven-ocr-status-text" id="riven-ocr-status-text-1">—</div>
+              <div class="riven-ocr-status-text" id="riven-ocr-status-text-1">-</div>
               <div class="riven-ocr-progress-bar"><div class="riven-ocr-progress-fill" id="riven-ocr-progress-fill-1"></div></div>
             </div>
             <div class="riven-ocr-banner hidden" id="riven-ocr-banner-1"></div>
             <div class="riven-ocr-disclaimer">
               <span class="riven-ocr-disclaimer-icon" aria-hidden="true">⚠️</span>
-              <span data-i18n="riven_ocr_disclaimer">Image reading may contain mistakes — always review the detected values before evaluating.</span>
+              <span data-i18n="riven_ocr_disclaimer">Image reading may contain mistakes. Always review the detected values before evaluating.</span>
             </div>
           </section>
           <section class="riven-section riven-weapon-per-col" id="riven-weapon-section-1">
@@ -808,7 +815,7 @@
                 <span class="riven-incarnon-text" data-i18n="riven_incarnon_mode">Incarnon Mode</span>
                 <span class="riven-incarnon-hint" data-i18n="riven_incarnon_hint">Uses Incarnon form stats (higher CC/CD)</span>
               </label>
-              <p class="riven-incarnon-auto hidden" id="riven-incarnon-auto-1" data-i18n="riven_incarnon_auto">Auto-enabled — this weapon is built around its Incarnon form. Turn off to grade the base form.</p>
+              <p class="riven-incarnon-auto hidden" id="riven-incarnon-auto-1" data-i18n="riven_incarnon_auto">Auto-enabled: this weapon is built around its Incarnon form. Turn off to grade the base form.</p>
             </div>
           </section>
           <section class="riven-section" id="riven-stats-section-1">
@@ -824,9 +831,9 @@
           </div>
           <section class="riven-result hidden" id="riven-result-1">
             <div class="riven-score-block">
-              <div class="riven-score-number" id="riven-score-number-1">—</div>
+              <div class="riven-score-number" id="riven-score-number-1">-</div>
               <div class="riven-score-meta">
-                <div class="riven-score-verdict" id="riven-score-verdict-1">—</div>
+                <div class="riven-score-verdict" id="riven-score-verdict-1">-</div>
                 <div class="riven-score-outof">/ 10</div>
               </div>
             </div>
@@ -898,365 +905,9 @@
       <div class="relics-view" id="relics-view"></div>
     </div>
 
-    <div id="tab-tutorials" class="tab-content hidden preview-only">
-
-      <!-- LEVEL 1: Tutorial index (landing) -->
-      <div class="tut-index" id="tut-view-index">
-        <section class="page-intro">
-          <h2 class="page-intro-title">Tutorials</h2>
-          <p class="page-intro-text">Guides organized <span class="hl">by topic</span>. Each tutorial has short sections with <span class="hl">explanations, screenshots and tips</span> — so you can understand the game's systems <span class="hl">without leaving the site</span>.</p>
-        </section>
-
-        <div class="tut-search">
-          <input type="search" id="tut-search-input" class="tut-search-input" placeholder="Search tutorials…" autocomplete="off">
-          <button type="button" id="tut-search-clear" class="tut-search-clear hidden" aria-label="Clear search">×</button>
-        </div>
-
-        <div class="tut-search-empty hidden" id="tut-search-empty">
-          No tutorials match your search.
-        </div>
-
-        <div class="tut-index-section">
-          <div class="tut-index-section-label">Getting started</div>
-          <div class="tut-index-grid">
-            <button class="tut-card" data-open-tutorial="first-steps">
-              <div class="tut-card-cover is-first">
-                <span class="tut-card-cover-badge is-ready">Ready</span>
-              </div>
-              <div class="tut-card-body">
-                <div class="tut-card-tags">
-                  <span class="tut-card-tag is-level-1">Beginner</span>
-                  <span class="tut-card-tag">Onboarding</span>
-                </div>
-                <h2 class="tut-card-title">First Steps of a Tenno</h2>
-                <p class="tut-card-desc">Immersion guide for your first session. HUD, movement, warframe pick, basic modding, foundry and how to progress through the Star Chart.</p>
-                <div class="tut-card-meta">
-                  <span>11 sections</span>
-                  <span class="tut-card-meta-sep">·</span>
-                  <span>~30 min read</span>
-                </div>
-              </div>
-            </button>
-          </div>
-        </div>
-
-        <div class="tut-index-section">
-          <div class="tut-index-section-label">Coming soon</div>
-          <div class="tut-index-grid">
-            <button class="tut-card is-locked" disabled>
-              <div class="tut-card-cover is-adversaries">
-                <span class="tut-card-cover-badge is-locked">🔒 Coming soon</span>
-              </div>
-              <div class="tut-card-body">
-                <div class="tut-card-tags">
-                  <span class="tut-card-tag is-level-2">Intermediate</span>
-                  <span class="tut-card-tag">Nemesis</span>
-                </div>
-                <h2 class="tut-card-title">Adversary Hunting</h2>
-                <p class="tut-card-desc">How to spawn, fight and collect rewards from the three nemesis systems: Kuva Lich (Grineer), Tenet Sister (Corpus) and Coda Hex (Murmur).</p>
-                <div class="tut-card-meta">
-                  <span>3 sub-tutorials</span>
-                  <span class="tut-card-meta-sep">·</span>
-                  <span>planned</span>
-                </div>
-              </div>
-            </button>
-
-            <button class="tut-card is-locked" disabled>
-              <div class="tut-card-cover is-modding">
-                <span class="tut-card-cover-badge is-locked">🔒 Coming soon</span>
-              </div>
-              <div class="tut-card-body">
-                <div class="tut-card-tags">
-                  <span class="tut-card-tag is-level-2">Intermediate</span>
-                  <span class="tut-card-tag">Builds</span>
-                </div>
-                <h2 class="tut-card-title">Advanced Modding</h2>
-                <p class="tut-card-desc">Polarities, Forma, Umbra, Arcanes, Helminth. How to turn a stock warframe into an optimized build.</p>
-                <div class="tut-card-meta">
-                  <span>planned</span>
-                </div>
-              </div>
-            </button>
-
-            <button class="tut-card is-locked" disabled>
-              <div class="tut-card-cover is-relics">
-                <span class="tut-card-cover-badge is-locked">🔒 Coming soon</span>
-              </div>
-              <div class="tut-card-body">
-                <div class="tut-card-tags">
-                  <span class="tut-card-tag is-level-2">Intermediate</span>
-                  <span class="tut-card-tag">Farm</span>
-                </div>
-                <h2 class="tut-card-title">Prime Hunting</h2>
-                <p class="tut-card-desc">Void Relics, Fissures, refinement with Void Traces, efficient farming routines, and what to do with duplicate parts (Ducats).</p>
-                <div class="tut-card-meta">
-                  <span>planned</span>
-                </div>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- LEVEL 2: Tutorial detail (First Steps) -->
-      <div class="tut-detail hidden" id="tut-view-detail-first-steps">
-        <a class="tut-back" data-back-to-index>
-          <span class="tut-back-arrow">←</span>
-          All tutorials
-        </a>
-
-        <section class="page-intro">
-          <h2 class="page-intro-title">First Steps of a Tenno</h2>
-          <p class="page-intro-text"><span class="hl">Immersion guide</span> for your first session. <span class="hl">No story spoilers</span> — quest-locked systems appear blurred until you unlock them in-game.</p>
-        </section>
-
-        <div class="tut-shell">
-
-        <!-- Sticky sidebar TOC -->
-        <aside class="tut-toc">
-          <div class="tut-toc-label">On this page</div>
-          <ul class="tut-toc-list">
-            <li><a class="tut-toc-item active" href="#tut-s1"><span class="tut-toc-num">01</span><span class="tut-toc-text">Welcome, Tenno</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s2"><span class="tut-toc-num">02</span><span class="tut-toc-text">Your first hour</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s3"><span class="tut-toc-num">03</span><span class="tut-toc-text">HUD anatomy</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s4"><span class="tut-toc-num">04</span><span class="tut-toc-text">Movement (Parkour 2.0)</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s5"><span class="tut-toc-num">05</span><span class="tut-toc-text">Basic combat</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s6"><span class="tut-toc-num">06</span><span class="tut-toc-text">Essential modding</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s7"><span class="tut-toc-num">07</span><span class="tut-toc-text">Your first craft</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s8"><span class="tut-toc-num">08</span><span class="tut-toc-text">Star Chart &amp; Junctions</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s9"><span class="tut-toc-num">09</span><span class="tut-toc-text">Essential vocabulary</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s10"><span class="tut-toc-num">10</span><span class="tut-toc-text">Mistakes to avoid</span></a></li>
-            <li><a class="tut-toc-item" href="#tut-s11"><span class="tut-toc-num">11</span><span class="tut-toc-text">Locked doors 🔒</span></a></li>
-          </ul>
-
-          <div class="tut-toc-progress">
-            <div class="tut-toc-progress-label">Progress</div>
-            <div class="tut-toc-progress-bar"><div class="tut-toc-progress-fill"></div></div>
-            <div class="tut-toc-progress-count">3 / 11 in mockup</div>
-          </div>
-        </aside>
-
-        <!-- Content -->
-        <main class="tut-content">
-
-          <!-- Section 01 -->
-          <section class="tut-section" id="tut-s1">
-            <div class="tut-section-head">
-              <div class="tut-section-num">01</div>
-              <div class="tut-section-title-wrap">
-                <h2 class="tut-section-title">Welcome, Tenno</h2>
-                <p class="tut-section-lede">Warframe is big. This guide is your spoiler-free starting point.</p>
-              </div>
-            </div>
-
-            <div class="tut-hero is-first">
-              <span class="tut-hero-badge">Placeholder — Screenshot: Tenno waking up during Awakening</span>
-            </div>
-
-            <div class="tut-body">
-              <p>You are a <span class="term">Tenno</span> — an ancient warrior who pilots a <span class="term">Warframe</span>. Ordis, your onboard Cephalon, and Lotus, the mysterious voice on comms, will guide you through the first hours.</p>
-
-              <p class="dim">Warframe is free-to-play and grows in layers: first combat and mods, then warframe crafting, then open-world missions, then endgame systems. This site covers the layers <strong>in the order you'll meet them</strong>.</p>
-
-              <div class="tut-callout is-spoil">
-                <span class="tut-callout-label">Spoiler policy</span>
-                <p>Warframe has a famous story twist. We won't name future quests or locked systems — they show up blurred 🔒 until you complete the matching quest and turn on "Show Spoilers" in the relevant site sections.</p>
-              </div>
-
-              <div class="tut-callout is-tip">
-                <span class="tut-callout-label">Before you continue</span>
-                <p>If you haven't installed the game yet, do it now — this guide works best with the game running alongside. Set aside 30–45 free minutes to finish Awakening + the first mission of Vor's Prize.</p>
-              </div>
-            </div>
-
-            <a class="tut-section-next" href="#tut-s2">
-              <div>
-                <div class="tut-section-next-label">Next</div>
-                <div class="tut-section-next-title">02 · Your first hour</div>
-              </div>
-              <span class="tut-section-next-arrow">→</span>
-            </a>
-          </section>
-
-          <!-- Section 02 -->
-          <section class="tut-section" id="tut-s2">
-            <div class="tut-section-head">
-              <div class="tut-section-num">02</div>
-              <div class="tut-section-title-wrap">
-                <h2 class="tut-section-title">Your first hour</h2>
-                <p class="tut-section-lede">Awakening → warframe pick → Vor's Prize. What to expect and what each step unlocks.</p>
-              </div>
-            </div>
-
-            <div class="tut-body">
-              <p>The game opens with you in a stasis chamber. Ordis wakes you up, you fight your first Grineer, and before reaching your Orbiter (the ship) you pick one of three starter warframes. After that, a mission chain called <strong>Vor's Prize</strong> progressively unlocks the game's systems.</p>
-
-              <h3>Starter warframe pick</h3>
-
-              <div class="tut-starter-grid">
-                <div class="tut-starter-card" data-frame="excalibur">
-                  <div class="tut-starter-portrait">Excalibur</div>
-                  <div class="tut-starter-name">Excalibur</div>
-                  <div class="tut-starter-tags">
-                    <span class="tut-starter-tag">Damage</span>
-                    <span class="tut-starter-tag">Melee</span>
-                    <span class="tut-starter-tag">Recommended</span>
-                  </div>
-                  <p class="tut-starter-blurb">Sword warrior with Slash Dash and Exalted Blade. Straightforward kit, scales well, ideal if you want to learn melee combat.</p>
-                </div>
-
-                <div class="tut-starter-card" data-frame="mag">
-                  <div class="tut-starter-portrait">Mag</div>
-                  <div class="tut-starter-name">Mag</div>
-                  <div class="tut-starter-tags">
-                    <span class="tut-starter-tag">Control</span>
-                    <span class="tut-starter-tag">Magnetic</span>
-                    <span class="tut-starter-tag">Anti-Corpus</span>
-                  </div>
-                  <p class="tut-starter-blurb">Bends magnetism to pull enemies and strip shields. A great pick against Corpus (the shield faction).</p>
-                </div>
-
-                <div class="tut-starter-card" data-frame="volt">
-                  <div class="tut-starter-portrait">Volt</div>
-                  <div class="tut-starter-name">Volt</div>
-                  <div class="tut-starter-tags">
-                    <span class="tut-starter-tag">Speed</span>
-                    <span class="tut-starter-tag">Electric</span>
-                    <span class="tut-starter-tag">Support</span>
-                  </div>
-                  <p class="tut-starter-blurb">Fast, buffs allies with Speed, creates electric shields, and hits crowds with Discharge. Also great mid-game.</p>
-                </div>
-              </div>
-
-              <div class="tut-callout is-note">
-                <span class="tut-callout-label">Note</span>
-                <p>You can get all three later — the starter pick just decides which warframe you begin with. No pressure, pick the one whose look you like most.</p>
-              </div>
-
-              <h3>Vor's Prize — 6 missions, ~40 minutes</h3>
-
-              <div class="tut-steps">
-                <div class="tut-step"><div class="tut-step-num">1</div><div class="tut-step-body"><strong>Retrieve Suit Systems</strong><span>Unlocks the Arsenal — where you equip weapons, warframe and mods.</span></div></div>
-                <div class="tut-step"><div class="tut-step-num">2</div><div class="tut-step-body"><strong>Retrieve Mods Segment</strong><span>Unlocks Modding. From here on you can slot mods on your gear.</span></div></div>
-                <div class="tut-step"><div class="tut-step-num">3</div><div class="tut-step-body"><strong>Foundry Segment</strong><span>Unlocks the Foundry — where you craft new warframes and weapons from blueprints.</span></div></div>
-                <div class="tut-step"><div class="tut-step-num">4</div><div class="tut-step-body"><strong>Nav Segment</strong><span>Unlocks the Star Chart. Now you choose where to go across the solar system.</span></div></div>
-                <div class="tut-step"><div class="tut-step-num">5</div><div class="tut-step-body"><strong>Craft the Ascaris Negator</strong><span>Your first Foundry experience. Short timer (a few real-time hours).</span></div></div>
-                <div class="tut-step"><div class="tut-step-num">6</div><div class="tut-step-body"><strong>Assassinate Captain Vor</strong><span>Boss fight on Mercury. Rewards: a 3-day Affinity/Credit/Resource booster and access to Earth.</span></div></div>
-              </div>
-
-              <div class="tut-callout is-tip">
-                <span class="tut-callout-label">Tip</span>
-                <p>When Vor's Prize wraps up, start the next Earth quest (Once Awake) right away. Main quests unlock systems — never skip the order.</p>
-              </div>
-            </div>
-
-            <a class="tut-section-next" href="#tut-s3">
-              <div>
-                <div class="tut-section-next-label">Next</div>
-                <div class="tut-section-next-title">03 · HUD anatomy</div>
-              </div>
-              <span class="tut-section-next-arrow">→</span>
-            </a>
-          </section>
-
-          <!-- Section 03 -->
-          <section class="tut-section" id="tut-s3">
-            <div class="tut-section-head">
-              <div class="tut-section-num">03</div>
-              <div class="tut-section-title-wrap">
-                <h2 class="tut-section-title">HUD anatomy</h2>
-                <p class="tut-section-lede">Four screen quadrants + what each symbol means.</p>
-              </div>
-            </div>
-
-            <div class="tut-hero is-hud">
-              <span class="tut-hero-badge">Placeholder — Screenshot: full HUD annotated with callouts</span>
-            </div>
-
-            <div class="tut-body">
-              <p>Warframe's HUD packs information into every corner. After 1-2 hours you'll tune it out — but at the start it's worth knowing what everything means.</p>
-
-              <div class="tut-hud-grid">
-                <div class="tut-hud-card" data-quad="tl">
-                  <div class="tut-hud-quad">Top-left</div>
-                  <div class="tut-hud-title">Minimap and objective</div>
-                  <ul class="tut-hud-list">
-                    <li><strong>White triangle</strong>: you and your facing direction</li>
-                    <li><strong>Yellow dot</strong>: current objective</li>
-                    <li><strong>Green dot</strong>: extraction</li>
-                    <li><strong>Red dot</strong>: enemy (needs a radar aura)</li>
-                    <li><strong>Green circle</strong>: ally</li>
-                    <li>Below: objective progress (enemies left, target HP, timer…)</li>
-                  </ul>
-                </div>
-
-                <div class="tut-hud-card" data-quad="tr">
-                  <div class="tut-hud-quad">Top-right</div>
-                  <div class="tut-hud-title">Shields and health</div>
-                  <ul class="tut-hud-list">
-                    <li><strong>Blue bar</strong>: shields (regenerate after ~3s without damage)</li>
-                    <li><strong>Red bar</strong>: health (does NOT regen without a mod)</li>
-                    <li>Companion appears right below with its own bars</li>
-                    <li>Active buffs and status effects show on the left</li>
-                    <li>Press <strong>Z</strong> to see the squad</li>
-                  </ul>
-                </div>
-
-                <div class="tut-hud-card" data-quad="br">
-                  <div class="tut-hud-quad">Bottom-right</div>
-                  <div class="tut-hud-title">Weapons, ammo, abilities</div>
-                  <ul class="tut-hud-list">
-                    <li>Ammo counter: <strong>magazine / reserve</strong></li>
-                    <li>Melee: Combo Counter (multiplies Heavy Attack)</li>
-                    <li>4 ability icons → keys <strong>1/2/3/4</strong></li>
-                    <li>Light-blue bar: <strong>Energy</strong> (ability cost)</li>
-                    <li>Dots below the crosshair: ability ready / not</li>
-                  </ul>
-                </div>
-
-                <div class="tut-hud-card" data-quad="c">
-                  <div class="tut-hud-quad">Center / crosshair</div>
-                  <div class="tut-hud-title">Target and damage feedback</div>
-                  <ul class="tut-hud-list">
-                    <li>When aiming at an enemy: HP bar above them</li>
-                    <li>Segments: <strong>blue = shield</strong>, <strong>yellow = armor</strong>, <strong>red = health</strong></li>
-                    <li>Red arcs around the crosshair: incoming damage direction</li>
-                    <li>Damage numbers in different colors = status types</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="tut-callout is-warn">
-                <span class="tut-callout-label">Warning</span>
-                <p>The HUD gets busy fast once you have multiple buff mods, status auras and an active squad. It's normal — you can shrink the scale under Options → HUD.</p>
-              </div>
-            </div>
-
-            <a class="tut-section-next" href="#tut-s4">
-              <div>
-                <div class="tut-section-next-label">Next</div>
-                <div class="tut-section-next-title">04 · Movement (Parkour 2.0)</div>
-              </div>
-              <span class="tut-section-next-arrow">→</span>
-            </a>
-          </section>
-
-          <!-- Placeholder for sections 4-11 -->
-          <section class="tut-section">
-            <div class="tut-section-head">
-              <div class="tut-section-num" style="opacity:0.4">04</div>
-              <div class="tut-section-title-wrap">
-                <h2 class="tut-section-title" style="opacity:0.5">Movement, combat, modding… (8 sections to go)</h2>
-                <p class="tut-section-lede">Only the first 3 are populated in this mockup for layout approval. The rest will follow the same pattern.</p>
-              </div>
-            </div>
-          </section>
-
-        </main>
-      </div>
-      </div><!-- /.tut-detail -->
-
+    <div id="tab-tutorials" class="tab-content hidden">
+      <!-- Tutorials v2 (2026-12-16): rendered by js/tutorials.js from data/tutorials.js + data/tutorials/*.js -->
+      <div class="tut-root" id="tutorials-root"></div>
     </div>
   </div>
 
@@ -1302,7 +953,7 @@
     <div class="resource-modal-backdrop" id="resource-modal-backdrop"></div>
     <div class="resource-modal-content">
       <header class="resource-modal-header">
-        <h2 class="resource-modal-title" id="resource-modal-title">—</h2>
+        <h2 class="resource-modal-title" id="resource-modal-title">-</h2>
         <button class="resource-modal-close" id="resource-modal-close" type="button" aria-label="Close">×</button>
       </header>
       <div class="resource-modal-body" id="resource-modal-body"></div>
@@ -1336,8 +987,8 @@
         <section class="credits-section">
           <h3 class="credits-section-label" data-i18n="credits_archetype_label">Archetype system</h3>
           <p>
-            <a href="https://www.youtube.com/@Vinoncio" target="_blank" rel="noopener">Vinoncio</a>
-            — <span data-i18n="credits_archetype_desc">archetype classification, signature stats and warframe categorization</span>
+            <a href="https://www.youtube.com/@Vinoncio" target="_blank" rel="noopener">Vinoncio</a>:
+            <span data-i18n="credits_archetype_desc">archetype classification, signature stats and warframe categorization</span>
           </p>
           <p class="credits-subref">
             ↳ <a href="https://www.youtube.com/watch?v=Cg-RLaT1bcU" target="_blank" rel="noopener" data-i18n="credits_archetype_video">Reference video</a>
@@ -1348,40 +999,40 @@
           <h3 class="credits-section-label" data-i18n="credits_sources_label">References &amp; sources</h3>
           <ul class="credits-list">
             <li>
-              <a href="https://wiki.warframe.com" target="_blank" rel="noopener">wiki.warframe.com</a>
-              — <span data-i18n="credits_wiki_desc">weapon data, dispositions, images, status effects, lore</span>
+              <a href="https://wiki.warframe.com" target="_blank" rel="noopener">wiki.warframe.com</a>:
+              <span data-i18n="credits_wiki_desc">weapon data, dispositions, images, status effects, lore</span>
             </li>
             <li>
-              <a href="https://github.com/WFCD/warframe-items" target="_blank" rel="noopener">WFCD — warframe-items</a>
-              — <span data-i18n="credits_wfcd_desc">machine-readable weapon stats &amp; dispositions for riven classification</span>
+              <a href="https://github.com/WFCD/warframe-items" target="_blank" rel="noopener">WFCD/warframe-items</a>:
+              <span data-i18n="credits_wfcd_desc">machine-readable weapon stats &amp; dispositions for riven classification</span>
             </li>
             <li>
-              <a href="https://warframe.market/auctions" target="_blank" rel="noopener">warframe.market</a>
-              — <span data-i18n="credits_market_desc">riven market prices — which stats the meta values</span>
+              <a href="https://warframe.market/auctions" target="_blank" rel="noopener">warframe.market</a>:
+              <span data-i18n="credits_market_desc">riven market prices (which stats the meta values)</span>
             </li>
             <li>
-              <a href="https://overframe.gg" target="_blank" rel="noopener">overframe.gg</a>
-              — <span data-i18n="credits_overframe_desc">Incarnon evolutions and build meta</span>
+              <a href="https://overframe.gg" target="_blank" rel="noopener">overframe.gg</a>:
+              <span data-i18n="credits_overframe_desc">Incarnon evolutions and build meta</span>
             </li>
             <li>
-              <a href="https://morrowshore.com/guide/rivens/" target="_blank" rel="noopener">Morrow Shore — Comprehensive Riven Guide</a>
-              — <span data-i18n="credits_morrow_desc">riven tier reference and evaluation conventions</span>
+              <a href="https://morrowshore.com/guide/rivens/" target="_blank" rel="noopener">Morrow Shore (Comprehensive Riven Guide)</a>:
+              <span data-i18n="credits_morrow_desc">riven tier reference and evaluation conventions</span>
             </li>
             <li>
-              <a href="https://docs.alecaframe.com/features/riven-explorer.html" target="_blank" rel="noopener">44bananas / AlecaFrame</a>
-              — <span data-i18n="credits_grading_desc">riven grading methodology</span>
+              <a href="https://docs.alecaframe.com/features/riven-explorer.html" target="_blank" rel="noopener">44bananas / AlecaFrame</a>:
+              <span data-i18n="credits_grading_desc">riven grading methodology</span>
             </li>
             <li>
-              <a href="https://semlar.com/rivencalc" target="_blank" rel="noopener">Semlar Riven Calculator</a>
-              — <span data-i18n="credits_semlar_desc">riven roll mechanics and stat range references</span>
+              <a href="https://semlar.com/rivencalc" target="_blank" rel="noopener">Semlar Riven Calculator</a>:
+              <span data-i18n="credits_semlar_desc">riven roll mechanics and stat range references</span>
             </li>
             <li>
-              <a href="https://browse.wf" target="_blank" rel="noopener">browse.wf</a>
-              — <span data-i18n="credits_browse_desc">weapon database cross-reference</span>
+              <a href="https://browse.wf" target="_blank" rel="noopener">browse.wf</a>:
+              <span data-i18n="credits_browse_desc">weapon database cross-reference</span>
             </li>
             <li>
-              <a href="https://tennoinfo.weebly.com" target="_blank" rel="noopener">Tenno Info (Dawit Thepchatree)</a>
-              — <span data-i18n="credits_tennoinfo_desc">explanatory infographics used in the Glossary</span>
+              <a href="https://tennoinfo.weebly.com" target="_blank" rel="noopener">Tenno Info (Dawit Thepchatree)</a>:
+              <span data-i18n="credits_tennoinfo_desc">explanatory infographics used in the Glossary</span>
             </li>
           </ul>
         </section>
@@ -1390,16 +1041,16 @@
           <h3 class="credits-section-label" data-i18n="credits_tech_label">Tech stack</h3>
           <ul class="credits-list">
             <li>
-              <a href="https://cloud.google.com/vision" target="_blank" rel="noopener">Google Cloud Vision</a>
-              — <span data-i18n="credits_vision_desc">OCR for reading riven screenshots</span>
+              <a href="https://cloud.google.com/vision" target="_blank" rel="noopener">Google Cloud Vision</a>:
+              <span data-i18n="credits_vision_desc">OCR for reading riven screenshots</span>
             </li>
             <li>
-              <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js</a>
-              — <span data-i18n="credits_tesseract_desc">offline OCR fallback</span>
+              <a href="https://github.com/naptha/tesseract.js" target="_blank" rel="noopener">Tesseract.js</a>:
+              <span data-i18n="credits_tesseract_desc">offline OCR fallback</span>
             </li>
             <li>
-              <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a>
-              — <span data-i18n="credits_qrcode_desc">Pix QR code on the donation panel</span>
+              <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">qrcode-generator</a>:
+              <span data-i18n="credits_qrcode_desc">Pix QR code on the donation panel</span>
             </li>
           </ul>
         </section>
@@ -1458,7 +1109,7 @@
     <div class="riven-chal-backdrop" onclick="closeRivenChal()"></div>
     <div class="riven-chal-box">
       <button class="riven-chal-close" type="button" onclick="closeRivenChal()" aria-label="Close">×</button>
-      <h3 class="riven-chal-modal-title" id="riven-chal-title">—</h3>
+      <h3 class="riven-chal-modal-title" id="riven-chal-title">-</h3>
       <p class="riven-chal-tip" id="riven-chal-tip"></p>
       <div class="riven-chal-frames hidden" id="riven-chal-frames"></div>
       <div class="riven-chal-place hidden" id="riven-chal-place"></div>
@@ -1519,13 +1170,13 @@
     <div class="helm-sec-modal-content">
       <button class="helm-sec-modal-close" id="helminth-sec-modal-close" type="button" aria-label="Close" onclick="closeHelminthSecretion()">×</button>
       <img class="helm-sec-modal-ico" id="helminth-sec-modal-ico" src="" alt="">
-      <h3 class="helm-sec-modal-title" id="helminth-sec-modal-title">—</h3>
+      <h3 class="helm-sec-modal-title" id="helminth-sec-modal-title">-</h3>
       <p class="helm-sec-modal-sub" id="helminth-sec-modal-sub"></p>
       <div class="helm-sec-modal-mats" id="helminth-sec-modal-mats"></div>
     </div>
   </div>
 
-  <!-- Modal de doação (PayPal + PIX). Sem backend — só links e QR gerado no cliente. -->
+  <!-- Modal de doação (PayPal + PIX). Sem backend: só links e QR gerado no cliente. -->
   <div class="donate-modal hidden" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
     <div class="donate-modal-backdrop" id="donate-modal-backdrop"></div>
     <div class="donate-modal-content">
@@ -1533,7 +1184,7 @@
         <h2 class="donate-modal-title" id="donate-modal-title" data-i18n="donate_title">Support Tenno Helper</h2>
         <button class="donate-modal-close" id="donate-modal-close" type="button" aria-label="Close">×</button>
       </header>
-      <p class="donate-intro" data-i18n="donate_intro">Tenno Helper is free, but hosting and services aren't. A small donation helps keep it alive — totally optional. Thank you!</p>
+      <p class="donate-intro" data-i18n="donate_intro">Tenno Helper is free, but hosting and services aren't. A small donation helps keep it alive, totally optional. Thank you!</p>
       <a class="donate-paypal" id="donate-paypal" href="#" target="_blank" rel="noopener noreferrer">
         <span aria-hidden="true">💳</span> <span data-i18n="donate_paypal">Donate with PayPal or card</span>
       </a>
@@ -1596,6 +1247,11 @@
   <script src="js/glossary/element-order.js"></script>
   <script src="js/glossary/toc.js"></script>
   <script src="js/glossary/quests.js"></script>
+  <script src="data/tutorials.js"></script>
+  <script src="data/tutorials/first-steps.js"></script>
+  <script src="data/tutorials/prime-hunting.js"></script>
+  <script src="data/tutorials/advanced-modding.js"></script>
+  <script src="data/tutorials/adversary-hunting.js"></script>
   <script src="js/tutorials.js"></script>
   <script src="js/app.js"></script>
 </body>
